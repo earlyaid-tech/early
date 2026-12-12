@@ -3715,6 +3715,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   if(!Array.isArray(SEED)) SEED=[];
 
   var list=[], filter='all', map=null, markers={}, selected=null;
+  var fitted=false, mapTries=0;
 
   function visible(){ return list.filter(function(p){ return FILTER[filter](p); }); }
 
@@ -3822,19 +3823,40 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(selected && markers[selected]) markers[selected].openPopup();
     return pts;
   }
+  function pinPoints(){
+    var pts=[];
+    list.forEach(function(p){ if(hasPin(p)) pts.push([num(p.lat),num(p.lng)]); });
+    return pts;
+  }
+  function fitPins(pts){
+    if(!map || !pts || !pts.length) return;
+    if(pts.length===1) map.setView(pts[0],15);
+    else map.fitBounds(pts,{padding:[40,40],maxZoom:15});
+    fitted=true;
+  }
   function initMap(){
     var box=$('#pt-map');
     if(!box || !window.L){ showFallback(); return false; }
+    /* 페이지가 숨어 있으면 지도 크기가 0 이라 위치가 어긋난다 — 보일 때까지 잠시 기다린다 */
+    if(map){
+      try{ map.invalidateSize(); }catch(e){}
+      if(!fitted) fitPins(pinPoints());
+      return true;
+    }
+    if(!box.offsetWidth || !box.offsetHeight){
+      if(mapTries++ < 40) setTimeout(initMap,250);
+      return false;
+    }
     map=window.L.map(box,{scrollWheelZoom:false});
     window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
       maxZoom:19, attribution:'&copy; OpenStreetMap contributors'
     }).addTo(map);
+    try{ map.invalidateSize(); }catch(e){}
     var pts=drawMarkers()||[];
-    if(pts.length===1) map.setView(pts[0],15);
-    else if(pts.length) map.fitBounds(pts,{padding:[40,40],maxZoom:15});
+    if(pts.length) fitPins(pts);
     else map.setView([37.6155,126.7157],10);
     var shell=$('#pt-map-shell'); if(shell) shell.classList.remove('is-fallback');
-    setTimeout(function(){ try{ map.invalidateSize(); }catch(e){} },220);
+    setTimeout(function(){ try{ map.invalidateSize(); }catch(e){} if(!fitted) fitPins(pinPoints()); },260);
     return true;
   }
   function loadLeaflet(cb){
@@ -3876,7 +3898,11 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     list=(arr||[]).filter(function(p){ return p && p.name; });
     if(selected && !list.some(function(p){ return p.id===selected; })) selected=null;
     renderCards(); renderFallback();
-    if(map) { var pts=drawMarkers()||[]; if(!pts.length) map.setView([37.6155,126.7157],10); }
+    if(map){
+      var pts=drawMarkers()||[];
+      if(!fitted) fitPins(pinPoints());
+      if(!pts.length) map.setView([37.6155,126.7157],10);
+    }
   }
 
   function dataReady(cb){
@@ -3909,6 +3935,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       loadLeaflet(function(ok){ if(ok) initMap(); });
     });
   }
+
+  window.addEventListener('hashchange',function(){
+    if(!map && window.L && window.ECL_LIVE){ mapTries=0; initMap(); return; }
+    if(map) setTimeout(function(){ try{ map.invalidateSize(); }catch(e){} if(!fitted) fitPins(pinPoints()); },90);
+  });
+  window.addEventListener('resize',function(){ if(map){ try{ map.invalidateSize(); }catch(e){} } },{passive:true});
 
   window.ECL_PARTNERS={
     set:function(arr){ setList(arr); },
