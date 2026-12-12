@@ -682,6 +682,7 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .pt-map-shell{position:relative;margin-top:clamp(20px,3.4vw,32px);border:1px solid var(--line);background:var(--cream2);overflow:hidden;isolation:isolate}
 #pt-map{width:100%;height:clamp(300px,52vw,470px);background:var(--cream2);z-index:0}
 .pt-map-shell.is-fallback #pt-map{display:none}
+.pt-map-shell:not(.is-fallback) .pt-fallback{display:none}
 .pt-fallback{padding:clamp(15px,2.8vw,24px);display:grid;gap:clamp(14px,2.4vw,20px)}
 .pt-fallback[hidden]{display:none}
 .pt-fgroup{display:grid;gap:6px}
@@ -3317,7 +3318,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
 
   /* topbar */
   var bar=$('#topbar'), hero=$('.hero'), dock=$('#dock');
-  var PAGE_NAMES=['main','brand','coffee','wholesale','community','contact'];
+  var PAGE_NAMES=['main','brand','coffee','wholesale','partners','community','contact'];
   var PAGE_ALIAS={consulting:'wholesale', b2b:'wholesale'};
   var pageEls={}, links=$$('.menu a');
   $$('main .page').forEach(function(p){
@@ -3844,10 +3845,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       var head=document.head;
       if(!head){ finish(false); return; }
       var css=document.createElement('link');
-      css.rel='stylesheet'; css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      css.rel='stylesheet'; css.href='assets/leaflet/leaflet.css';
       head.appendChild(css);
       var sc=document.createElement('script');
-      sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      sc.src='assets/leaflet/leaflet.js';
       sc.async=true;
       sc.onload=function(){ finish(true); };
       sc.onerror=function(){ finish(false); };
