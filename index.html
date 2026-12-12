@@ -3835,15 +3835,23 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     fitted=true;
   }
   function initMap(){
-    var box=$('#pt-map');
+    var box=$('#pt-map'), shell=$('#pt-map-shell');
     if(!box || !window.L){ showFallback(); return false; }
-    /* 페이지가 숨어 있으면 지도 크기가 0 이라 위치가 어긋난다 — 보일 때까지 잠시 기다린다 */
     if(map){
       try{ map.invalidateSize(); }catch(e){}
       if(!fitted) fitPins(pinPoints());
       return true;
     }
+    /* fallback 목록이 보이는 동안에는 지도 칸이 display:none 이라 크기가 0 이다.
+       페이지가 화면에 있는지(shell 폭) 먼저 확인하고, 지도를 만들 때만 fallback 을 잠시 치운다. */
+    if(!shell || !shell.offsetWidth){
+      if(mapTries++ < 40) setTimeout(initMap,250);
+      return false;
+    }
+    var hadFallback=shell.classList.contains('is-fallback');
+    shell.classList.remove('is-fallback');
     if(!box.offsetWidth || !box.offsetHeight){
+      if(hadFallback) shell.classList.add('is-fallback');
       if(mapTries++ < 40) setTimeout(initMap,250);
       return false;
     }
@@ -3855,7 +3863,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var pts=drawMarkers()||[];
     if(pts.length) fitPins(pts);
     else map.setView([37.6155,126.7157],10);
-    var shell=$('#pt-map-shell'); if(shell) shell.classList.remove('is-fallback');
+    shell.classList.remove('is-fallback');
     setTimeout(function(){ try{ map.invalidateSize(); }catch(e){} if(!fitted) fitPins(pinPoints()); },260);
     return true;
   }
