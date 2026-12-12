@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0D441A">
+<meta name="description" content="얼리 커피랩(EARLY COFFEE LAB) — 경기도 김포의 스페셜티 커피 로스터리. 당일 로스팅 원두, 드립백, 카페 원두 납품, 카페 창업 컨설팅, 머신 수리.">
+<title>얼리 커피랩 | EARLY COFFEE LAB</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230D441A'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23FAF7ED'/%3E%3Cpath d='M32 18v28M32 30c-6 0-8-3-8-8M32 26c6 0 8-3 8-8' stroke='%230D441A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --cream:#FAF7ED; --cream2:#F2EBD9; --cream3:#FCFAF3;
+  --green:#0D441A; --deep:#082B11; --char:#222222; --brown:#B86B2B;
+  --line:rgba(13,68,26,.18); --line-soft:rgba(13,68,26,.10);
+  --serif:'Hahmlet','Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',Georgia,'Times New Roman',serif;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+  --latin:'Bodoni Moda','Hahmlet',Georgia,'Times New Roman',serif;
+  --nav:64px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cream);color:var(--char);
+  font-family:var(--sans);font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
+:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+::selection{background:rgba(184,107,43,.22)}
+main{display:block}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+section[id]{scroll-margin-top:var(--nav)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:80;
+  color:var(--cream);border-bottom:1px solid rgba(250,247,237,.16);
+  background:linear-gradient(180deg,rgba(8,30,15,.34),rgba(8,30,15,0));
+  transition:background .5s ease,color .5s ease,border-color .5s ease,backdrop-filter .5s ease;
+  padding-top:env(safe-area-inset-top);
+}
+.topbar.solid{
+  background:rgba(250,247,237,.93);color:var(--green);
+  border-bottom-color:var(--line-soft);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.bar{width:100%;margin:0 auto;padding:0 clamp(18px,3.2vw,44px);height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;flex:none}
+.brand-wide{display:block;height:clamp(34px,5vw,42px);width:auto;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.16);transition:box-shadow .45s}
+.topbar.solid .brand-wide{box-shadow:0 0 0 1px rgba(13,68,26,.14)}
+.menu{display:none;align-items:center;gap:clamp(14px,2.2vw,30px)}
+.menu a{
+  position:relative;font-size:10.5px;letter-spacing:.2em;padding:8px 0;opacity:.82;
+  transition:opacity .3s;
+}
+.menu a::after{
+  content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1);
+}
+.menu a:hover,.menu a.on{opacity:1}
+.menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
+.burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;align-items:flex-end}
+.burger span{display:block;height:1px;width:22px;background:currentColor;transition:transform .4s,width .4s}
+.burger span:nth-child(2){width:14px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(3px) rotate(45deg);width:22px}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-3px) rotate(-45deg);width:22px}
+
+/* ---------- drawer ---------- */
+.drawer{
+  position:fixed;inset:0;z-index:90;background:var(--deep);color:var(--cream);
+  padding:calc(env(safe-area-inset-top) + 84px) clamp(24px,7vw,48px) calc(env(safe-area-inset-bottom) + 32px);
+  display:flex;flex-direction:column;
+  transform:translateY(-102%);transition:transform .6s cubic-bezier(.16,1,.3,1),visibility .6s;
+  visibility:hidden;
+}
+.drawer.open{transform:none;visibility:visible}
+.drawer nav{display:flex;flex-direction:column;gap:2px}
+.drawer nav a{
+  display:flex;align-items:baseline;gap:14px;padding:13px 0;
+  border-bottom:1px solid rgba(250,247,237,.14);
+  font-family:var(--serif);font-size:23px;letter-spacing:.01em;
+}
+.drawer nav a .n{font-family:var(--latin);font-size:10px;letter-spacing:.2em;color:rgba(184,107,43,.95);min-width:20px}
+.drawer .dclose{position:absolute;top:calc(env(safe-area-inset-top) + 16px);right:16px;width:44px;height:44px;display:grid;place-items:center;font-size:24px;line-height:1;color:var(--cream)}
+.drawer .dfoot{margin-top:auto;padding-top:28px;font-size:11px;letter-spacing:.12em;color:rgba(250,247,237,.6);line-height:2}
+.drawer .dfoot a{border-bottom:1px solid rgba(250,247,237,.25);padding-bottom:1px}
+.drawer .dfoot .em{font-family:var(--latin);letter-spacing:.3em;font-size:10px;color:rgba(250,247,237,.45);display:block;margin-bottom:14px}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:max(100svh,640px);
+  display:grid;place-items:center;overflow:hidden;
+  padding:calc(var(--nav) + env(safe-area-inset-top) + 30px) 20px calc(env(safe-area-inset-bottom) + 80px);
+  color:var(--cream);text-align:center;isolation:isolate;
+}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:52% 50%;transform:scale(1.02)}
+.hero-veil{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(115% 85% at 50% 34%,rgba(8,43,17,.30) 0%,rgba(8,43,17,.74) 66%,rgba(8,43,17,.90) 100%),
+    linear-gradient(180deg,rgba(8,43,17,.80) 0%,rgba(8,43,17,.34) 34%,rgba(8,43,17,.80) 100%);
+}
+.hero-inner{max-width:860px;width:100%;display:flex;flex-direction:column;align-items:center}
+.hero-emblem{width:clamp(92px,17vw,124px);height:auto;border-radius:50%;margin-bottom:clamp(22px,4vw,32px);box-shadow:0 24px 60px rgba(0,0,0,.38)}
+.hero h1{
+  font-family:var(--latin);font-weight:400;margin:0;
+  font-size:clamp(23px,6.2vw,56px);line-height:1.14;letter-spacing:.15em;margin-right:-.15em;
+}
+.hero .kr{font-family:var(--serif);font-size:clamp(12px,3vw,15px);letter-spacing:.62em;margin:16px -.62em 0 0;color:rgba(250,247,237,.82)}
+.hero .rule{width:1px;height:clamp(26px,5vw,42px);background:rgba(250,247,237,.42);margin:clamp(22px,4vw,30px) 0}
+.hero .tag{font-family:var(--serif);font-size:clamp(15px,3.7vw,20px);line-height:1.95;margin:0;color:rgba(250,247,237,.95);word-break:keep-all}
+.hero .sub{font-size:9.5px;letter-spacing:.34em;margin:20px 0 0;color:rgba(250,247,237,.55)}
+.scroll-cue{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:8.5px;letter-spacing:.32em;color:rgba(250,247,237,.55)}
+.scroll-cue i{display:block;width:1px;height:38px;background:linear-gradient(180deg,rgba(250,247,237,.65),rgba(250,247,237,0));animation:cue 2.6s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.35;transform:scaleY(.65)}50%{opacity:1;transform:scaleY(1)}}
+
+/* hero entry */
+.rise{opacity:0;transform:translateY(16px);animation:rise 1.25s cubic-bezier(.16,1,.3,1) forwards}
+.rise.d1{animation-delay:.15s}.rise.d2{animation-delay:.32s}.rise.d3{animation-delay:.5s}
+.rise.d4{animation-delay:.66s}.rise.d5{animation-delay:.8s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- manifesto ---------- */
+.manifesto{padding:clamp(78px,13vw,156px) 20px clamp(66px,11vw,120px);text-align:center;background:var(--cream)}
+.manifesto .en{font-family:var(--latin);font-style:italic;font-size:clamp(13px,3.2vw,16px);letter-spacing:.04em;color:var(--brown);margin:0 0 clamp(22px,4vw,30px)}
+.manifesto h2{
+  font-family:var(--serif);font-weight:400;margin:0 auto;
+  font-size:clamp(22px,5.3vw,36px);line-height:1.85;letter-spacing:-.01em;
+  max-width:19em;word-break:keep-all;
+}
+.manifesto .sig{margin:clamp(28px,5vw,40px) 0 0;font-size:9.5px;letter-spacing:.34em;color:rgba(34,34,34,.45)}
+.motif{display:block;width:min(148px,38%);height:auto;margin:clamp(34px,6vw,52px) auto 0;opacity:.82}
+
+/* ---------- pages (메뉴별 페이지 전환) ---------- */
+.page{display:none}
+.page.on{display:block}
+.page[hidden]{display:none}
+.page[data-page]:not([data-page="main"]){padding-top:calc(var(--nav) + env(safe-area-inset-top))}
+/* 어두운 섹션으로 시작하는 납품(WHOLESALE) 페이지는 그 섹션이 상단 여백을 직접 갖는다 */
+.page[data-page="wholesale"]{padding-top:0}
+.page[data-page="wholesale"]>#wholesale{padding-top:calc(clamp(64px,10vw,132px) + var(--nav) + env(safe-area-inset-top))}
+.more-cta{display:flex;justify-content:center;margin-top:clamp(34px,5vw,58px)}
+.more-cta .btn{padding:14px 26px;font-size:10px}
+.store .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.store .acts .btn{padding:13px 24px;font-size:10px}
+
+/* ---------- section furniture ---------- */
+.sec{padding:clamp(64px,10vw,132px) 0}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:clamp(26px,4.6vw,46px)}
+.sec-head .num{font-family:var(--latin);font-size:11px;letter-spacing:.2em;color:var(--brown)}
+.sec-head .lbl{font-size:9.5px;letter-spacing:.34em;color:rgba(34,34,34,.55)}
+.sec-head .hr{flex:1;height:1px;background:var(--line-soft)}
+.sec-title{
+  font-family:var(--serif);font-weight:400;margin:0 0 clamp(16px,2.6vw,22px);
+  font-size:clamp(25px,5.4vw,42px);line-height:1.52;letter-spacing:-.012em;word-break:keep-all;
+}
+.lead{font-size:clamp(14px,3.3vw,15.5px);line-height:2;color:rgba(34,34,34,.7);max-width:40em;margin:0;word-break:keep-all}
+.lead.small{font-size:12.5px;color:rgba(34,34,34,.55);line-height:1.9}
+
+/* ---------- highlights ---------- */
+.rows{display:grid;gap:clamp(38px,6vw,76px);margin-top:clamp(34px,5.5vw,60px)}
+.row{display:grid;grid-template-columns:1fr;gap:22px;align-items:center}
+.row .media{position:relative;overflow:hidden;background:var(--cream2);aspect-ratio:1/1}
+.row .media img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.row .media::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(13,68,26,.10)}
+.row:hover .media img{transform:scale(1.035)}
+.row .txt{padding:2px 0}
+.row .idx{font-family:var(--latin);font-size:10.5px;letter-spacing:.3em;color:var(--brown);margin:0 0 14px}
+.row h3{font-family:var(--serif);font-weight:400;font-size:clamp(21px,4.6vw,29px);line-height:1.45;margin:0 0 7px;word-break:keep-all}
+.row .en{font-family:var(--latin);font-style:italic;font-size:13.5px;color:rgba(34,34,34,.5);margin:0 0 18px}
+.row .notes{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin:0 0 18px}
+.row .dsc{font-size:14px;line-height:1.95;color:rgba(34,34,34,.7);margin:0 0 24px;max-width:33em;word-break:keep-all}
+.row .meta{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.row .price-tag{font-family:var(--serif);font-size:15px}
+.row .price-tag em{font-style:normal;font-size:11px;letter-spacing:.14em;color:rgba(34,34,34,.5);margin-left:6px}
+.tlink{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.22em;color:var(--green);padding-bottom:5px;border-bottom:1px solid rgba(13,68,26,.35);transition:border-color .3s,color .3s}
+.tlink:hover{border-color:var(--green);color:var(--deep)}
+.tlink svg{width:12px;height:12px}
+
+/* ---------- button ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border:1px solid rgba(250,247,237,.45);color:var(--cream);
+  padding:15px 28px;font-size:10.5px;letter-spacing:.24em;
+  transition:background .35s,color .35s,border-color .35s;
+}
+.btn:hover{background:var(--cream);color:var(--green);border-color:var(--cream)}
+.btn.dark{background:var(--green);border-color:var(--green);color:var(--cream)}
+.btn.dark:hover{background:var(--deep);border-color:var(--deep);color:var(--cream)}
+
+/* ---------- store band ---------- */
+.store{position:relative;overflow:hidden;background:var(--green);color:var(--cream);text-align:center;padding:clamp(64px,10vw,112px) 20px}
+.store .bgmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,92%);color:rgba(250,247,237,.13);pointer-events:none}
+.store .inner{position:relative;z-index:1;max-width:640px;margin:0 auto}
+.store .lbl{font-size:9.5px;letter-spacing:.34em;color:rgba(184,107,43,.95);margin:0 0 20px}
+.store h2{font-family:var(--serif);font-weight:400;font-size:clamp(23px,5vw,36px);line-height:1.6;margin:0 0 14px;word-break:keep-all}
+.store p{font-size:12.5px;letter-spacing:.03em;line-height:1.9;color:rgba(250,247,237,.68);margin:0 0 32px}
+
+/* ---------- brand ---------- */
+.brand-top{display:grid;gap:clamp(28px,5vw,60px);align-items:start;margin-top:clamp(26px,4vw,44px)}
+.brand-top .copy p{font-size:14.5px;line-height:2.05;color:rgba(34,34,34,.74);margin:0 0 18px;word-break:keep-all;max-width:34em}
+.brand-top .copy p:last-child{margin-bottom:0}
+.brand-top .copy .strong{font-family:var(--serif);font-size:clamp(16px,3.6vw,19px);line-height:1.9;color:var(--green)}
+.logo-frame{background:var(--cream3);border:1px solid var(--line-soft);padding:clamp(14px,3vw,26px)}
+.logo-frame img{width:100%;height:auto}
+.logo-frame figcaption{margin-top:14px;font-size:9.5px;letter-spacing:.24em;color:rgba(34,34,34,.45);text-align:center}
+.areas{margin-top:clamp(44px,7vw,84px);border-top:1px solid var(--line)}
+.area{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:24px 2px 26px;border-bottom:1px solid var(--line)}
+.area .n{font-family:var(--latin);font-size:10.5px;letter-spacing:.22em;color:var(--brown);padding-top:7px}
+.area h3{font-family:var(--serif);font-weight:400;font-size:clamp(17px,3.9vw,21px);margin:0;line-height:1.5}
+.area .body{grid-column:2}
+.area p{margin:8px 0 0;font-size:13.5px;line-height:1.9;color:rgba(34,34,34,.66);word-break:keep-all;max-width:40em}
+.area .ilink{margin-top:10px;display:inline-flex;font-size:10px;letter-spacing:.2em;color:var(--brown);border-bottom:1px solid rgba(184,107,43,.4);padding-bottom:3px}
+.process{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:clamp(40px,6vw,64px);background:var(--line-soft);border:1px solid var(--line-soft)}
+.step{background:var(--cream);padding:22px 18px 24px}
+.step .n{font-family:var(--latin);font-size:10px;letter-spacing:.24em;color:var(--brown);display:block;margin-bottom:12px}
+.step h4{font-family:var(--serif);font-weight:400;font-size:15.5px;margin:0 0 6px}
+.step p{margin:0;font-size:12px;line-height:1.8;color:rgba(34,34,34,.6);word-break:keep-all}
+
+/* ---------- coffee ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin:clamp(22px,4vw,30px) 0 clamp(24px,4vw,34px)}
+.chip{font-size:10.5px;letter-spacing:.14em;padding:9px 15px;border:1px solid var(--line);color:rgba(34,34,34,.66);transition:background .3s,color .3s,border-color .3s}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--cream)}
+.beans{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.bean{display:flex;flex-direction:column;background:var(--cream);padding:0;transition:background .35s;text-align:left;min-width:0}
+.bean:hover{background:var(--cream3)}
+.bean:hover .bthumb img{transform:scale(1.03)}
+.bean .bthumb{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--cream2);border-bottom:1px solid var(--line-soft)}
+.bean .bthumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.bean .bbody{display:flex;flex-direction:column;gap:5px;padding:12px 12px 14px;flex:1}
+.bean .cat{font-size:8.5px;letter-spacing:.2em;color:var(--brown);display:block}
+.bean .bname{display:block;font-family:var(--serif);font-weight:400;font-size:13.5px;line-height:1.4;margin:0;word-break:keep-all}
+.bean .notes{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(13,68,26,.72);line-height:1.55;margin:0}
+.bean .foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:6px;padding-top:10px}
+.bean .p{font-family:var(--serif);font-size:13px;letter-spacing:.01em}
+.bean .p small{font-size:10px;color:rgba(34,34,34,.45);margin-left:4px;letter-spacing:.1em}
+.bean .more{font-size:9px;letter-spacing:.18em;color:rgba(34,34,34,.4)}
+.coffee-note{margin:clamp(20px,3.5vw,28px) 0 0;font-size:11.5px;line-height:1.95;color:rgba(34,34,34,.5);word-break:keep-all}
+.coffee-note a{border-bottom:1px solid rgba(184,107,43,.45);color:var(--brown)}
+
+/* ---------- wholesale ---------- */
+section.dark{background:var(--deep);color:var(--cream)}
+section.dark .sec-head .num{color:rgba(184,107,43,.95)}
+section.dark .sec-head .lbl{color:rgba(250,247,237,.5)}
+section.dark .sec-head .hr{background:rgba(250,247,237,.16)}
+section.dark .sec-title{color:var(--cream)}
+section.dark .lead{color:rgba(250,247,237,.7)}
+.ws-grid{display:grid;gap:clamp(30px,5vw,60px);margin-top:clamp(28px,4.6vw,46px);align-items:start}
+.ws-list{list-style:none;margin:0;padding:0}
+.ws-list li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(250,247,237,.14);font-size:13.5px;line-height:1.85;color:rgba(250,247,237,.82);word-break:keep-all}
+.ws-list li:first-child{padding-top:0}
+.ws-list .dash{flex:none;width:14px;height:1px;background:rgba(184,107,43,.9);margin-top:12px}
+.ws-card{border:1px solid rgba(250,247,237,.22);padding:clamp(22px,4vw,32px);background:rgba(250,247,237,.04)}
+.ws-card .lbl{font-size:9px;letter-spacing:.3em;color:rgba(184,107,43,.95);margin:0 0 14px}
+.ws-card h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,4.2vw,24px);margin:0 0 6px;line-height:1.5}
+.ws-card .sub{font-family:var(--latin);font-style:italic;font-size:12.5px;color:rgba(250,247,237,.5);margin:0 0 20px}
+.ws-card ol{list-style:none;margin:0 0 24px;padding:0;counter-reset:s}
+.ws-card ol li{counter-increment:s;display:flex;gap:12px;font-size:12.5px;line-height:1.8;color:rgba(250,247,237,.78);padding:9px 0;border-top:1px solid rgba(250,247,237,.1)}
+.ws-card ol li::before{content:counter(s,decimal-leading-zero);font-family:var(--latin);font-size:9.5px;letter-spacing:.14em;color:rgba(184,107,43,.95);padding-top:3px}
+.ws-card .fine{font-size:10.5px;line-height:1.8;color:rgba(250,247,237,.45);margin:16px 0 0}
+.ws-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- consulting ---------- */
+.svc{margin-top:clamp(30px,5vw,48px);border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:26px 2px 28px;border-bottom:1px solid var(--line)}
+.svc-row .n{font-family:var(--latin);font-size:10.5px;letter-spacing:.22em;color:var(--brown);padding-top:8px}
+.svc-row h3{font-family:var(--serif);font-weight:400;font-size:clamp(17px,3.9vw,22px);margin:0;line-height:1.5}
+.svc-row p{grid-column:2;margin:8px 0 0;font-size:13.5px;line-height:1.95;color:rgba(34,34,34,.66);word-break:keep-all;max-width:42em}
+
+/* ---------- form ---------- */
+.form-wrap{display:grid;gap:clamp(28px,5vw,56px);margin-top:clamp(40px,6vw,64px);padding-top:clamp(32px,5vw,52px);border-top:1px solid var(--line)}
+.form-head .lbl{font-size:9px;letter-spacing:.3em;color:var(--brown);margin:0 0 12px}
+.form-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,4.2vw,25px);margin:0 0 10px;line-height:1.55}
+.form-head p{margin:0;font-size:12.5px;line-height:1.9;color:rgba(34,34,34,.55);word-break:keep-all}
+.form{display:grid;gap:18px}
+.field label{display:block;font-size:9.5px;letter-spacing:.2em;color:rgba(34,34,34,.55);margin-bottom:6px}
+.field label .req{color:var(--brown)}
+.field input,.field textarea,.field select{
+  width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);
+  padding:9px 1px;font-family:inherit;font-size:15px;color:var(--char);border-radius:0;
+  -webkit-appearance:none;appearance:none;
+}
+.field textarea{min-height:88px;resize:vertical;line-height:1.8}
+.field input::placeholder,.field textarea::placeholder{color:rgba(34,34,34,.3)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-bottom-color:var(--green)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230D441A' stroke-width='1.3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 3px center;background-size:9px;padding-right:22px;border-radius:0}
+.field .err{display:none;font-size:10.5px;color:#A33A2A;margin-top:6px;letter-spacing:.02em}
+.field.bad input,.field.bad textarea{border-bottom-color:#A33A2A}
+.field.bad .err{display:block}
+.form[hidden],.done[hidden]{display:none}
+.form .submit{
+  justify-self:start;margin-top:6px;background:var(--green);color:var(--cream);
+  border:1px solid var(--green);padding:15px 30px;font-size:10.5px;letter-spacing:.24em;
+  transition:background .35s;
+}
+.form .submit:hover{background:var(--deep)}
+.done{border:1px solid var(--line);background:var(--cream3);padding:clamp(22px,4vw,30px)}
+.done .tick{width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--cream);display:grid;place-items:center;font-size:15px;margin-bottom:16px}
+.done h4{font-family:var(--serif);font-weight:400;font-size:18px;margin:0 0 8px}
+.done p{margin:0 0 18px;font-size:12.5px;line-height:1.9;color:rgba(34,34,34,.6);word-break:keep-all}
+.done .summary{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:14px 0;margin-bottom:18px;font-size:12px;line-height:1.9;color:rgba(34,34,34,.72);white-space:pre-wrap;word-break:break-word;max-height:170px;overflow:auto;-webkit-user-select:text;user-select:text}
+.done .summary b{font-weight:500;color:var(--green)}
+.done .acts{display:flex;flex-wrap:wrap;gap:9px}
+.done .acts a,.done .acts button{border:1px solid var(--line);padding:11px 16px;font-size:10px;letter-spacing:.16em;color:var(--green);transition:background .3s,color .3s}
+.done .acts a:hover,.done .acts button:hover{background:var(--green);color:var(--cream);border-color:var(--green)}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;gap:clamp(30px,5vw,64px);margin-top:clamp(26px,4vw,40px);align-items:start}
+.info{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.info li{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;line-height:1.8}
+.info .k{font-size:9.5px;letter-spacing:.2em;color:rgba(34,34,34,.45);padding-top:4px}
+.info .v{word-break:break-word}
+.info .v a{border-bottom:1px solid rgba(13,68,26,.28)}
+.info .v .sub{display:block;font-size:11px;color:rgba(34,34,34,.45);margin-top:3px;letter-spacing:.02em}
+.contact-close{padding-top:6px}
+.contact-close .q{font-family:var(--serif);font-size:clamp(19px,4.4vw,26px);line-height:1.85;margin:0 0 18px;color:var(--green);word-break:keep-all}
+.contact-close .q2{font-size:13px;line-height:1.95;color:rgba(34,34,34,.6);margin:0 0 24px;word-break:keep-all}
+
+/* ---------- footer ---------- */
+.foot{background:var(--cream2);padding:clamp(40px,7vw,64px) 0 calc(env(safe-area-inset-bottom) + 34px);border-top:1px solid var(--line-soft)}
+.foot .inner{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.foot .top{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between}
+.foot .fbrand{display:flex;align-items:center;gap:12px}
+.foot .fbrand img{width:38px;height:38px;border-radius:50%}
+.foot .fbrand .t1{font-family:var(--latin);font-size:12.5px;letter-spacing:.3em;display:block}
+.foot .fbrand .t2{font-size:9px;letter-spacing:.24em;color:rgba(34,34,34,.45);display:block;margin-top:4px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot nav a{font-size:9.5px;letter-spacing:.2em;color:rgba(34,34,34,.55)}
+.foot nav a:hover{color:var(--green)}
+.foot .bottom{margin-top:clamp(24px,4vw,34px);padding-top:18px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:10.5px;letter-spacing:.06em;color:rgba(34,34,34,.4)}
+
+/* ---------- dock ---------- */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;
+  background:rgba(250,247,237,.96);border-top:1px solid var(--line-soft);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  padding-bottom:env(safe-area-inset-bottom);
+  transform:translateY(115%);transition:transform .45s cubic-bezier(.16,1,.3,1);
+}
+.dock.show{transform:none}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;font-size:11px;letter-spacing:.14em;color:var(--green)}
+.dock a+a{border-left:1px solid var(--line-soft)}
+.dock a svg{width:13px;height:13px;flex:none}
+body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:130;display:grid;align-items:end;justify-items:center}
+.modal[hidden]{display:none}
+.modal .bd{position:absolute;inset:0;background:rgba(6,20,10,.6);opacity:0;transition:opacity .35s;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sheet{
+  position:relative;width:100%;max-width:900px;max-height:93svh;overflow:auto;overscroll-behavior:contain;
+  background:var(--cream);border-radius:16px 16px 0 0;
+  padding-bottom:calc(env(safe-area-inset-bottom) + 22px);
+  transform:translateY(30px);opacity:0;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .35s;
+}
+.modal.open .bd{opacity:1}
+.modal.open .sheet{transform:none;opacity:1}
+.sheet-bar{
+  position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:9px 10px 9px 18px;background:rgba(250,247,237,.96);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.sheet-bar span{font-size:8px;letter-spacing:.3em;color:rgba(34,34,34,.42)}
+.sheet-x{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:19px;line-height:1;color:var(--green);flex:none}
+.sheet-x:hover{background:rgba(13,68,26,.07)}
+.sheet-body{display:grid;grid-template-columns:1fr}
+.sheet-media{position:relative;background:var(--cream2);aspect-ratio:1/1;overflow:hidden}
+.sheet-media img{width:100%;height:100%;object-fit:cover}
+.sheet-media.contain img{object-fit:contain}
+.sheet-media .cap{position:absolute;left:12px;bottom:10px;font-size:8.5px;letter-spacing:.2em;color:rgba(250,247,237,.85);background:rgba(8,43,17,.55);padding:4px 8px}
+.sheet-media.mono{display:grid;place-items:center}
+.sheet-media.mono img{width:44%;height:auto;opacity:.9}
+.sheet-info{padding:clamp(20px,4vw,32px)}
+.sheet-info .cat{font-size:9px;letter-spacing:.28em;color:var(--brown);margin:0 0 12px}
+.sheet-info h3{font-family:var(--serif);font-weight:400;font-size:clamp(21px,4.6vw,27px);line-height:1.45;margin:0 0 6px;word-break:keep-all}
+.sheet-info .en{font-family:var(--latin);font-style:italic;font-size:12.5px;color:rgba(34,34,34,.5);margin:0 0 16px}
+.sheet-info .notes{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin:0 0 18px}
+.sheet-info .dsc{font-size:13.5px;line-height:1.95;color:rgba(34,34,34,.72);margin:0 0 20px;word-break:keep-all}
+.spec{width:100%;border-collapse:collapse;margin:0 0 22px}
+.spec th,.spec td{text-align:left;font-weight:400;font-size:12px;padding:8px 0;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.spec th{width:42%;color:rgba(34,34,34,.5);font-size:10.5px;letter-spacing:.1em;padding-right:12px}
+.buys{margin:0 0 8px;border-top:1px solid var(--line)}
+.buys a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line-soft);font-size:13px;transition:padding-left .3s,color .3s}
+.buys a:hover{padding-left:6px;color:var(--green)}
+.buys .sz{font-size:12.5px}
+.buys .pr{font-family:var(--serif);font-size:13.5px}
+.buys .ar{font-size:10px;letter-spacing:.16em;color:rgba(34,34,34,.4)}
+.sheet-info .fine{font-size:10.5px;line-height:1.8;color:rgba(34,34,34,.45);margin:12px 0 0}
+
+/* ---------- account (header) ---------- */
+.acc{display:none;align-items:center;gap:7px;justify-self:end;min-width:0}
+.acc button{font-size:10px;letter-spacing:.16em;padding:8px 12px;border:1px solid rgba(250,247,237,.42);color:inherit;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.acc button:hover{background:var(--cream);color:var(--green);border-color:var(--cream)}
+.topbar.solid .acc button{border-color:rgba(13,68,26,.28)}
+.topbar.solid .acc button:hover{background:var(--green);color:var(--cream);border-color:var(--green)}
+.acc .who{display:inline-flex;align-items:center;gap:7px;max-width:180px;font-size:10px;letter-spacing:.08em;padding:8px 2px;overflow:hidden;color:inherit}
+.acc .who .tg{flex:none;font-size:8px;letter-spacing:.1em;padding:2px 5px;border:1px solid currentColor;opacity:.85}
+.acc .who.biz .tg{color:var(--brown);border-color:rgba(184,107,43,.55);opacity:1}
+.acc .who .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc .dot{opacity:.45;font-size:10px}
+.drawer{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.drawer .dacc{margin-top:22px;padding-top:20px;border-top:1px solid rgba(250,247,237,.14);display:flex;flex-wrap:wrap;gap:8px}
+.drawer .dacc .me{width:100%;font-size:11px;letter-spacing:.06em;color:rgba(250,247,237,.72);margin-bottom:2px}
+.drawer .dacc .me b{font-weight:400;color:var(--cream)}
+.drawer .dacc button{flex:1;min-width:130px;border:1px solid rgba(250,247,237,.42);padding:13px 10px;font-size:10.5px;letter-spacing:.18em;text-align:center;color:var(--cream);transition:background .3s,color .3s}
+.drawer .dacc button:hover{background:var(--cream);color:var(--green)}
+
+/* ---------- b2b member panel ---------- */
+.b2b{margin-top:clamp(30px,4.6vw,48px);border-top:1px solid rgba(250,247,237,.18);padding-top:clamp(24px,3.8vw,36px)}
+.b2b-head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.b2b-head .lbl{font-size:9px;letter-spacing:.3em;color:rgba(184,107,43,.95);margin:0 0 7px}
+.b2b-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(18px,4vw,23px);margin:0;line-height:1.5}
+.b2b-who{font-size:11.5px;letter-spacing:.04em;color:rgba(250,247,237,.66)}
+.b2b-who b{font-weight:400;color:var(--cream)}
+.b2b-who .tg{font-size:8px;letter-spacing:.1em;padding:2px 5px;border:1px solid rgba(184,107,43,.6);color:rgba(184,107,43,.95);margin-right:6px}
+.b2b-lock{border:1px dashed rgba(250,247,237,.3);background:rgba(250,247,237,.03);padding:clamp(20px,3.6vw,28px)}
+.b2b-lock p{margin:0 0 16px;font-size:12.5px;line-height:1.9;color:rgba(250,247,237,.66);word-break:keep-all;max-width:40em}
+.b2b-lock p b{font-weight:400;color:var(--cream)}
+.b2b-acts{display:flex;flex-wrap:wrap;gap:8px}
+.b2b-acts .btn{padding:12px 20px;font-size:10px}
+.b2b-acts .ghost{border-color:rgba(184,107,43,.7);color:rgba(240,200,138,.95)}
+.b2b-acts .ghost:hover{background:rgba(184,107,43,.9);border-color:rgba(184,107,43,.9);color:var(--cream)}
+.b2b-table{margin:0 0 14px;border-top:1px solid rgba(250,247,237,.22)}
+.wrow{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(250,247,237,.11)}
+.wrow.hd{padding:8px 0;border-bottom:1px solid rgba(250,247,237,.22)}
+.wrow.hd span{font-size:8.5px;letter-spacing:.24em;color:rgba(250,247,237,.45)}
+.wrow .wn{font-size:12.5px;line-height:1.6;color:rgba(250,247,237,.9);word-break:keep-all;flex:1;min-width:0}
+.wrow .wn em{font-style:normal;font-size:10.5px;letter-spacing:.1em;color:rgba(250,247,237,.45);margin-left:7px}
+.wrow .wp{flex:none;font-family:var(--serif);font-size:14px;color:var(--cream);white-space:nowrap;text-align:right}
+.wrow .wp s{display:block;font-size:10.5px;color:rgba(250,247,237,.4);text-decoration-thickness:1px}
+.b2b-notes{list-style:none;margin:0 0 20px;padding:0}
+.b2b-notes li{position:relative;padding-left:12px;font-size:10.5px;line-height:1.85;color:rgba(250,247,237,.5);word-break:keep-all}
+.b2b-notes li::before{content:"·";position:absolute;left:2px;color:rgba(184,107,43,.9)}
+.b2b-msg{margin:14px 0 0;padding:12px 14px;border-left:2px solid rgba(184,107,43,.9);background:rgba(184,107,43,.1);font-size:11.5px;line-height:1.85;color:rgba(250,247,237,.82);word-break:keep-all}
+.b2b-msg[hidden]{display:none}
+
+/* ---------- community ---------- */
+.cb-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:clamp(18px,3.4vw,26px) 0 0}
+.cb-filters{display:flex;flex-wrap:wrap;gap:7px}
+.bchip{font-size:10.5px;letter-spacing:.14em;padding:9px 15px;border:1px solid var(--line);color:rgba(34,34,34,.66);transition:background .3s,color .3s,border-color .3s}
+.bchip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--cream)}
+.cb-write{border:1px solid var(--green);background:var(--green);color:var(--cream);padding:11px 20px;font-size:10px;letter-spacing:.2em;transition:background .3s;white-space:nowrap}
+.cb-write:hover{background:var(--deep)}
+.posts{list-style:none;margin:clamp(16px,3vw,24px) 0 0;padding:0;border-top:1px solid var(--line)}
+.posts li{border-bottom:1px solid var(--line-soft)}
+.post-open{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 13px;padding:17px 2px 18px;width:100%;align-items:baseline}
+.post-open:hover .ptitle{color:var(--green)}
+.pcat{font-size:8px;letter-spacing:.16em;padding:3px 6px;border:1px solid var(--line);color:rgba(34,34,34,.6);white-space:nowrap}
+.pcat.notice{background:var(--green);border-color:var(--green);color:var(--cream)}
+.pcat.roast{color:var(--brown);border-color:rgba(184,107,43,.42)}
+.pcat.review{color:var(--brown);border-color:rgba(184,107,43,.42)}
+.pcat.guest{color:rgba(34,34,34,.5)}
+.ptitle{font-family:var(--serif);font-size:clamp(14.5px,3.4vw,16px);line-height:1.55;word-break:keep-all;transition:color .3s}
+.pmeta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;letter-spacing:.05em;color:rgba(34,34,34,.45)}
+.pmeta .biz{color:rgba(184,107,43,.9)}
+.cb-empty{padding:34px 4px;text-align:center;font-size:12.5px;color:rgba(34,34,34,.45)}
+.cb-note{margin:clamp(16px,3vw,22px) 0 0;font-size:11px;line-height:1.9;color:rgba(34,34,34,.45);word-break:keep-all}
+
+/* ---------- auth / board sheets ---------- */
+.auth-sheet,.board-sheet{max-width:600px}
+.auth-body,.board-body{padding:clamp(20px,4vw,30px)}
+.auth-tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:24px}
+.auth-tabs button{flex:1;padding:12px 6px;font-size:10.5px;letter-spacing:.2em;color:rgba(34,34,34,.45);border-bottom:2px solid transparent;margin-bottom:-1px;text-align:center;transition:color .3s,border-color .3s}
+.auth-tabs button[aria-selected="true"]{color:var(--green);border-bottom-color:var(--green)}
+.auth-h{font-family:var(--serif);font-weight:400;font-size:clamp(18px,4vw,22px);margin:0 0 6px;line-height:1.5}
+.auth-sub{font-size:11.5px;color:rgba(34,34,34,.55);margin:0 0 20px;line-height:1.85;word-break:keep-all}
+.mtype{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.mtype button{border:1px solid var(--line);padding:12px 8px;font-size:10.5px;letter-spacing:.14em;text-align:center;color:rgba(34,34,34,.62);line-height:1.5;transition:background .3s,color .3s,border-color .3s}
+.mtype button small{display:block;font-size:9px;letter-spacing:.04em;opacity:.7;margin-top:2px}
+.mtype button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--cream)}
+.auth-note{display:none;margin:0 0 16px;padding:11px 13px;border-left:2px solid #A33A2A;background:rgba(163,58,42,.07);font-size:11px;line-height:1.8;color:#8E3224;word-break:keep-all}
+.auth-note.on{display:block}
+.auth-fine{margin:18px 0 0;font-size:10.5px;line-height:1.8;color:rgba(34,34,34,.45);word-break:keep-all}
+.auth-fine .linkish{border-bottom:1px solid rgba(13,68,26,.35);color:var(--green);padding:0 1px}
+.bview .pcat{display:inline-block;margin-bottom:14px}
+.bview h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,4.2vw,24px);line-height:1.5;margin:0 0 10px;word-break:keep-all}
+.bview .bmeta{font-size:10.5px;letter-spacing:.06em;color:rgba(34,34,34,.45);padding-bottom:18px;border-bottom:1px solid var(--line-soft);margin-bottom:20px;word-break:break-word}
+.bview .btext{margin:0;font-size:14px;line-height:2;color:rgba(34,34,34,.78);white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
+.bacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.bacts button{border:1px solid var(--line);padding:10px 15px;font-size:10px;letter-spacing:.16em;color:rgba(34,34,34,.6);transition:background .3s,color .3s,border-color .3s}
+.bacts button:hover{background:var(--green);border-color:var(--green);color:var(--cream)}
+.bacts .del:hover{background:#A33A2A;border-color:#A33A2A}
+.pw-row{display:none;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.pw-row.on{display:flex}
+.pw-row input{flex:1;min-width:140px;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 1px;font-family:inherit;font-size:14px;border-radius:0}
+.pw-row input:focus{outline:none;border-bottom-color:var(--green)}
+.pw-row button{border:1px solid var(--green);color:var(--green);padding:9px 14px;font-size:10px;letter-spacing:.14em}
+.pw-row button:hover{background:var(--green);color:var(--cream)}
+.pw-row .cancel{border-color:var(--line);color:rgba(34,34,34,.5)}
+.pw-row .cancel:hover{background:rgba(13,68,26,.07);color:var(--green);border-color:var(--line)}
+.notice-body{padding:clamp(22px,4vw,32px);text-align:center}
+.notice-body .ic{width:44px;height:44px;border-radius:50%;background:rgba(13,68,26,.08);color:var(--green);display:grid;place-items:center;margin:0 auto 16px;font-size:18px}
+.notice-body h3{font-family:var(--serif);font-weight:400;font-size:clamp(17px,4vw,21px);margin:0 0 10px;line-height:1.55;word-break:keep-all}
+.notice-body p{margin:0 0 18px;font-size:12.5px;line-height:1.95;color:rgba(34,34,34,.62);word-break:keep-all}
+.notice-body .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.notice-body .acts button{border:1px solid var(--line);padding:12px 18px;font-size:10px;letter-spacing:.16em;color:var(--green)}
+.notice-body .acts button:hover{background:var(--green);color:var(--cream);border-color:var(--green)}
+.notice-body .acts .prim{background:var(--green);color:var(--cream);border-color:var(--green)}
+.notice-body .acts .prim:hover{background:var(--deep)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,14px);z-index:200;max-width:calc(100% - 36px);background:var(--deep);color:var(--cream);padding:12px 18px;font-size:11.5px;letter-spacing:.02em;line-height:1.6;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 12px 34px rgba(8,43,17,.3);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- admin ---------- */
+.foot .bottom .foot-admin{font-size:8.5px;letter-spacing:.24em;padding:5px 10px;border:1px solid rgba(13,68,26,.14);color:rgba(34,34,34,.36);transition:color .3s,border-color .3s,background .3s}
+.foot .bottom .foot-admin:hover{color:var(--green);border-color:var(--line);background:rgba(13,68,26,.05)}
+.acc .adm{border-color:rgba(184,107,43,.62);color:#B86B2B}
+.acc .adm:hover{background:var(--brown);border-color:var(--brown);color:var(--cream)}
+.topbar.solid .acc .adm{border-color:rgba(184,107,43,.5);color:var(--brown)}
+.topbar.solid .acc .adm:hover{background:var(--brown);border-color:var(--brown);color:var(--cream)}
+.drawer .dacc button.adm{border-color:rgba(184,107,43,.7);color:rgba(240,200,138,.95)}
+.admin-sheet{max-width:600px}
+.admin-sheet.wide{max-width:960px}
+.admin-bar .adm-bar-acts{display:flex;align-items:center;gap:5px;flex:none}
+.adm-mini{font-size:9px;letter-spacing:.14em;color:rgba(34,34,34,.5);padding:7px 9px;border:1px solid var(--line-soft);white-space:nowrap}
+.adm-mini:hover{color:var(--green);border-color:var(--line)}
+.admin-body{padding:clamp(16px,3.4vw,26px)}
+.adm-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin-bottom:16px}
+.adm-tabs button{background:var(--cream);padding:11px 3px;font-size:9px;letter-spacing:.06em;color:rgba(34,34,34,.55);text-align:center;line-height:1.5}
+.adm-tabs button em{display:block;font-style:normal;font-family:var(--latin);font-size:7.5px;letter-spacing:.16em;color:rgba(184,107,43,.8);margin-bottom:3px}
+.adm-tabs button[aria-selected="true"]{background:var(--green);color:var(--cream)}
+.adm-tabs button[aria-selected="true"] em{color:rgba(240,200,138,.95)}
+.adm-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:0 0 5px}
+.adm-head h4{font-family:var(--serif);font-weight:400;font-size:17px;margin:0;line-height:1.5}
+.adm-head h4 em{font-style:normal;font-size:10.5px;color:rgba(34,34,34,.45);margin-left:7px;letter-spacing:.04em}
+.adm-hint{margin:0 0 13px;font-size:10.5px;line-height:1.85;color:rgba(34,34,34,.45);word-break:keep-all}
+.adm-hint.on{color:#8E3224}
+.adm-btn{border:1px solid var(--line);padding:9px 13px;font-size:9px;letter-spacing:.14em;color:var(--green);white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.adm-btn:hover{background:rgba(13,68,26,.06)}
+.adm-btn.prim{background:var(--green);border-color:var(--green);color:var(--cream)}
+.adm-btn.prim:hover{background:var(--deep)}
+.adm-btn.del{color:#A33A2A;border-color:rgba(163,58,42,.3)}
+.adm-btn.del:hover{background:#A33A2A;border-color:#A33A2A;color:var(--cream)}
+.adm-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--cream)}
+.adm-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.adm-list li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.adm-thumb{width:54px;height:46px;background:var(--cream2);overflow:hidden;display:grid;place-items:center}
+.adm-thumb img{width:100%;height:100%;object-fit:cover}
+.adm-thumb span{font-size:7px;letter-spacing:.1em;color:rgba(34,34,34,.38)}
+.adm-nm{font-family:var(--serif);font-size:13.5px;line-height:1.5;word-break:keep-all}
+.adm-sub{font-size:10px;letter-spacing:.03em;color:rgba(34,34,34,.45);margin-top:2px;line-height:1.6}
+.adm-sub .b{color:rgba(184,107,43,.9)}
+.adm-acts2{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.adm-acts2 .adm-btn{padding:7px 10px;font-size:8.5px}
+.adm-form{display:grid;gap:15px}
+.adm-sec{padding-top:4px}
+.adm-sec-h{font-size:9px;letter-spacing:.2em;color:rgba(34,34,34,.45);padding-bottom:7px;margin-bottom:3px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.adm-grid2{display:grid;gap:12px}
+.adm-line{display:grid;gap:6px;align-items:center;margin-bottom:5px}
+.adm-line input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:7px 1px;font-family:inherit;font-size:13px;color:var(--char);border-radius:0}
+.adm-line input:focus{outline:none;border-bottom-color:var(--green)}
+.adm-line input::placeholder{color:rgba(34,34,34,.28)}
+.adm-line.sz{grid-template-columns:minmax(0,1fr) 86px minmax(0,1.05fr) 30px}
+.adm-line.dt{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 30px}
+.adm-line.ws{grid-template-columns:minmax(0,1.25fr) 76px 84px 84px 30px}
+.adm-line .x{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line-soft);font-size:12px;color:rgba(163,58,42,.75);line-height:1}
+.adm-line .x:hover{background:rgba(163,58,42,.08);border-color:rgba(163,58,42,.3)}
+.adm-hd{display:grid;gap:6px;font-size:8px;letter-spacing:.14em;color:rgba(34,34,34,.38);padding-bottom:4px;border-bottom:1px solid var(--line-soft);margin-bottom:6px}
+.adm-hd.sz{grid-template-columns:minmax(0,1fr) 86px minmax(0,1.05fr) 30px}
+.adm-hd.dt{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 30px}
+.adm-hd.ws{grid-template-columns:minmax(0,1.25fr) 76px 84px 84px 30px}
+.adm-pv{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.adm-pv .box{width:104px;height:88px;background:var(--cream2);display:grid;place-items:center;overflow:hidden;border:1px solid var(--line-soft);flex:none}
+.adm-pv .box img{width:100%;height:100%;object-fit:cover}
+.adm-pv .box span{font-size:8px;letter-spacing:.12em;color:rgba(34,34,34,.38)}
+.adm-file{display:inline-flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.14em;color:var(--green);border:1px solid var(--line);padding:9px 12px;cursor:pointer;white-space:nowrap}
+.adm-file:hover{background:rgba(13,68,26,.05)}
+.adm-file input{display:none}
+.adm-toggle{display:flex;gap:0;border:1px solid var(--line)}
+.adm-toggle button{padding:9px 14px;font-size:9px;letter-spacing:.12em;color:rgba(34,34,34,.55)}
+.adm-toggle button[aria-pressed="true"]{background:var(--green);color:var(--cream)}
+.adm-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:4px}
+.adm-mem{border:1px solid var(--line-soft);padding:12px 13px;display:grid;gap:8px;margin-bottom:8px}
+.adm-mem .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.adm-mem .nm{font-family:var(--serif);font-size:14px;line-height:1.5}
+.adm-mem .tags{display:flex;gap:4px;flex-wrap:wrap}
+.adm-tag{font-size:7.5px;letter-spacing:.1em;padding:2px 5px;border:1px solid currentColor;color:rgba(34,34,34,.45)}
+.adm-tag.biz{color:var(--brown)}
+.adm-tag.on{color:rgba(13,68,26,.8)}
+.adm-tag.wait{color:#8a6b1f}
+.adm-tag.off{color:#A33A2A}
+.adm-kv{display:grid;grid-template-columns:58px minmax(0,1fr);gap:1px 10px;font-size:11px;line-height:1.8;color:rgba(34,34,34,.72);word-break:break-all}
+.adm-kv .k{font-size:8.5px;letter-spacing:.12em;color:rgba(34,34,34,.4);padding-top:3px}
+.adm-kv .empty{color:rgba(34,34,34,.3)}
+.adm-lock{border:1px dashed rgba(13,68,26,.25);background:rgba(13,68,26,.03);padding:18px;text-align:center}
+.adm-lock p{margin:0 0 12px;font-size:11.5px;line-height:1.9;color:rgba(34,34,34,.6);word-break:keep-all}
+#notice{z-index:170}
+.admin-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.admin-body{padding-bottom:calc(env(safe-area-inset-bottom) + 20px)}
+.buys .nobuy{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line-soft);font-size:13px;opacity:.62}
+@media (max-width:599px){
+  .adm-hd{display:none}
+  .adm-line.sz{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;gap:4px 8px}
+  .adm-line.sz .in-label{grid-column:1;grid-row:1}
+  .adm-line.sz .in-price{grid-column:2;grid-row:1}
+  .adm-line.sz .in-no{grid-column:1/3;grid-row:2}
+  .adm-line.sz .x{grid-column:3;grid-row:1/3;align-self:center}
+  .adm-line.dt{grid-template-columns:minmax(0,1fr) 28px;gap:4px 8px}
+  .adm-line.dt .in-v{grid-column:1;grid-row:2}
+  .adm-line.dt .x{grid-column:2;grid-row:1/3;align-self:center}
+  .adm-line.ws{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;gap:4px 8px}
+  .adm-line.ws .in-name{grid-column:1;grid-row:1}
+  .adm-line.ws .in-size{grid-column:2;grid-row:1}
+  .adm-line.ws .in-retail{grid-column:1;grid-row:2}
+  .adm-line.ws .in-price{grid-column:2;grid-row:2}
+  .adm-line.ws .x{grid-column:3;grid-row:1/3;align-self:center}
+  .adm-line input{font-size:12.5px}
+  .adm-list li{grid-template-columns:46px minmax(0,1fr);row-gap:7px}
+  .adm-list .adm-acts2{grid-column:1/3;justify-content:flex-start}
+  .adm-thumb{width:46px;height:40px}
+  .adm-head h4{font-size:16px}
+  .adm-tabs button{padding:9px 2px;font-size:8.5px;letter-spacing:.02em}
+}
+
+/* ---------- responsive ---------- */
+@media (min-width:560px){
+  .beans{grid-template-columns:repeat(3,1fr)}
+  .process{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:760px){
+  .row{grid-template-columns:1.02fr .98fr;gap:clamp(28px,4.6vw,64px)}
+  .row:nth-child(even) .media{order:2}
+  .brand-top{grid-template-columns:1.15fr .85fr}
+  .dark .ws-grid,.ws-grid{grid-template-columns:1.1fr .9fr}
+  .form-wrap{grid-template-columns:.9fr 1.1fr;align-items:start}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .sheet-body{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+  .sheet-media{aspect-ratio:auto;min-height:380px;align-self:stretch}
+  .sheet{border-radius:4px;max-height:88svh}
+  .modal{align-items:center;padding:28px}
+}
+@media (min-width:900px){
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+  .brand{justify-self:start}
+  .menu{display:flex;justify-self:center}
+  .acc{display:flex}
+  .wrow .wn{font-size:13px}
+  .burger{display:none}
+  .drawer{display:none}
+  .beans{grid-template-columns:repeat(6,1fr)}
+  #coffee .wrap{max-width:1380px}
+  .area{grid-template-columns:70px 250px 1fr;gap:6px 22px;align-items:baseline}
+  .area .body{grid-column:auto}
+  .area h3{padding-top:4px}
+  .area p{margin-top:0}
+  .svc-row{grid-template-columns:70px 250px 1fr;gap:6px 22px;align-items:baseline}
+  .svc-row p{grid-column:auto;margin-top:0}
+  body{padding-bottom:0}
+}
+@media (min-width:1100px){
+  .hero h1{letter-spacing:.18em;margin-right:-.18em}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+  .rise{opacity:1;transform:none}
+}
+</style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}.rise{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="bar">
+    <a class="brand" href="#main" aria-label="얼리 커피랩 홈">
+      <img class="brand-wide" src="assets/logo-wide.jpg" alt="EARLY COFFEE LAB">
+    </a>
+    <nav class="menu" aria-label="주요 메뉴">
+      <a href="#main">MAIN</a>
+      <a href="#brand">BRAND</a>
+      <a href="#coffee">COFFEE</a>
+      <a href="#wholesale">WHOLESALE</a>
+      <a href="#community">COMMUNITY</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+    <div class="acc" id="acc" aria-label="회원 메뉴">
+      <button type="button" data-auth="login">LOGIN</button>
+      <button type="button" data-auth="join">JOIN</button>
+    </div>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <button class="dclose" id="dclose" aria-label="메뉴 닫기">×</button>
+  <nav aria-label="모바일 메뉴">
+    <a href="#main"><span class="n">01</span>MAIN</a>
+    <a href="#brand"><span class="n">02</span>BRAND</a>
+    <a href="#coffee"><span class="n">03</span>COFFEE</a>
+    <a href="#wholesale"><span class="n">04</span>WHOLESALE</a>
+    <a href="#consulting"><span class="n">05</span>CONSULTING</a>
+    <a href="#community"><span class="n">06</span>COMMUNITY</a>
+    <a href="#contact"><span class="n">07</span>CONTACT</a>
+  </nav>
+  <div class="dacc" id="dacc"></div>
+  <div class="dfoot">
+    <span class="em">EARLY COFFEE LAB</span>
+    업무폰 <a href="tel:01084531330">010-8453-1330</a><br>
+    이메일 <a href="mailto:early.aid@gmail.com">early.aid@gmail.com</a><br>
+    경기도 김포시
+  </div>
+</div>
+
+<main>
+  <div class="page on" data-page="main" id="page-main">
+  <!-- HERO / MAIN -->
+  <section class="hero" id="main">
+    <div class="hero-bg"><img src="assets/hero.jpg" alt="얼리 커피랩 원두 패키지와 원두" fetchpriority="high"></div>
+    <div class="hero-veil"></div>
+    <div class="hero-inner">
+      <img class="hero-emblem rise" src="assets/emblem.png" alt="얼리 커피랩 엠블럼">
+      <h1 class="rise d1">EARLY COFFEE LAB</h1>
+      <p class="kr rise d2">얼리 커피랩</p>
+      <div class="rule rise d2"></div>
+      <p class="tag rise d3">좋은 커피는 서두르지 않습니다.<br>매일 아침, 소량으로 볶아 보내드립니다.</p>
+      <p class="sub rise d4">SPECIALTY COFFEE ROASTERY · GIMPO</p>
+    </div>
+    <div class="scroll-cue"><span>SCROLL</span><i></i></div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto">
+    <p class="en rv">Roasted early, in small batches.</p>
+    <h2 class="rv">좋은 한 잔은 서두르지 않습니다.<br>생두를 고르고, 프로파일을 잡고,<br>마시는 그 순간까지.</h2>
+    <p class="sig rv">EARLY COFFEE LAB — GIMPO</p>
+    <img class="motif rv" src="assets/emblem.png" alt="얼리 커피랩 선인장 심볼" loading="lazy">
+  </section>
+
+  <!-- SELECTED -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="lbl">SELECTED BEANS</span><span class="hr"></span>
+      </div>
+      <h2 class="sec-title rv">가장 많이 찾는 세 가지</h2>
+      <p class="lead rv">매일 나가는 원두부터 향이 살아 있는 게이샤까지. 지금 스마트스토어에서 판매 중인 대표 원두입니다.</p>
+
+      <div class="rows" id="sel-rows">
+        <article class="row rv">
+          <div class="media"><img src="assets/card-peanut.jpg" alt="피넛버터 블렌드" loading="lazy"></div>
+          <div class="txt">
+            <p class="idx">01 / BLEND</p>
+            <h3>피넛버터 블렌드</h3>
+            <p class="en">Peanut Butter Blend</p>
+            <p class="notes">Peanut · Roasted Almond · Butter</p>
+            <p class="dsc">얼리의 첫 번째 블렌딩. 브라질 세하도와 과테말라 원두를 미디엄 다크로 볶아 땅콩버터처럼 고소하고, 산미 없이 진한 바디를 냅니다. 우유를 더하면 더 부드럽습니다.</p>
+            <div class="meta">
+              <span class="price-tag">10,500원<em>200g부터</em></span>
+              <a class="tlink" href="https://smartstore.naver.com/early-/products/12294647405" target="_blank" rel="noopener">스마트스토어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="row rv">
+          <div class="media"><img src="assets/card-abaya.jpg" alt="에티오피아 아바야 게이샤" loading="lazy"></div>
+          <div class="txt">
+            <p class="idx">02 / SINGLE ORIGIN</p>
+            <h3>에티오피아 아바야 게이샤</h3>
+            <p class="en">Ethiopia Abaya Geisha G1 Natural</p>
+            <p class="notes">Cranberry · Plum · Peach</p>
+            <p class="dsc">에티오피아 게라나 아바야 지역의 게이샤 G1 내추럴. 크랜베리와 자두의 상큼함, 복숭아의 달콤한 향이 어우러집니다. 미디엄 라이트로 볶아 향을 살렸습니다.</p>
+            <div class="meta">
+              <span class="price-tag">11,500원<em>200g부터</em></span>
+              <a class="tlink" href="https://smartstore.naver.com/early-/products/11453328682" target="_blank" rel="noopener">스마트스토어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="row rv">
+          <div class="media"><img src="assets/pack-espresso.jpg" alt="이클립스 디카페인" loading="lazy"></div>
+          <div class="txt">
+            <p class="idx">03 / DECAF</p>
+            <h3>이클립스 디카페인</h3>
+            <p class="en">Eclipse Decaf</p>
+            <p class="notes">Roasted Nut · Cocoa · Soft Body</p>
+            <p class="dsc">과테말라 디카페인 원두를 고소하게 볶았습니다. 카페인 부담 없이 저녁에도 한 잔. 산미 없이 부드럽게 내려집니다.</p>
+            <div class="meta">
+              <span class="price-tag">14,000원<em>200g부터</em></span>
+              <a class="tlink" href="https://smartstore.naver.com/early-/products/12319637384" target="_blank" rel="noopener">스마트스토어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="more-cta rv" id="sel-more"><a class="btn dark" href="#coffee">전체 원두 보기 <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- STORE BAND -->
+  <section class="store">
+    <svg class="bgmark" viewBox="0 0 320 96" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
+      <circle cx="62" cy="30" r="11"/><g stroke-width=".9"><path d="M62 15v-6M62 45v6M47 30h-6M77 30h6M51 19l-4-4M73 19l4-4M51 41l-4 4M73 41l4 4"/></g>
+      <path d="M14 78h130M20 84h120"/><path d="M26 78l24-24 22 24M70 78l20-19 20 19"/>
+      <path d="M150 78V46a9 9 0 0 1 18 0v32"/><path d="M150 62h-9a6 6 0 0 1-6-6V45M168 56h9a6 6 0 0 0 6-6V39"/>
+      <path d="M246 26a14 14 0 1 0 13 19 11 11 0 1 1-13-19z"/><path d="M196 78h110M204 84h94"/>
+      <path d="M214 78l20-16 18 16M244 78l18-13 16 13"/>
+    </svg>
+    <div class="inner rv">
+      <p class="lbl">ONLINE STORE</p>
+      <h2>오늘 볶은 원두는<br>스마트스토어에서 만나보세요</h2>
+      <p>주문 후 당일 로스팅 · 전국 배송 · 네이버페이 결제</p>
+      <div class="acts">
+        <a class="btn" href="https://smartstore.naver.com/early-" target="_blank" rel="noopener">스마트스토어 바로가기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WHOLESALE / CONSULTING CTA -->
+  <section class="sec" id="main-wholesale" style="background:var(--cream2);border-top:1px solid var(--line-soft)">
+    <div class="wrap" style="text-align:center;max-width:780px">
+      <div class="sec-head rv" style="justify-content:center">
+        <span class="lbl">WHOLESALE &amp; CONSULTING</span>
+      </div>
+      <h2 class="sec-title rv">카페 원두 납품 · 창업 상담</h2>
+      <p class="lead rv" style="margin:0 auto clamp(26px,4vw,36px)">매장에 맞는 블렌드 설계부터 사업자 10원 샘플 3종, 에스프레소·드립 레시피와 머신 세팅까지 대표가 직접 1:1로 상담해 드립니다.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <a class="btn dark" href="#wholesale">납품 안내 · 도매가 보기</a>
+        <a class="btn dark" href="#consulting">납품 · 창업 문의하기</a>
+        <a class="btn" href="tel:010-8453-1330" style="color:var(--green);border-color:rgba(13,68,26,.35)">전화 상담 010-8453-1330</a>
+      </div>
+    </div>
+  </section>
+
+  </div>
+  <!-- /page main -->
+
+  <div class="page" data-page="brand" id="page-brand">
+  <!-- BRAND -->
+  <section class="sec" id="brand">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">01</span><span class="lbl">BRAND</span><span class="hr"></span></div>
+      <h2 class="sec-title rv">김포의 작은 로스터리,<br>얼리 커피랩입니다.</h2>
+
+      <div class="brand-top">
+        <div class="copy rv">
+          <p>얼리 커피랩은 경기도 김포에서 스페셜티 원두를 소량으로 로스팅하는 1인 로스터리입니다. 생두를 직접 골라 샘플을 볶아 보고, 커핑으로 향과 밸런스를 확인한 뒤 프로파일을 잡습니다.</p>
+          <p>원두를 보내는 일에서 시작해, 이제는 카페에 원두를 납품하고 매장의 장비와 레시피를 함께 정리합니다. 처음 카페를 준비하는 분들이 겪는 시행착오를 조금이라도 줄이는 것이 목표입니다.</p>
+          <p class="strong">화려한 설명보다, 잔에 담긴 맛으로 이야기합니다.</p>
+        </div>
+        <figure class="logo-frame rv" style="margin:0">
+          <img src="assets/logo-wide.jpg" alt="EARLY COFFEE LAB 로고" loading="lazy">
+          <figcaption>EARLY COFFEE LAB · 얼리 커피랩</figcaption>
+        </figure>
+      </div>
+
+      <div class="areas">
+        <div class="area rv">
+          <span class="n">01</span>
+          <h3>스페셜티 로스팅</h3>
+          <div class="body"><p>생두 선택부터 프로파일 설계, 당일 로스팅과 소분 포장까지 한 사람이 끝까지 봅니다. 200g·500g·1kg로 원하는 만큼 보내드립니다.</p></div>
+        </div>
+        <div class="area rv">
+          <span class="n">02</span>
+          <h3>원두 납품</h3>
+          <div class="body"><p>카페·매장 사업자용 원두를 납품합니다. 매장의 메뉴와 추출 방식에 맞춰 원두를 고르고, 수량과 주기를 상담합니다.</p><a class="ilink" href="#wholesale">납품 안내 보기 →</a></div>
+        </div>
+        <div class="area rv">
+          <span class="n">03</span>
+          <h3>카페 창업 컨설팅</h3>
+          <div class="body"><p>콘셉트와 타깃, 메뉴 구성, 필요한 장비와 예산, 오픈까지의 일정을 함께 정리합니다. 원두를 만들고 매장에 납품해 온 경험에서 드리는 조언입니다.</p><a class="ilink" href="#consulting">상담 안내 보기 →</a></div>
+        </div>
+        <div class="area rv">
+          <span class="n">04</span>
+          <h3>머신 수리</h3>
+          <div class="body"><p>에스프레소 머신과 그라인더의 압력·온도·분쇄 상태를 점검하고, 필요한 수리를 진행합니다. 증상과 기종을 알려주시면 먼저 상담드립니다.</p></div>
+        </div>
+      </div>
+
+      <div class="process rv">
+        <div class="step"><span class="n">01</span><h4>생두 선택</h4><p>샘플을 볶아 향과 밸런스를 확인합니다.</p></div>
+        <div class="step"><span class="n">02</span><h4>프로파일 설계</h4><p>원두에 맞는 온도와 시간을 잡습니다.</p></div>
+        <div class="step"><span class="n">03</span><h4>당일 로스팅</h4><p>주문이 들어온 날 볶습니다.</p></div>
+        <div class="step"><span class="n">04</span><h4>포장·발송</h4><p>소분해 포장하고 바로 보냅니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+  <!-- /page brand -->
+
+  <div class="page" data-page="coffee" id="page-coffee">
+  <!-- COFFEE -->
+  <section class="sec" id="coffee" style="background:var(--cream3)">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">02</span><span class="lbl">COFFEE</span><span class="hr"></span></div>
+      <h2 class="sec-title rv">오늘 볶은 원두</h2>
+      <p class="lead rv">블렌드부터 싱글 오리진, 디카페인, 드립백까지. 항목을 누르면 원산지와 테이스팅 노트, 용량별 가격을 볼 수 있습니다.</p>
+
+      <div class="filters rv" role="group" aria-label="원두 분류">
+        <button class="chip" data-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" data-filter="blend" aria-pressed="false">블렌드</button>
+        <button class="chip" data-filter="single" aria-pressed="false">싱글 오리진</button>
+        <button class="chip" data-filter="decaf" aria-pressed="false">디카페인</button>
+        <button class="chip" data-filter="drip" aria-pressed="false">드립백</button>
+        <button class="chip" data-filter="biz" aria-pressed="false">사업자</button>
+      </div>
+
+      <div class="beans" id="beans">
+        <button class="bean" type="button" data-id="peanut" data-cat="blend" aria-haspopup="dialog"><span class="bthumb"><img src="assets/card-peanut.jpg" alt="피넛버터 블렌드" loading="lazy"></span><span class="bbody"><span class="cat">BLEND</span><span class="bname">피넛버터 블렌드</span><span class="notes">Peanut · Roasted Almond · Butter</span><span class="foot"><span class="p">10,500원<small>부터</small></span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="citrus" data-cat="blend" aria-haspopup="dialog"><span class="bthumb"><img src="assets/pack-pourover.jpg" alt="시트러스 블렌드" loading="lazy"></span><span class="bbody"><span class="cat">BLEND</span><span class="bname">시트러스 블렌드</span><span class="notes">Citrus · Bright Acidity · Clean Finish</span><span class="foot"><span class="p">15,000원<small>부터</small></span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="eclipse" data-cat="decaf" aria-haspopup="dialog"><span class="bthumb"><img src="assets/pack-espresso.jpg" alt="이클립스 디카페인" loading="lazy"></span><span class="bbody"><span class="cat">DECAF</span><span class="bname">이클립스 디카페인</span><span class="notes">Roasted Nut · Cocoa · Soft Body</span><span class="foot"><span class="p">14,000원<small>부터</small></span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="abaya" data-cat="single" aria-haspopup="dialog"><span class="bthumb"><img src="assets/card-abaya.jpg" alt="에티오피아 아바야 게이샤" loading="lazy"></span><span class="bbody"><span class="cat">SINGLE ORIGIN</span><span class="bname">에티오피아 아바야 게이샤</span><span class="notes">Cranberry · Plum · Peach</span><span class="foot"><span class="p">11,500원<small>부터</small></span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="koket" data-cat="single" aria-haspopup="dialog"><span class="bthumb"><img src="assets/pack-tabopen.jpg" alt="에티오피아 코케허니 예가체프" loading="lazy"></span><span class="bbody"><span class="cat">SINGLE ORIGIN</span><span class="bname">에티오피아 코케허니 예가체프</span><span class="notes">Honey · Floral · Clean Acidity</span><span class="foot"><span class="p">14,000원</span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="kenya" data-cat="single" aria-haspopup="dialog"><span class="bthumb"><img src="assets/pack-tabopen.jpg" alt="케냐 라가티 PB TOP" loading="lazy"></span><span class="bbody"><span class="cat">SINGLE ORIGIN</span><span class="bname">케냐 라가티 PB TOP</span><span class="notes">Blackcurrant · Deep Body · Long Finish</span><span class="foot"><span class="p">13,500원</span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="jimma" data-cat="single" aria-haspopup="dialog"><span class="bthumb"><img src="assets/pack-tabopen.jpg" alt="에티오피아 짐마게라 포레스트 74112" loading="lazy"></span><span class="bbody"><span class="cat">SINGLE ORIGIN</span><span class="bname">에티오피아 짐마게라 포레스트 74112</span><span class="notes">Stone Fruit · Floral · Clean</span><span class="foot"><span class="p">13,500원</span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="brazil" data-cat="single" aria-haspopup="dialog"><span class="bthumb"><img src="assets/pack-beans.jpg" alt="브라질 세하도" loading="lazy"></span><span class="bbody"><span class="cat">SINGLE ORIGIN</span><span class="bname">브라질 세하도</span><span class="notes">Roasted Nut · Cocoa · Heavy Body</span><span class="foot"><span class="p">9,000원<small>부터</small></span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="acatenango" data-cat="single" aria-haspopup="dialog"><span class="bthumb"><img src="assets/pack-zipper.jpg" alt="과테말라 아카테낭고" loading="lazy"></span><span class="bbody"><span class="cat">SINGLE ORIGIN</span><span class="bname">과테말라 아카테낭고</span><span class="notes">Cocoa · Brown Sugar · Clean Finish</span><span class="foot"><span class="p">10,600원<small>부터</small></span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="tarrazu" data-cat="single" aria-haspopup="dialog"><span class="bthumb"><img src="assets/pack-pourover.jpg" alt="코스타리카 따라주 SHB EP" loading="lazy"></span><span class="bbody"><span class="cat">SINGLE ORIGIN</span><span class="bname">코스타리카 따라주 SHB EP</span><span class="notes">Citrus · Soft Acidity · Clean Sweetness</span><span class="foot"><span class="p">10,000원<small>부터</small></span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="blend3" data-cat="blend" aria-haspopup="dialog"><span class="bthumb"><img src="assets/pack-zipper.jpg" alt="블렌딩 원두 3종 택1" loading="lazy"></span><span class="bbody"><span class="cat">BLEND</span><span class="bname">블렌딩 원두 3종 택1</span><span class="notes">Peanut Butter / Citrus / Eclipse</span><span class="foot"><span class="p">14,200원<small>부터</small></span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="five" data-cat="blend" aria-haspopup="dialog"><span class="bthumb"><img src="assets/pack-tabopen.jpg" alt="스페셜티 원두 5종 택1" loading="lazy"></span><span class="bbody"><span class="cat">BLEND</span><span class="bname">스페셜티 원두 5종 택1</span><span class="notes">Brazil / Costa Rica / Guatemala / Mexico / Ethiopia</span><span class="foot"><span class="p">9,000원<small>부터</small></span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="dripbag" data-cat="drip" aria-haspopup="dialog"><span class="bthumb"><img src="assets/brew.jpg" alt="스페셜티 드립백 10g" loading="lazy"></span><span class="bbody"><span class="cat">DRIP BAG</span><span class="bname">스페셜티 드립백 10g</span><span class="notes">Single Serve · Nitrogen Flushed</span><span class="foot"><span class="p">780원</span><span class="more">자세히</span></span></span></button>
+        <button class="bean" type="button" data-id="sample" data-cat="biz" aria-haspopup="dialog"><span class="bthumb"><img src="assets/pack-zipper.jpg" alt="사업자 원두 샘플" loading="lazy"></span><span class="bbody"><span class="cat">FOR BUSINESS</span><span class="bname">사업자 원두 샘플</span><span class="notes">Peanut Butter · Citrus · Eclipse</span><span class="foot"><span class="p">10원</span><span class="more">자세히</span></span></span></button>
+      </div>
+
+      <p class="coffee-note">표시된 가격은 정가입니다. 스마트스토어의 할인·쿠폰에 따라 실제 결제가는 더 낮을 수 있습니다. 모든 원두는 주문 후 당일 로스팅해 발송합니다. <a href="https://smartstore.naver.com/early-" target="_blank" rel="noopener">스마트스토어 전체 상품 보기</a></p>
+    </div>
+  </section>
+
+  </div>
+  <!-- /page coffee -->
+
+  <div class="page" data-page="wholesale" id="page-wholesale">
+  <!-- WHOLESALE -->
+  <section class="sec dark" id="wholesale">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">03</span><span class="lbl">WHOLESALE &amp; B2B</span><span class="hr"></span></div>
+      <h2 class="sec-title rv">카페에 맞는 원두를,<br>같은 기준으로 계속.</h2>
+      <p class="lead rv">매장의 메뉴와 추출 방식에 맞춰 원두를 고르고, 납품 단가와 주기를 상담합니다. 먼저 소량으로 받아보고 결정하셔도 됩니다.</p>
+
+      <div class="ws-grid">
+        <div class="rv">
+          <ul class="ws-list">
+            <li><span class="dash"></span><span>기본 3종 — 피넛버터 블렌드 · 시트러스 블렌드 · 이클립스 디카페인</span></li>
+            <li><span class="dash"></span><span>사업자 샘플 3종을 10원에 신청 (배송비 별도, 사업자 확인 후 발송)</span></li>
+            <li><span class="dash"></span><span>매장 메뉴에 맞춘 블렌드와 로스팅 포인트 조정 상담</span></li>
+            <li><span class="dash"></span><span>정기 납품 상담 — 사용량에 맞춰 수량과 주기를 정합니다</span></li>
+            <li><span class="dash"></span><span>매장 장비에 맞춘 분쇄도·레시피 상담</span></li>
+          </ul>
+        </div>
+        <div class="ws-card rv">
+          <p class="lbl">FOR CAFÉS</p>
+          <h3>사업자 원두 샘플</h3>
+          <p class="sub">Start with a small sample</p>
+          <ol>
+            <li>스마트스토어에서 샘플 상품을 주문합니다.</li>
+            <li>사업자 정보를 확인합니다.</li>
+            <li>3종 샘플을 소량으로 보내드립니다.</li>
+            <li>커핑 후 납품 단가와 주기를 상담합니다.</li>
+          </ol>
+          <div class="ws-actions">
+            <a class="btn" href="https://smartstore.naver.com/early-/products/12629408630" target="_blank" rel="noopener">샘플 신청하기</a>
+            <a class="btn" href="tel:01084531330">전화 상담</a>
+          </div>
+          <p class="fine">샘플 상품가는 10원이며 배송비는 별도입니다. 대량 납품은 전화나 메일로 상담해 주세요.</p>
+        </div>
+      </div>
+
+      <!-- B2B MEMBERS -->
+      <div class="b2b rv" id="b2b">
+        <div class="b2b-head">
+          <div>
+            <p class="lbl">B2B MEMBERS</p>
+            <h3>사업자 전용 도매가</h3>
+          </div>
+          <p class="b2b-who" id="b2b-who">사업자 회원으로 로그인하면 도매 공급가가 열립니다.</p>
+        </div>
+        <div id="b2b-panel">
+          <div class="b2b-lock">
+            <p>사업자등록번호로 가입한 <b>사업자 회원</b>에게 도매 공급가 표와 <b>맞춤 원두 · 샘플 신청</b>을 열어 드립니다. 일반회원으로 가입해도 커뮤니티에는 바로 글을 쓸 수 있습니다.</p>
+            <div class="b2b-acts">
+              <button class="btn" type="button" data-auth="login">로그인</button>
+              <button class="btn ghost" type="button" data-auth="join" data-type="business">사업자 회원가입</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULTING -->
+  <section class="sec" id="consulting">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">04</span><span class="lbl">CONSULTING</span><span class="hr"></span></div>
+      <h2 class="sec-title rv">카페를 시작하는 일,<br>처음부터 함께.</h2>
+      <p class="lead rv">원두를 만들고 매장에 납품해 온 경험으로, 준비 단계에서 실제로 부딪히는 것들을 함께 정리합니다.</p>
+
+      <div class="svc">
+        <div class="svc-row rv">
+          <span class="n">01</span>
+          <h3>카페 창업 컨설팅</h3>
+          <p>콘셉트와 타깃, 메뉴 구성, 필요한 장비 리스트와 예산, 오픈까지의 일정을 함께 정리합니다. 규모와 예산에 맞춰 현실적인 순서를 잡아드립니다.</p>
+        </div>
+        <div class="svc-row rv">
+          <span class="n">02</span>
+          <h3>머신 점검 · 수리</h3>
+          <p>에스프레소 머신의 압력·온도와 그라인더 분쇄 상태를 확인하고, 필요한 수리를 진행합니다. 기종과 증상을 알려주시면 가능 여부를 먼저 안내드립니다.</p>
+        </div>
+        <div class="svc-row rv">
+          <span class="n">03</span>
+          <h3>원두 · 레시피</h3>
+          <p>매장에 맞는 원두를 고르고, 추출 레시피를 함께 잡습니다. 메뉴가 바뀔 때 다시 조정해 드립니다.</p>
+        </div>
+      </div>
+
+      <div class="form-wrap">
+        <div class="form-head rv">
+          <p class="lbl">INQUIRY</p>
+          <h3>상담 문의</h3>
+          <p>남겨주신 내용을 확인하고 연락드립니다. 급하시면 업무폰으로 바로 전화 주셔도 됩니다.<br>010-8453-1330 · early.aid@gmail.com</p>
+        </div>
+        <div class="rv">
+          <form class="form" id="inq" novalidate>
+            <div class="field" id="f-name">
+              <label for="i-name">성함 / 상호 <span class="req">*</span></label>
+              <input id="i-name" name="name" type="text" placeholder="예) 홍길동 / 카페 ○○" autocomplete="name">
+              <span class="err">이름을 적어주세요.</span>
+            </div>
+            <div class="field" id="f-phone">
+              <label for="i-phone">연락처 <span class="req">*</span></label>
+              <input id="i-phone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+              <span class="err">연락 가능한 번호를 적어주세요.</span>
+            </div>
+            <div class="field" id="f-type">
+              <label for="i-type">문의 종류</label>
+              <select id="i-type" name="type">
+                <option>원두 납품</option>
+                <option>카페 창업 컨설팅</option>
+                <option>머신 수리</option>
+                <option>원두 구매</option>
+                <option>기타</option>
+              </select>
+            </div>
+            <div class="field" id="f-msg">
+              <label for="i-msg">문의 내용 <span class="req">*</span></label>
+              <textarea id="i-msg" name="msg" placeholder="매장 규모, 하루 사용량, 원하시는 맛, 머신 기종 등 편하게 적어주세요."></textarea>
+              <span class="err">문의 내용을 적어주세요.</span>
+            </div>
+            <button class="submit" type="submit">문의 남기기</button>
+          </form>
+
+          <div class="done" id="done" hidden>
+            <div class="tick">✓</div>
+            <h4>문의 내용이 준비되었습니다</h4>
+            <p>아래 내용을 길게 눌러 복사한 뒤, 메일이나 문자에 붙여넣어 주세요.</p>
+            <div class="summary" id="summary"></div>
+            <div class="acts">
+              <a href="tel:01084531330">전화 걸기</a>
+              <a href="mailto:early.aid@gmail.com?subject=%EC%96%BC%EB%A6%AC%20%EC%BB%A4%ED%94%BC%EB%9E%A9%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98">메일 보내기</a>
+              <button type="button" id="againbtn">다시 쓰기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+  <!-- /page wholesale (원두 납품 · 창업 상담) -->
+
+  <div class="page" data-page="community" id="page-community">
+  <!-- COMMUNITY -->
+  <section class="sec" id="community" style="background:var(--cream3)">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">05</span><span class="lbl">COMMUNITY</span><span class="hr"></span></div>
+      <h2 class="sec-title rv">납품 소식과 로스팅 노트</h2>
+      <p class="lead rv">공지와 로스팅 노트, 사업자 문의·후기를 한곳에 모았습니다. 글을 누르면 본문이 열리고, 누구나 글을 쓸 수 있습니다.</p>
+
+      <div class="cb-bar rv">
+        <div class="cb-filters" role="group" aria-label="게시판 분류">
+          <button class="bchip" type="button" data-bcat="all" aria-pressed="true">전체</button>
+          <button class="bchip" type="button" data-bcat="notice" aria-pressed="false">공지</button>
+          <button class="bchip" type="button" data-bcat="roast" aria-pressed="false">로스팅 노트</button>
+          <button class="bchip" type="button" data-bcat="review" aria-pressed="false">사업자 문의·후기</button>
+        </div>
+        <button class="cb-write" type="button" id="cb-write">글쓰기</button>
+      </div>
+
+      <ul class="posts rv" id="posts"></ul>
+      <p class="cb-note" id="cb-note">글은 이 사이트에 저장됩니다. 수정·삭제할 때는 등록할 때 정한 비밀번호가 필요합니다.</p>
+    </div>
+  </section>
+
+  </div>
+  <!-- /page community -->
+
+  <div class="page" data-page="contact" id="page-contact">
+  <!-- CONTACT -->
+  <section class="sec" id="contact" style="background:var(--cream3);padding-top:clamp(60px,9vw,110px)">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">06</span><span class="lbl">CONTACT</span><span class="hr"></span></div>
+      <h2 class="sec-title rv">연락처</h2>
+
+      <div class="contact-grid">
+        <ul class="info rv">
+          <li><span class="k">상호</span><span class="v">얼리 커피랩 (EARLY COFFEE LAB)</span></li>
+          <li><span class="k">대표</span><span class="v">서현석</span></li>
+          <li><span class="k">업무폰</span><span class="v"><a href="tel:01084531330">010-8453-1330</a></span></li>
+          <li><span class="k">이메일</span><span class="v"><a href="mailto:early.aid@gmail.com">early.aid@gmail.com</a></span></li>
+          <li><span class="k">온라인 스토어</span><span class="v"><a href="https://smartstore.naver.com/early-" target="_blank" rel="noopener">smartstore.naver.com/early-</a></span></li>
+          <li><span class="k">지역</span><span class="v">경기도 김포시<span class="sub">방문·납품 상담 시 상세 주소를 안내드립니다.</span></span></li>
+        </ul>
+        <div class="contact-close rv">
+          <p class="q">좋은 커피로<br>인사드리겠습니다.</p>
+          <p class="q2">원두 구매와 납품, 창업 상담, 머신 수리까지 편하게 연락 주세요. 통화가 어려우시면 문자나 메일로 남겨주셔도 됩니다.</p>
+          <a class="btn dark" href="tel:01084531330">전화 문의하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+  <!-- /page contact -->
+</main>
+
+<footer class="foot">
+  <div class="inner">
+    <div class="top">
+      <a class="fbrand" href="#main">
+        <img src="assets/emblem.png" alt="">
+        <span><span class="t1">EARLY COFFEE LAB</span><span class="t2">얼리 커피랩 · 경기도 김포시</span></span>
+      </a>
+      <nav aria-label="푸터 메뉴">
+        <a href="#brand">BRAND</a>
+        <a href="#coffee">COFFEE</a>
+        <a href="#wholesale">WHOLESALE</a>
+        <a href="#consulting">CONSULTING</a>
+        <a href="#community">COMMUNITY</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+    </div>
+    <div class="bottom">
+      <span>© <span id="yr">2026</span> 얼리 커피랩. All rights reserved.</span>
+      <span>대표 서현석 · 010-8453-1330 · early.aid@gmail.com</span>
+      <button class="foot-admin" type="button" id="foot-admin" data-admin-open aria-label="관리자 로그인">ADMIN</button>
+    </div>
+  </div>
+</footer>
+
+<!-- dock -->
+<div class="dock" id="dock">
+  <a href="tel:01084531330">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 6.2 2 2 0 0 1 6.5 3z"/></svg>
+    전화 문의
+  </a>
+  <a href="https://smartstore.naver.com/early-" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+    스마트스토어
+  </a>
+</div>
+
+<!-- modal -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-name">
+  <div class="bd" id="m-bd"></div>
+  <div class="sheet" id="sheet" role="document">
+    <div class="sheet-bar">
+      <span>EARLY COFFEE LAB</span>
+      <button class="sheet-x" id="m-x" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-media" id="m-media">
+        <img id="m-img" src="" alt="">
+        <span class="cap" id="m-cap"></span>
+      </div>
+      <div class="sheet-info">
+        <p class="cat" id="m-cat"></p>
+        <h3 id="m-name"></h3>
+        <p class="en" id="m-en"></p>
+        <p class="notes" id="m-notes"></p>
+        <p class="dsc" id="m-dsc"></p>
+        <table class="spec" id="m-spec"></table>
+        <div class="buys" id="m-buys"></div>
+        <p class="fine">구매는 네이버 스마트스토어에서 진행됩니다. 표시 가격은 정가이며, 할인·쿠폰에 따라 실제 결제가는 달라질 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- auth modal (로그인 · 회원가입) -->
+<div class="modal" id="auth" hidden role="dialog" aria-modal="true" aria-labelledby="auth-h-login">
+  <div class="bd" data-close="auth"></div>
+  <div class="sheet auth-sheet" role="document">
+    <div class="sheet-bar">
+      <span>EARLY COFFEE LAB · MEMBERS</span>
+      <button class="sheet-x" type="button" data-close="auth" aria-label="닫기">×</button>
+    </div>
+    <div class="auth-body">
+      <div class="auth-tabs" role="tablist" aria-label="로그인 또는 회원가입">
+        <button type="button" role="tab" id="tab-login" aria-selected="true">로그인</button>
+        <button type="button" role="tab" id="tab-join" aria-selected="false">회원가입</button>
+      </div>
+
+      <form class="form" id="login-form" novalidate>
+        <h3 class="auth-h" id="auth-h-login">회원 로그인</h3>
+        <p class="auth-sub">가입하신 이메일과 비밀번호를 입력해 주세요. 사업자 회원으로 로그인하면 도매 공급가 표가 열립니다.</p>
+        <p class="auth-note" id="login-note"></p>
+        <div class="field" id="lf-email">
+          <label for="l-email">이메일 <span class="req">*</span></label>
+          <input id="l-email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="name@example.com">
+          <span class="err">이메일을 확인해 주세요.</span>
+        </div>
+        <div class="field" id="lf-pw">
+          <label for="l-pw">비밀번호 <span class="req">*</span></label>
+          <input id="l-pw" name="password" type="password" autocomplete="current-password" placeholder="6자 이상">
+          <span class="err">비밀번호를 입력해 주세요.</span>
+        </div>
+        <button class="submit" type="submit">로그인</button>
+        <p class="auth-fine">아직 계정이 없으시면 <button type="button" class="linkish" data-tab="join">회원가입</button>에서 만들 수 있습니다.</p>
+        <p class="auth-fine">얼리 커피랩 사장님이신가요? <button type="button" class="linkish" data-admin-open>관리자 로그인</button></p>
+      </form>
+
+      <form class="form" id="join-form" hidden novalidate>
+        <h3 class="auth-h">회원가입</h3>
+        <p class="auth-sub">일반회원은 커뮤니티 글쓰기와 소식을, 사업자회원은 도매 공급가 표와 맞춤 원두 상담까지 이용하실 수 있습니다.</p>
+        <div class="mtype" role="group" aria-label="회원 유형">
+          <button type="button" data-mtype="general" aria-pressed="true">일반회원<small>커뮤니티 · 소식</small></button>
+          <button type="button" data-mtype="business" aria-pressed="false">사업자회원<small>도매가 · 납품 상담</small></button>
+        </div>
+        <p class="auth-note" id="join-note"></p>
+        <div class="field" id="jf-name">
+          <label for="j-name">이름 / 닉네임 <span class="req">*</span></label>
+          <input id="j-name" name="name" type="text" autocomplete="nickname" placeholder="예) 홍길동">
+          <span class="err">이름을 적어주세요.</span>
+        </div>
+        <div class="field" id="jf-bizname" hidden>
+          <label for="j-bizname">상호명 <span class="req">*</span></label>
+          <input id="j-bizname" name="bizName" type="text" autocomplete="organization" placeholder="예) 카페 ○○">
+          <span class="err">상호명을 적어주세요.</span>
+        </div>
+        <div class="field" id="jf-bizno" hidden>
+          <label for="j-bizno">사업자등록번호 <span class="req">*</span></label>
+          <input id="j-bizno" name="bizNo" type="text" inputmode="numeric" autocomplete="off" placeholder="000-00-00000">
+          <span class="err">사업자등록번호 10자리를 확인해 주세요.</span>
+        </div>
+        <div class="field" id="jf-manager" hidden>
+          <label for="j-manager">담당자 성함 <span class="req">*</span></label>
+          <input id="j-manager" name="manager" type="text" autocomplete="name" placeholder="예) 김사장">
+          <span class="err">담당자 성함을 적어주세요.</span>
+        </div>
+        <div class="field" id="jf-phone">
+          <label for="j-phone">연락처 <span class="req">*</span></label>
+          <input id="j-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+          <span class="err">연락 가능한 번호를 적어주세요.</span>
+        </div>
+        <div class="field" id="jf-email">
+          <label for="j-email">이메일 (아이디) <span class="req">*</span></label>
+          <input id="j-email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="name@example.com">
+          <span class="err">이메일을 확인해 주세요.</span>
+        </div>
+        <div class="field" id="jf-pw">
+          <label for="j-pw">비밀번호 <span class="req">*</span></label>
+          <input id="j-pw" name="password" type="password" autocomplete="new-password" placeholder="6자 이상">
+          <span class="err">비밀번호는 6자 이상이어야 합니다.</span>
+        </div>
+        <button class="submit" type="submit">가입하고 시작하기</button>
+        <p class="auth-fine">가입하면 바로 로그인됩니다. 사업자등록번호는 납품 상담 확인에만 쓰고 게시판에는 표시하지 않습니다.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- write modal -->
+<div class="modal" id="bwrite" hidden role="dialog" aria-modal="true" aria-labelledby="bw-title">
+  <div class="bd" data-close="bwrite"></div>
+  <div class="sheet board-sheet" role="document">
+    <div class="sheet-bar">
+      <span>COMMUNITY</span>
+      <button class="sheet-x" type="button" data-close="bwrite" aria-label="닫기">×</button>
+    </div>
+    <div class="board-body">
+      <form class="form" id="post-form" novalidate>
+        <h3 class="auth-h" id="bw-title">글쓰기</h3>
+        <p class="auth-sub" id="bw-sub">공지·로스팅 노트·사업자 문의·후기를 남겨 주세요.</p>
+        <p class="auth-note" id="bw-note"></p>
+        <div class="field" id="pf-cat">
+          <label for="p-cat">분류 <span class="req">*</span></label>
+          <select id="p-cat">
+            <option value="notice">공지</option>
+            <option value="roast">로스팅 노트</option>
+            <option value="review" selected>사업자 문의·후기</option>
+          </select>
+        </div>
+        <div class="field" id="pf-title">
+          <label for="p-title">제목 <span class="req">*</span></label>
+          <input id="p-title" type="text" placeholder="제목을 적어주세요">
+          <span class="err">제목을 2자 이상 적어주세요.</span>
+        </div>
+        <div class="field" id="pf-author">
+          <label for="p-author">작성자 <span class="req">*</span></label>
+          <input id="p-author" type="text" placeholder="예) 카페 ○○ / 홍길동">
+          <span class="err">작성자를 적어주세요.</span>
+        </div>
+        <div class="field" id="pf-pw">
+          <label for="p-pw">비밀번호 <span class="req">*</span></label>
+          <input id="p-pw" type="password" autocomplete="new-password" placeholder="4자 이상 (수정·삭제에 씁니다)">
+          <span class="err">비밀번호를 4자 이상 정해주세요.</span>
+        </div>
+        <div class="field" id="pf-body">
+          <label for="p-body">내용 <span class="req">*</span></label>
+          <textarea id="p-body" placeholder="매장 규모나 궁금한 점을 편하게 적어주세요."></textarea>
+          <span class="err">내용을 적어주세요.</span>
+        </div>
+        <button class="submit" type="submit" id="p-submit">등록하기</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- post detail modal -->
+<div class="modal" id="bview" hidden role="dialog" aria-modal="true" aria-labelledby="bv-title">
+  <div class="bd" data-close="bview"></div>
+  <div class="sheet board-sheet" role="document">
+    <div class="sheet-bar">
+      <span>COMMUNITY</span>
+      <button class="sheet-x" type="button" data-close="bview" aria-label="닫기">×</button>
+    </div>
+    <div class="board-body bview">
+      <span class="pcat" id="bv-cat"></span>
+      <h3 id="bv-title"></h3>
+      <p class="bmeta" id="bv-meta"></p>
+      <div class="btext" id="bv-text"></div>
+      <div class="bacts">
+        <button type="button" id="bv-edit">수정</button>
+        <button type="button" id="bv-del" class="del">삭제</button>
+        <button type="button" data-close="bview">닫기</button>
+      </div>
+      <div class="pw-row" id="bv-pwrow">
+        <input type="password" id="bv-pw" placeholder="등록할 때 정한 비밀번호" autocomplete="off">
+        <button type="button" id="bv-pwok">확인</button>
+        <button type="button" class="cancel" id="bv-pwcancel">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- notice modal (보기 전용 등 안내) -->
+<div class="modal" id="notice" hidden role="dialog" aria-modal="true" aria-labelledby="notice-title">
+  <div class="bd" data-close="notice"></div>
+  <div class="sheet board-sheet" role="document">
+    <div class="sheet-bar">
+      <span>EARLY COFFEE LAB</span>
+      <button class="sheet-x" type="button" data-close="notice" aria-label="닫기">×</button>
+    </div>
+    <div class="notice-body">
+      <div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></div>
+      <h3 id="notice-title"></h3>
+      <p id="notice-text"></p>
+      <div class="acts" id="notice-acts"></div>
+    </div>
+  </div>
+</div>
+
+<!-- admin login modal -->
+<div class="modal" id="adminlogin" hidden role="dialog" aria-modal="true" aria-labelledby="al-title">
+  <div class="bd" data-close="adminlogin"></div>
+  <div class="sheet admin-sheet" role="document">
+    <div class="sheet-bar">
+      <span>EARLY COFFEE LAB · ADMIN</span>
+      <button class="sheet-x" type="button" data-close="adminlogin" aria-label="닫기">×</button>
+    </div>
+    <div class="admin-body">
+      <form class="form" id="adminlogin-form" novalidate>
+        <h3 class="auth-h" id="al-title">관리자 로그인</h3>
+        <p class="auth-sub">얼리 커피랩 사장님 전용 화면입니다. 관리자 비밀번호를 넣으면 상품·도매 단가표·회원·게시판을 직접 고칠 수 있습니다.</p>
+        <p class="auth-note" id="al-note"></p>
+        <div class="field" id="alf-pw">
+          <label for="al-pw">관리자 비밀번호 <span class="req">*</span></label>
+          <input id="al-pw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호">
+          <span class="err">비밀번호를 입력해 주세요.</span>
+        </div>
+        <button class="submit" type="submit" id="al-submit">관리자로 들어가기</button>
+        <p class="auth-fine">비밀번호를 잊으셨다면 Pickle에게 “홈페이지 관리자 비밀번호 초기화해 줘”라고 말해 주세요.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- admin panel modal (상품 · 도매단가 · 회원 · 게시판) -->
+<div class="modal" id="adminpanel" hidden role="dialog" aria-modal="true" aria-labelledby="adm-h">
+  <div class="bd" data-close="adminpanel"></div>
+  <div class="sheet admin-sheet wide" role="document">
+    <div class="sheet-bar admin-bar">
+      <span id="adm-h">EARLY COFFEE LAB · ADMIN</span>
+      <div class="adm-bar-acts">
+        <button class="adm-mini" type="button" id="adm-pwlink">비밀번호 변경</button>
+        <button class="adm-mini" type="button" id="adm-lock">잠그기</button>
+        <button class="sheet-x" type="button" data-close="adminpanel" aria-label="닫기">×</button>
+      </div>
+    </div>
+    <div class="admin-body">
+      <div class="adm-tabs" role="tablist" aria-label="관리자 메뉴">
+        <button type="button" role="tab" data-adm="coffee" aria-selected="true"><em>COFFEE</em>커피 상품</button>
+        <button type="button" role="tab" data-adm="wholesale" aria-selected="false"><em>WHOLESALE</em>도매 단가표</button>
+        <button type="button" role="tab" data-adm="members" aria-selected="false"><em>MEMBERS</em>회원</button>
+        <button type="button" role="tab" data-adm="community" aria-selected="false"><em>COMMUNITY</em>게시판</button>
+      </div>
+      <div class="adm-pane" id="adm-pane"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="pdata">[{"id":"peanut","cat":"blend","catLabel":"BLEND","name":"피넛버터 블렌드","en":"Peanut Butter Blend","notes":"Peanut · Roasted Almond · Butter","summary":"고소한 · 산미 없음 · 진한 바디","featured":true,"desc":"얼리의 첫 번째 블렌딩. 브라질 세하도와 과테말라 원두를 미디엄 다크로 볶아 땅콩버터처럼 고소하고, 산미 없이 진한 바디를 냅니다. 우유를 더하면 더 부드럽습니다.","details":[["블렌드 구성","Brazil 60% · Guatemala 40%"],["로스팅 포인트","Medium Dark"]],"sizes":[["200g",10500,"12294647405"],["500g",18500,"12339033708"],["1kg",29500,"12381843156"],["200g × 2봉",19900,"13790987909"]],"img":"assets/card-peanut.jpg","imgCaption":"EARLY COFFEE LAB 원두 카드"},{"id":"citrus","cat":"blend","catLabel":"BLEND","name":"시트러스 블렌드","en":"Citrus Blend","notes":"Citrus · Bright Acidity · Clean Finish","summary":"상큼한 산미 · 시트러스 향","featured":false,"desc":"에티오피아와 콜롬비아 원두를 블렌딩해 상큼한 산미와 시트러스 향을 살렸습니다. 깔끔한 여운으로 핸드드립에 잘 맞습니다.","details":[["블렌드 구성","Ethiopia · Colombia"]],"sizes":[["200g",15000,"12291552675"],["500g",26000,"12329811861"],["1kg",45000,"12369258622"]],"img":"assets/pack-pourover.jpg","imgCaption":"패키지 이미지"},{"id":"eclipse","cat":"decaf","catLabel":"DECAF","name":"이클립스 디카페인","en":"Eclipse Decaf","notes":"Roasted Nut · Cocoa · Soft Body","summary":"고소함 · 산미 없음 · 부드러움","featured":true,"desc":"과테말라 디카페인 원두를 고소하게 볶았습니다. 카페인 부담 없이 저녁에도 한 잔. 산미 없이 부드럽게 내려집니다.","details":[["원산지","Guatemala"],["가공","Decaffeinated"]],"sizes":[["200g",14000,"12319637384"],["500g",24500,"12357020281"],["1kg",44000,"13348943485"]],"img":"assets/pack-espresso.jpg","imgCaption":"패키지 이미지"},{"id":"abaya","cat":"single","catLabel":"SINGLE ORIGIN","name":"에티오피아 아바야 게이샤","en":"Ethiopia Abaya Geisha G1 Natural","notes":"Cranberry · Plum · Peach","summary":"화사한 향 · 크랜베리와 복숭아","featured":true,"desc":"에티오피아 게라나 아바야 지역의 게이샤 G1 내추럴. 크랜베리와 자두의 상큼함, 복숭아의 달콤한 향이 어우러집니다. 미디엄 라이트로 볶아 향을 살렸습니다.","details":[["생산지","Gelana Abaya, Ethiopia"],["재배고도","1,900 – 2,000m"],["품종","Heirloom"],["가공","Natural"],["등급","G1"],["로스팅 포인트","Medium Light"]],"sizes":[["200g",11500,"11453328682"],["500g",25500,"12067113618"],["1kg",38000,"12067115238"],["200g × 2봉",23000,"13705877380"]],"img":"assets/card-abaya.jpg","imgCaption":"EARLY COFFEE LAB 원두 카드"},{"id":"koket","cat":"single","catLabel":"SINGLE ORIGIN","name":"에티오피아 코케허니 예가체프","en":"Ethiopia Koke Honey Yirgacheffe G1","notes":"Honey · Floral · Clean Acidity","summary":"꿀처럼 달콤한 향 · 깔끔한 산미","featured":false,"desc":"예가체프 코케허니 G1. 꿀처럼 달콤한 향과 깔끔한 산미로, 예가체프의 정석을 보여주는 한 잔입니다.","details":[["원산지","Yirgacheffe, Ethiopia"],["등급","G1"]],"sizes":[["200g",14000,"13685503819"]],"img":"assets/pack-tabopen.jpg","imgCaption":"패키지 이미지"},{"id":"kenya","cat":"single","catLabel":"SINGLE ORIGIN","name":"케냐 라가티 PB TOP","en":"Kenya Ragati PB TOP","notes":"Blackcurrant · Deep Body · Long Finish","summary":"진한 바디 · 산미 · 긴 여운","featured":false,"desc":"케냐 라가티 PB TOP. 케냐 특유의 진한 바디와 산미, 오래 남는 여운이 특징입니다.","details":[["원산지","Kenya"],["스크린","PB TOP"]],"sizes":[["200g",13500,"13673521901"]],"img":"assets/pack-tabopen.jpg","imgCaption":"패키지 이미지"},{"id":"jimma","cat":"single","catLabel":"SINGLE ORIGIN","name":"에티오피아 짐마게라 포레스트 74112","en":"Ethiopia Jimma Gera Forest 74112","notes":"Stone Fruit · Floral · Clean","summary":"화사한 산미 · 과일 향","featured":false,"desc":"에티오피아 짐마게라 포레스트 74112. 화사한 산미와 과일 향, 깨끗한 끝맛이 남습니다.","details":[["원산지","Jimma, Ethiopia"],["품종","74112"]],"sizes":[["200g",13500,"13673244747"]],"img":"assets/pack-tabopen.jpg","imgCaption":"패키지 이미지"},{"id":"brazil","cat":"single","catLabel":"SINGLE ORIGIN","name":"브라질 세하도","en":"Brazil Cerrado","notes":"Roasted Nut · Cocoa · Heavy Body","summary":"구수함 · 산미 없음 · 묵직한 바디","featured":false,"desc":"브라질 세하도. 산미 없이 고소하고 구수하며 묵직한 바디로, 매일 마시기 좋은 기본 원두입니다.","details":[["원산지","Cerrado, Brazil"]],"sizes":[["200g",9000,"12026990444"],["500g",16500,"12067103724"],["1kg",26500,"12067105330"]],"img":"assets/pack-beans.jpg","imgCaption":"패키지 이미지"},{"id":"acatenango","cat":"single","catLabel":"SINGLE ORIGIN","name":"과테말라 아카테낭고","en":"Guatemala Acatenango","notes":"Cocoa · Brown Sugar · Clean Finish","summary":"고소함 · 단맛 · 깔끔한 여운","featured":false,"desc":"과테말라 아카테낭고. 산미 없이 고소하고 단맛이 도는 스페셜티 원두입니다.","details":[["원산지","Acatenango, Guatemala"]],"sizes":[["200g",10600,"11453333999"],["500g",18500,"12067108320"],["1kg",31500,"12067109714"]],"img":"assets/pack-zipper.jpg","imgCaption":"패키지 이미지"},{"id":"tarrazu","cat":"single","catLabel":"SINGLE ORIGIN","name":"코스타리카 따라주 SHB EP","en":"Costa Rica Tarrazú SHB EP","notes":"Citrus · Soft Acidity · Clean Sweetness","summary":"부드러운 산미 · 깔끔한 단맛","featured":false,"desc":"코스타리카 따라주 SHB EP. 부드러운 산미와 깔끔한 단맛, 마시기 편한 균형이 장점입니다.","details":[["원산지","Tarrazú, Costa Rica"],["등급","SHB EP"]],"sizes":[["200g",10000,"12357024385"],["500g",17500,"12067090281"],["1kg",27000,"12067091957"]],"img":"assets/pack-pourover.jpg","imgCaption":"패키지 이미지"},{"id":"blend3","cat":"blend","catLabel":"BLEND","name":"블렌딩 원두 3종 택1","en":"Choose One of Three Blends","notes":"Peanut Butter / Citrus / Eclipse","summary":"피넛버터 · 시트러스 · 이클립스","featured":false,"desc":"피넛버터·시트러스·이클립스 세 가지 중 하나를 고르는 구성입니다. 세 가지 맛을 비교해 보기에 좋습니다.","details":[["구성","피넛버터 블렌드 / 시트러스 블렌드 / 이클립스 디카페인"]],"sizes":[["200g",14200,"12401354497"],["500g",23900,"12412109985"],["1kg",44000,"12663480293"]],"img":"assets/pack-zipper.jpg","imgCaption":"패키지 이미지"},{"id":"five","cat":"blend","catLabel":"BLEND","name":"스페셜티 원두 5종 택1","en":"Choose One of Five Single Origins","notes":"Brazil / Costa Rica / Guatemala / Mexico / Ethiopia","summary":"다섯 가지 산지 중 선택","featured":false,"desc":"브라질·코스타리카·과테말라·멕시코·에티오피아 다섯 가지 중 하나를 고르는 구성입니다. 취향을 찾는 단계에 좋습니다.","details":[["구성","브라질 세하도 / 코스타리카 따라주 / 과테말라 아카테낭고 / 멕시코 몬테 아술 / 에티오피아 아바야 게이샤"]],"sizes":[["200g",9000,"11453302068"],["500g",18000,"12067169044"],["1kg",27000,"12067186747"]],"img":"assets/pack-tabopen.jpg","imgCaption":"패키지 이미지"},{"id":"dripbag","cat":"drip","catLabel":"DRIP BAG","name":"스페셜티 드립백 10g","en":"Specialty Drip Bag · 10g","notes":"Single Serve · Nitrogen Flushed","summary":"개별 질소 포장 · 5종 택1","featured":false,"desc":"당일 로스팅한 원두를 10g씩 개별 질소 포장한 드립백입니다. 브라질·에티오피아 등 5종 중에서 고를 수 있습니다.","details":[["구성","1봉 10g · 5종 중 선택"],["포장","개별 질소 포장"]],"sizes":[["10g 1봉",780,"11663877272"]],"img":"assets/brew.jpg","imgCaption":"드립백 핸드드립 추출"},{"id":"sample","cat":"biz","catLabel":"FOR BUSINESS","name":"사업자 원두 샘플","en":"Wholesale Sample for Cafés","notes":"Peanut Butter · Citrus · Eclipse","summary":"사업자 확인 후 발송 · 3종","featured":false,"desc":"카페·매장 사업자용 원두 샘플입니다. 피넛버터·시트러스·이클립스 3종을 소량으로 먼저 받아보세요. 사업자 확인 후 발송됩니다.","details":[["구성","피넛버터 · 시트러스 · 이클립스 소량 샘플"],["신청","스마트스토어에서 주문 후 사업자 확인"]],"sizes":[["샘플 3종",10,"12629408630"]],"img":"assets/pack-zipper.jpg","imgCaption":"사업자 샘플 패키지"}]</script>
+<script>
+/* ================= B2B MEMBERS · COMMUNITY ================= */
+(function(){
+  "use strict";
+  var $=function(s,c){return (c||document).querySelector(s);};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+  var KEY='ecl.session';
+  var CATS={notice:{label:'공지',cls:'notice'},roast:{label:'로스팅 노트',cls:'roast'},review:{label:'사업자 문의·후기',cls:'review'}};
+  var SAMPLE_URL='https://smartstore.naver.com/early-/products/12629408630';
+
+  /* 보기 전용(백엔드 없음)일 때 처음 그릴 샘플 글 — 서버의 초기 글과 같은 내용 */
+  var SEED=[
+    {id:'seed-notice',cat:'notice',title:'얼리 커피랩 원두 납품 및 10원 샘플 신청 안내',author:'얼리 커피랩',memberType:'business',created_at:'',
+     body:'사업자 회원으로 가입하시면 도매 공급가 표와 맞춤 원두 상담을 바로 이용하실 수 있습니다.\n\n· 사업자 샘플 3종 — 10원 (배송비 별도, 사업자 확인 후 발송)\n· 기본 3종 — 피넛버터 블렌드 · 시트러스 블렌드 · 이클립스 디카페인\n· 5kg 이상 정기 납품은 사용량과 주기에 맞춰 단가를 다시 정해 드립니다.\n\n샘플은 스마트스토어에서 주문하시거나, 이 게시판 사업자 문의·후기에 글을 남겨 주세요. 확인하고 바로 연락드립니다.'},
+    {id:'seed-roast',cat:'roast',title:'12월 피넛버터 블렌드 추출 세팅 가이드',author:'얼리 커피랩',memberType:'business',created_at:'',
+     body:'12월에 볶은 피넛버터 블렌드, 매장에서 내리는 세팅을 정리했습니다.\n\n· 원두 18g / 음료 40g (더블샷 기준)\n· 추출 시간 26~29초, 압력 9bar\n· 물 온도 92℃, 분쇄도는 매장 그라인더 기준 중간보다 한 칸 곱게\n· 우유 음료는 200g으로 늘려도 뭉개지지 않습니다.\n\n미디엄 다크로 볶아 산미가 거의 없습니다. 라떼와 아메리카노 모두 같은 세팅으로 시작하시고, 매장 물과 머신에 따라 분쇄도만 조금 조정하세요.'},
+    {id:'seed-review',cat:'review',title:'김포 카페 납품 3개월 후기',author:'김포 ○○카페',memberType:'business',created_at:'',
+     body:'김포에서 카페를 하면서 9월부터 세 달째 납품받고 있습니다.\n\n처음엔 200g씩 소량으로 받아 커핑부터 했는데, 매장 라떼에 맞춰 블렌드 로스팅 포인트를 조정해 주셔서 손님 반응이 확실히 달라졌습니다. 주문한 날 볶아서 보내주시는 것도 좋고, 급할 때 전화하면 바로 챙겨 주십니다.\n\n1kg로 올리고 나서는 단가도 맞춰 주셔서 원가 부담이 줄었습니다. 다른 카페 하시는 분들께도 추천합니다.'}
+  ];
+
+  var S={member:null,token:null,posts:[],filter:'all',net:null,mtype:'general',editId:null,editPw:'',viewing:null,wholesale:null,pwWhat:null,
+         admin:null,admTab:'coffee',admData:null,admEditing:null,admPost:null,admPendingImg:null,admFeat:false};
+
+  /* ---------- 작은 도우미 ---------- */
+  function el(tag,cls,text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
+  function won(n){ return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'원'; }
+  function digits(v){ return (v||'').replace(/\D/g,''); }
+  function isEmail(v){ return /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(v||''); }
+  function fmtDate(iso){
+    if(!iso) return '';
+    var d=new Date(iso); if(isNaN(d.getTime())) return '';
+    var p=function(n){return n<10?'0'+n:''+n;};
+    var now=new Date();
+    return (d.getFullYear()!==now.getFullYear()? d.getFullYear()+'.':'')+(d.getMonth()+1)+'.'+p(d.getDate());
+  }
+  var toastT=null;
+  function toast(msg){
+    var t=$('#toast'); if(!t) return;
+    t.textContent=msg; t.classList.add('on');
+    clearTimeout(toastT); toastT=setTimeout(function(){ t.classList.remove('on'); },3200);
+  }
+  function goTo(id){
+    var name=String(id||'').replace(/^#/,'');
+    if(!name) return;
+    if(window.ECL_NAV&&window.ECL_NAV.go){ window.ECL_NAV.go(name); return; }
+    var t=$(id), bar=$('#topbar'); if(!t) return;
+    var top=t.getBoundingClientRect().top+window.pageYOffset-(name==='main'?0:(bar?bar.offsetHeight+6:70));
+    window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+  }
+
+  /* ---------- 모달 ---------- */
+  var MODALS={};
+  function openM(id){ var m=MODALS[id]; if(!m) return; m.hidden=false; requestAnimationFrame(function(){ m.classList.add('open'); }); document.body.style.overflow='hidden'; }
+  function closeM(id){ var m=MODALS[id]; if(!m) return; m.classList.remove('open'); setTimeout(function(){ m.hidden=true; },240); document.body.style.overflow=''; }
+  function anyOpen(){ for(var k in MODALS){ if(MODALS[k] && MODALS[k].classList.contains('open')) return true; } return false; }
+
+  /* ---------- 서버 호출 ---------- */
+  function api(path,payload){
+    var opt={method:payload?'POST':'GET',cache:'no-store',headers:{}};
+    if(payload){ opt.headers['Content-Type']='application/json'; opt.body=JSON.stringify(payload); }
+    if(S.token) opt.headers['Authorization']='Bearer '+S.token;
+    return fetch(path,opt).then(function(r){
+      return r.text().then(function(t){
+        var j={}; try{ j=JSON.parse(t); }catch(e){}
+        if(!r.ok) throw new Error(j.error||('요청을 처리하지 못했습니다 ('+r.status+')'));
+        return j;
+      });
+    });
+  }
+  function offline(err){ if(err && err.name==='TypeError') S.net=false; return S.net===false; }
+
+  /* 보기 전용 안내 */
+  function viewOnly(what){
+    var t='보기 전용 화면입니다';
+    var p='이 주소는 사이트를 보여 주기 위한 화면이라 글쓰기와 로그인이 저장되지 않습니다. Pickle 앱에서 이 화면을 열면 회원가입·로그인과 글쓰기를 그대로 쓰실 수 있습니다.';
+    if(what==='wholesale'){ t='도매 단가표는 앱에서 열립니다'; p='보기 전용 화면에서는 서버에 연결되지 않아 사업자 도매 단가표를 불러오지 못합니다. Pickle 앱에서 이 미니앱을 열고 사업자 회원으로 로그인해 주세요.'; }
+    if(what==='post'){ t='글은 앱에서 등록됩니다'; p='보기 전용 화면에서는 글쓰기가 저장되지 않습니다. Pickle 앱에서 이 미니앱을 열면 바로 글을 남길 수 있습니다.'; }
+    if(what==='admin'){ t='관리자 화면은 앱에서 열립니다'; p='보기 전용 화면에서는 서버에 연결되지 않아 관리자 기능(상품·도매 단가표·회원·게시판)을 쓸 수 없습니다. Pickle 앱에서 이 미니앱을 열고 관리자 비밀번호를 넣어 주세요.'; }
+    notice(t,p,[{label:'닫기',fn:function(){}}]);
+  }
+  function notice(title,text,acts){
+    $('#notice-title').textContent=title;
+    $('#notice-text').textContent=text;
+    var box=$('#notice-acts'); box.innerHTML='';
+    (acts&&acts.length?acts:[{label:'닫기',fn:function(){}}]).forEach(function(a){
+      var b=el('button',a.prim?'prim':'',a.label); b.type='button';
+      b.addEventListener('click',function(){ closeM('notice'); if(a.fn) a.fn(); });
+      box.appendChild(b);
+    });
+    openM('notice');
+  }
+
+  /* ---------- 세션 ---------- */
+  function restore(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw){
+        var o=JSON.parse(raw);
+        if(o && o.token && o.member && o.member.display){ S.token=o.token; S.member=o.member; }
+      }
+    }catch(e){}
+    /* 관리자 토큰은 이 기기의 이번 세션에만 둔다(다 같이 보는 localStorage 에는 남기지 않는다) */
+    try{
+      var at=sessionStorage.getItem('ecl.admin');
+      if(at) S.admin=at;
+    }catch(e){}
+  }
+  function persist(){
+    try{
+      if(S.token && S.member) localStorage.setItem(KEY,JSON.stringify({token:S.token,member:S.member}));
+      else localStorage.removeItem(KEY);
+    }catch(e){}
+  }
+  function logout(){
+    S.token=null; S.member=null; S.wholesale=null;
+    persist(); renderAcc(); renderB2B();
+    toast('로그아웃되었습니다.');
+  }
+
+  /* ---------- 헤더 · 드로어 회원 자리 ---------- */
+  function tagOf(m){ return m.type==='business'?'사업자':'일반'; }
+  function renderAcc(){
+    var acc=$('#acc'), dacc=$('#dacc');
+    if(acc){ acc.innerHTML=''; } if(dacc) dacc.innerHTML='';
+    if(acc && S.admin){
+      var adm=el('button','adm','ADMIN'); adm.type='button'; adm.id='acc-admin';
+      adm.title='관리자 패널 열기';
+      adm.addEventListener('click',function(){ openAdmin(); });
+      acc.appendChild(adm);
+    }
+    if(dacc && S.admin){
+      var adm2=el('button','adm','ADMIN 관리자 패널'); adm2.type='button';
+      adm2.addEventListener('click',function(){ setDrawer(false); openAdmin(); });
+      dacc.appendChild(adm2);
+    }
+    if(S.member){
+      if(acc){
+        var who=el('button','who'+(S.member.type==='business'?' biz':''));
+        who.type='button';
+        who.appendChild(el('span','tg',tagOf(S.member)));
+        who.appendChild(el('span','nm',S.member.display));
+        who.title='회원 정보 확인 — 도매가 구역으로 이동';
+        who.addEventListener('click',function(){ goTo('#wholesale'); });
+        acc.appendChild(who);
+        acc.appendChild(el('span','dot','·'));
+        var out=el('button','','로그아웃'); out.type='button'; out.addEventListener('click',logout);
+        acc.appendChild(out);
+      }
+      if(dacc){
+        dacc.appendChild(el('span','me','')).innerHTML='';
+        var me=dacc.firstChild; me.textContent='';
+        var b=el('b','',tagOf(S.member)+' '); me.appendChild(b); me.appendChild(document.createTextNode(S.member.display));
+        var o2=el('button','','로그아웃'); o2.type='button'; o2.addEventListener('click',function(){ logout(); setDrawer(false); });
+        dacc.appendChild(o2);
+      }
+    }else{
+      if(acc){
+        var lg=el('button','','LOGIN'); lg.type='button'; lg.setAttribute('data-auth','login');
+        var jn=el('button','','JOIN'); jn.type='button'; jn.setAttribute('data-auth','join');
+        acc.appendChild(lg); acc.appendChild(jn);
+      }
+      if(dacc){
+        var lg2=el('button','','LOGIN'); lg2.type='button'; lg2.setAttribute('data-auth','login');
+        var jn2=el('button','','JOIN'); jn2.type='button'; jn2.setAttribute('data-auth','join');
+        dacc.appendChild(lg2); dacc.appendChild(jn2);
+      }
+    }
+  }
+  function setDrawer(open){
+    var d=$('#drawer'), b=$('#burger'); if(!d||!b) return;
+    d.classList.toggle('open',open);
+    d.setAttribute('aria-hidden',open?'false':'true');
+    b.setAttribute('aria-expanded',open?'true':'false');
+    document.body.style.overflow=open?'hidden':'';
+  }
+
+  /* ---------- 사업자 전용 도매가 구역 ---------- */
+  function lockBox(text,acts){
+    var box=el('div','b2b-lock');
+    box.appendChild(el('p','',text));
+    var row=el('div','b2b-acts');
+    (acts||[]).forEach(function(a){
+      if(a.href){ var link=el('a','btn ghost',a.label); link.href=a.href; link.target='_blank'; link.rel='noopener'; row.appendChild(link); return; }
+      var b=el('button','btn'+(a.ghost?' ghost':''),a.label); b.type='button';
+      if(a.auth){ b.setAttribute('data-auth',a.auth); if(a.type) b.setAttribute('data-type',a.type); }
+      else if(a.fn) b.addEventListener('click',a.fn);
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    return box;
+  }
+  function renderB2B(){
+    var panel=$('#b2b-panel'), who=$('#b2b-who');
+    if(!panel||!who) return;
+    panel.innerHTML='';
+    if(!S.member){
+      who.textContent='사업자 회원으로 로그인하면 도매 공급가가 열립니다.';
+      panel.appendChild(lockBox('사업자등록번호로 가입한 사업자 회원에게 도매 공급가 표와 맞춤 원두 · 샘플 신청을 열어 드립니다. 일반회원으로 가입해도 커뮤니티에는 바로 글을 쓸 수 있습니다.',
+        [{label:'로그인',auth:'login'},{label:'사업자 회원가입',auth:'join',type:'business',ghost:true}]));
+      return;
+    }
+    who.textContent='';
+    who.appendChild(el('span','tg',tagOf(S.member)));
+    who.appendChild(el('b','',S.member.display));
+    who.appendChild(document.createTextNode(S.member.type==='business'?' 님 — 사업자 회원 확인 완료':' 님으로 로그인 중'));
+
+    if(S.member.type!=='business'){
+      var box=lockBox('일반회원으로 로그인되어 있습니다. 도매 공급가 표와 맞춤 원두 납품 혜택은 사업자 회원 전용입니다.',
+        [{label:'도매 단가표 보기',fn:function(){ showBizOnly(); }},
+         {label:'사업자 회원으로 가입',auth:'join',type:'business',ghost:true}]);
+      panel.appendChild(box);
+      return;
+    }
+    if(S.member.status==='pending'){
+      who.appendChild(document.createTextNode(' — 사업자 승인 대기 중'));
+      panel.appendChild(lockBox('사업자 회원 승인을 기다리고 있습니다. 사장님이 확인한 뒤 도매 공급가 표와 맞춤 원두 · 샘플 신청이 열립니다. 급하시면 업무폰으로 연락 주세요.',
+        [{label:'전화 상담',href:'tel:01084531330',ghost:true}]));
+      return;
+    }
+    if(S.wholesale){ paintWholesale(S.wholesale); return; }
+    var load=el('p','b2b-msg','도매 단가표를 불러오는 중입니다…');
+    panel.appendChild(load);
+    api('api/wholesale').then(function(j){
+      S.wholesale=j; renderB2B();
+    }).catch(function(err){
+      panel.innerHTML='';
+      var m=el('p','b2b-msg', offline(err) ? '서버에 연결되지 않아 도매 단가표를 불러오지 못했습니다. Pickle 앱에서 열어 주세요.' : (err.message||'도매 단가표를 불러오지 못했습니다.'));
+      panel.appendChild(m);
+    });
+  }
+  function showBizOnly(){
+    var panel=$('#b2b-panel');
+    panel.innerHTML='';
+    var box=lockBox('사업자 회원 전용입니다. 사업자등록번호로 가입한 뒤 로그인하시면 도매 공급가 표와 맞춤 원두 · 샘플 신청을 바로 이용하실 수 있습니다.',
+      [{label:'사업자 회원가입',auth:'join',type:'business'},{label:'로그아웃',fn:logout,ghost:true}]);
+    panel.appendChild(box);
+    toast('사업자 회원 전용 메뉴입니다.');
+  }
+  function paintWholesale(j){
+    var panel=$('#b2b-panel');
+    panel.innerHTML='';
+    var table=el('div','b2b-table');
+    var hd=el('div','wrow hd'); hd.appendChild(el('span','','품목')); hd.appendChild(el('span','','정가 → 사업자 공급가 (예시)'));
+    table.appendChild(hd);
+    (j.rows||[]).forEach(function(r){
+      var row=el('div','wrow');
+      var n=el('span','wn',r.name); n.appendChild(el('em','',r.size));
+      var p=el('span','wp');
+      var s=el('s','',won(r.retail)); p.appendChild(s);
+      p.appendChild(document.createTextNode(won(r.price)));
+      row.appendChild(n); row.appendChild(p); table.appendChild(row);
+    });
+    panel.appendChild(table);
+    var notes=el('ul','b2b-notes');
+    (j.notes||[]).forEach(function(t){ notes.appendChild(el('li','',t)); });
+    panel.appendChild(notes);
+    var acts=el('div','b2b-acts');
+    var ask=el('button','btn','맞춤 원두 · 샘플 신청'); ask.type='button';
+    ask.addEventListener('click',function(){
+      var n=$('#i-name'), t=$('#i-type');
+      if(n && !n.value) n.value=S.member.display;
+      if(t) t.value='원두 납품';
+      goTo('#consulting');
+      toast('상담 문의에 상호명을 채워 두었습니다. 수량과 주기를 적어 주세요.');
+    });
+    acts.appendChild(ask);
+    var sam=el('a','btn ghost','10원 샘플 주문'); sam.href=SAMPLE_URL; sam.target='_blank'; sam.rel='noopener';
+    acts.appendChild(sam);
+    panel.appendChild(acts);
+  }
+
+  /* ---------- 게시판 ---------- */
+  function setPosts(list){ S.posts=(list||[]).slice(); renderPosts(); }
+  function renderPosts(){
+    var ul=$('#posts'); if(!ul) return;
+    ul.innerHTML='';
+    var list=S.posts.filter(function(p){ return S.filter==='all'||p.cat===S.filter; });
+    if(!list.length){
+      var empty=el('li','cb-empty', S.filter==='all'?'아직 글이 없습니다. 첫 글을 남겨 주세요.':'이 분류에는 아직 글이 없습니다.');
+      ul.appendChild(empty);
+      return;
+    }
+    list.forEach(function(p){
+      var li=el('li');
+      var b=el('button','post-open'); b.type='button';
+      var c=CATS[p.cat]||{label:'글',cls:''};
+      b.appendChild(el('span','pcat '+c.cls,c.label));
+      b.appendChild(el('span','ptitle',p.title||'(제목 없음)'));
+      var meta=el('span','pmeta');
+      if(p.memberType==='business') meta.appendChild(el('span','biz','사업자'));
+      meta.appendChild(el('span','',p.author||'익명'));
+      var dt=fmtDate(p.created_at); if(dt) meta.appendChild(el('span','',dt));
+      b.appendChild(meta);
+      b.addEventListener('click',function(){ openPost(p); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  function refreshPosts(){
+    if(S.net===false) return;
+    api('api/load').then(function(j){
+      if(j && Array.isArray(j.posts)){ S.net=true; setPosts(j.posts); syncNote(); }
+      if(j && Array.isArray(j.products) && window.ECL) window.ECL.setProducts(j.products);
+    }).catch(function(err){ offline(err); syncNote(); });
+  }
+  function syncNote(){
+    var n=$('#cb-note'); if(!n) return;
+    n.textContent = S.net===false
+      ? '지금은 보기 전용 화면이라 글쓰기가 저장되지 않습니다. Pickle 앱에서 열면 글을 남기고 수정·삭제할 수 있습니다.'
+      : '글은 이 사이트에 저장됩니다. 수정·삭제할 때는 등록할 때 정한 비밀번호가 필요합니다.';
+  }
+
+  /* ---------- 글 상세 ---------- */
+  function openPost(p){
+    S.viewing=p; S.pwWhat=null;
+    var c=CATS[p.cat]||{label:'글',cls:''};
+    var cat=$('#bv-cat'); cat.className='pcat '+c.cls; cat.textContent=c.label;
+    $('#bv-title').textContent=p.title||'(제목 없음)';
+    var meta=$('#bv-meta'); meta.textContent='';
+    if(p.memberType==='business'){ var tg=el('span','biz','사업자 · '); tg.style.color='rgba(184,107,43,.9)'; meta.appendChild(tg); }
+    meta.appendChild(document.createTextNode((p.author||'익명')+(fmtDate(p.created_at)?' · '+fmtDate(p.created_at):'')));
+    $('#bv-text').textContent=p.body||'';
+    $('#bv-pwrow').classList.remove('on'); $('#bv-pw').value='';
+    openM('bview');
+  }
+
+  /* ---------- 글쓰기 / 수정 ---------- */
+  function openWrite(post){
+    S.editId=post?post.id:null;
+    $('#bw-title').textContent=post?'글 수정':'글쓰기';
+    $('#bw-sub').textContent=post?'비밀번호로 확인되었습니다. 제목·분류·내용을 고쳐 주세요.':(S.member&&S.member.type==='business'?'사업자 회원으로 글을 씁니다. 공지·로스팅 노트·사업자 문의·후기를 남겨 주세요.':'공지·로스팅 노트·사업자 문의·후기를 남겨 주세요.');
+    $('#pf-pw').hidden=!!post; $('#pf-author').hidden=!!post;
+    $('#p-submit').textContent=post?'수정 저장':'등록하기';
+    $('#p-cat').value=post?(post.cat||'review'):'review';
+    $('#p-title').value=post?(post.title||''):'';
+    $('#p-body').value=post?(post.body||''):'';
+    $('#p-author').value=post?(post.author||''):(S.member?S.member.display:'');
+    $('#p-pw').value='';
+    var note=$('#bw-note'); note.classList.remove('on'); note.textContent='';
+    $$('#post-form .field').forEach(function(f){ f.classList.remove('bad'); });
+    openM('bwrite');
+    setTimeout(function(){ $('#p-title').focus({preventScroll:true}); },260);
+  }
+
+  /* ---------- 가입 / 로그인 ---------- */
+  function setTab(t){
+    $('#tab-login').setAttribute('aria-selected',t==='login'?'true':'false');
+    $('#tab-join').setAttribute('aria-selected',t==='join'?'true':'false');
+    $('#login-form').hidden=t!=='login';
+    $('#join-form').hidden=t!=='join';
+  }
+  function setMType(t){
+    S.mtype=(t==='business'?'business':'general');
+    $$('#join-form .mtype button').forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-mtype')===S.mtype?'true':'false'); });
+    $$('#jf-name, #jf-bizname, #jf-bizno, #jf-manager').forEach(function(f){
+      f.hidden = (S.mtype==='business') ? (f.id==='jf-name') : (f.id!=='jf-name');
+    });
+  }
+  function openAuth(tab,mtype){
+    setTab(tab==='join'?'join':'login');
+    setMType(mtype||'general');
+    noteIn('login-note',''); noteIn('join-note','');
+    openM('auth');
+    setTimeout(function(){
+      var f=(tab==='join')?$('#j-name'):$('#l-email');
+      if(f) f.focus({preventScroll:true});
+    },260);
+  }
+  function noteIn(id,msg){ var n=$('#'+id); if(!n) return; n.textContent=msg||''; n.classList.toggle('on',!!msg); }
+  function bad(id,on){ var f=$('#'+id); if(f) f.classList.toggle('bad',!!on); }
+  function setBusy(btn,busy,label){
+    if(!btn) return;
+    if(busy){ btn.dataset.label=btn.textContent; btn.textContent=label||'처리 중…'; btn.disabled=true; }
+    else { btn.textContent=btn.dataset.label||btn.textContent; btn.disabled=false; }
+  }
+  function afterAuth(member){
+    renderAcc(); renderB2B(); closeM('auth');
+    toast((member.type==='business'?'[사업자] ':'[일반] ')+member.display+' 님, 로그인되었습니다.');
+    if(member.type==='business') setTimeout(function(){ goTo('#wholesale'); },320);
+  }
+
+  $('#login-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=$('#l-email').value.trim(), pw=$('#l-pw').value, ok=true;
+    if(!isEmail(email)){ bad('lf-email',true); ok=false; } else bad('lf-email',false);
+    if(pw.length<1){ bad('lf-pw',true); ok=false; } else bad('lf-pw',false);
+    if(!ok) return;
+    if(S.net===false){ closeM('auth'); viewOnly('login'); return; }
+    var btn=$('#login-form .submit'); setBusy(btn,true,'로그인 중…');
+    api('api/login',{email:email,password:pw}).then(function(j){
+      setBusy(btn,false);
+      S.token=j.token; S.member=j.member; S.wholesale=null; persist(); afterAuth(j.member);
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(offline(err)){ closeM('auth'); viewOnly('login'); return; }
+      noteIn('login-note',err.message||'로그인하지 못했습니다.');
+    });
+  });
+
+  $('#join-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var biz=S.mtype==='business', ok=true;
+    var body={memberType:S.mtype,email:$('#j-email').value.trim(),password:$('#j-pw').value,phone:$('#j-phone').value.trim()};
+    if(biz){
+      body.bizName=$('#j-bizname').value.trim();
+      body.bizNo=$('#j-bizno').value;
+      body.manager=$('#j-manager').value.trim();
+      if(body.bizName.length<2){ bad('jf-bizname',true); ok=false; } else bad('jf-bizname',false);
+      if(digits(body.bizNo).length!==10){ bad('jf-bizno',true); ok=false; } else bad('jf-bizno',false);
+      if(!body.manager){ bad('jf-manager',true); ok=false; } else bad('jf-manager',false);
+    }else{
+      body.name=$('#j-name').value.trim();
+      if(!body.name){ bad('jf-name',true); ok=false; } else bad('jf-name',false);
+    }
+    if(digits(body.phone).length<8){ bad('jf-phone',true); ok=false; } else bad('jf-phone',false);
+    if(!isEmail(body.email)){ bad('jf-email',true); ok=false; } else bad('jf-email',false);
+    if(body.password.length<6){ bad('jf-pw',true); ok=false; } else bad('jf-pw',false);
+    if(!ok){ var f=$('#join-form .field.bad input'); if(f) f.focus(); return; }
+    if(S.net===false){ closeM('auth'); viewOnly('join'); return; }
+    var btn=$('#join-form .submit'); setBusy(btn,true,'가입 중…');
+    api('api/register',body).then(function(j){
+      setBusy(btn,false);
+      S.token=j.token; S.member=j.member; S.wholesale=null; persist(); afterAuth(j.member);
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(offline(err)){ closeM('auth'); viewOnly('join'); return; }
+      noteIn('join-note',err.message||'가입하지 못했습니다.');
+    });
+  });
+
+  $('#post-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var editing=!!S.editId, ok=true;
+    var title=$('#p-title').value.trim(), text=$('#p-body').value.trim(), cat=$('#p-cat').value;
+    var author=$('#p-author').value.trim(), pw=$('#p-pw').value;
+    if(title.length<2){ bad('pf-title',true); ok=false; } else bad('pf-title',false);
+    if(text.length<2){ bad('pf-body',true); ok=false; } else bad('pf-body',false);
+    if(!editing){
+      if(!author){ bad('pf-author',true); ok=false; } else bad('pf-author',false);
+      if(pw.length<4){ bad('pf-pw',true); ok=false; } else bad('pf-pw',false);
+    }
+    if(!ok){ var f=$('#post-form .field.bad input, #post-form .field.bad textarea'); if(f) f.focus(); return; }
+    if(S.net===false){ closeM('bwrite'); viewOnly('post'); return; }
+    var btn=$('#p-submit'); setBusy(btn,true,editing?'저장 중…':'등록 중…');
+    var req = editing
+      ? api('api/posts/update',{id:S.editId,password:S.editPw,title:title,cat:cat,body:text})
+      : api('api/posts',{title:title,cat:cat,body:text,author:author,password:pw});
+    req.then(function(j){
+      setBusy(btn,false);
+      closeM('bwrite');
+      var p=j.post;
+      if(p){
+        var i=S.posts.findIndex(function(x){ return x.id===p.id; });
+        if(i>=0) S.posts[i]=p; else S.posts.unshift(p);
+        renderPosts();
+      }
+      toast(editing?'글이 수정되었습니다.':'글이 등록되었습니다.');
+      setTimeout(function(){ goTo('#community'); },200);
+      refreshPosts();
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(offline(err)){ closeM('bwrite'); viewOnly('post'); return; }
+      var note=$('#bw-note'); note.textContent=err.message||'글을 저장하지 못했습니다.'; note.classList.add('on');
+    });
+  });
+
+  /* ---------- 수정·삭제 비밀번호 확인 ---------- */
+  function askPw(what){
+    S.pwWhat=what;
+    var r=$('#bv-pwrow'); r.classList.add('on'); $('#bv-pw').value='';
+    $('#bv-pwok').textContent = what==='delete'?'삭제':'확인';
+    setTimeout(function(){ $('#bv-pw').focus({preventScroll:true}); },60);
+  }
+  function cancelPw(){ S.pwWhat=null; $('#bv-pwrow').classList.remove('on'); $('#bv-pw').value=''; }
+  $('#bv-edit').addEventListener('click',function(){ askPw('edit'); });
+  $('#bv-del').addEventListener('click',function(){ askPw('delete'); });
+  $('#bv-pwcancel').addEventListener('click',cancelPw);
+  $('#bv-pwok').addEventListener('click',function(){
+    var p=S.viewing, pw=$('#bv-pw').value;
+    if(!p){ return; }
+    if(!pw){ toast('비밀번호를 입력해 주세요.'); $('#bv-pw').focus(); return; }
+    if(S.pwWhat==='edit'){
+      var eb=$('#bv-pwok'); setBusy(eb,true,'확인 중…');
+      api('api/posts/check',{id:p.id,password:pw}).then(function(){
+        setBusy(eb,false); S.editPw=pw; closeM('bview'); setTimeout(function(){ openWrite(p); },180);
+      }).catch(function(err){
+        setBusy(eb,false);
+        if(offline(err)){ closeM('bview'); viewOnly('post'); return; }
+        toast(err.message||'비밀번호가 맞지 않습니다.');
+      });
+      return;
+    }
+    if(S.pwWhat==='delete'){
+      var btn=$('#bv-pwok'); setBusy(btn,true,'삭제 중…');
+      api('api/posts/delete',{id:p.id,password:pw}).then(function(){
+        setBusy(btn,false); closeM('bview'); cancelPw();
+        S.posts=S.posts.filter(function(x){ return x.id!==p.id; });
+        renderPosts(); toast('글이 삭제되었습니다.');
+        refreshPosts();
+      }).catch(function(err){
+        setBusy(btn,false);
+        if(offline(err)){ closeM('bview'); viewOnly('post'); return; }
+        toast(err.message||'삭제하지 못했습니다.');
+      });
+    }
+  });
+  $('#bv-pw').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); $('#bv-pwok').click(); } });
+
+  /* ---------- 이벤트 연결 ---------- */
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest) return;
+    var closer=t.closest('[data-close]');
+    if(closer){ closeM(closer.getAttribute('data-close')); return; }
+    var auth=t.closest('[data-auth]');
+    if(auth){
+      var tab=auth.getAttribute('data-auth');
+      var mt=auth.getAttribute('data-type')||'general';
+      if(S.net===false && !S.member){ setDrawer(false); viewOnly('login'); return; }
+      if($('#drawer') && $('#drawer').classList.contains('open')) setDrawer(false);
+      openAuth(tab,mt); return;
+    }
+    var ao=t.closest('[data-admin-open]');
+    if(ao){
+      if($('#drawer') && $('#drawer').classList.contains('open')) setDrawer(false);
+      if(S.net===false && !S.member){ viewOnly('admin'); return; }
+      if(S.admin){ openAdmin(); } else { closeM('auth'); openAdminLogin(); }
+      return;
+    }
+    var tabBtn=t.closest('[data-adm]');
+    if(tabBtn){
+      var tk=tabBtn.getAttribute('data-adm');
+      if(tk!==S.admTab){ S.admEditing=null; S.admPost=null; S.admPendingImg=null; }
+      S.admTab=tk; renderAdmin(); return;
+    }
+    var tb=t.closest('[data-tab]');
+    if(tb){ setTab(tb.getAttribute('data-tab')); return; }
+    var mt2=t.closest('[data-mtype]');
+    if(mt2){ setMType(mt2.getAttribute('data-mtype')); return; }
+  });
+  $('#tab-login').addEventListener('click',function(){ setTab('login'); });
+  $('#tab-join').addEventListener('click',function(){ setTab('join'); });
+  $$('#join-form .mtype button').forEach(function(b){
+    b.addEventListener('click',function(){ setMType(b.getAttribute('data-mtype')); });
+  });
+  $$('.bchip').forEach(function(c){
+    c.addEventListener('click',function(){
+      $$('.bchip').forEach(function(o){ o.setAttribute('aria-pressed',o===c?'true':'false'); });
+      S.filter=c.getAttribute('data-bcat'); renderPosts();
+    });
+  });
+  $('#cb-write').addEventListener('click',function(){
+    if(S.net===false){ viewOnly('post'); return; }
+    openWrite(null);
+  });
+  $('#j-bizno').addEventListener('input',function(){
+    var d=digits(this.value).slice(0,10), out=d;
+    if(d.length>5) out=d.slice(0,3)+'-'+d.slice(3,5)+'-'+d.slice(5);
+    else if(d.length>3) out=d.slice(0,3)+'-'+d.slice(3);
+    this.value=out;
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    ['notice','bview','bwrite','auth','adminlogin','adminpanel'].forEach(function(id){ if(MODALS[id]&&MODALS[id].classList.contains('open')) closeM(id); });
+  });
+
+  /* ================= ADMIN MODE ================= */
+  var ADMKEY='ecl.admin';
+  var ADM_CATS=[['blend','블렌드'],['single','싱글 오리진'],['decaf','디카페인'],['drip','드립백'],['biz','사업자']];
+  var ADM_IMGS=['assets/card-peanut.jpg','assets/card-abaya.jpg','assets/pack-beans.jpg','assets/pack-pourover.jpg','assets/pack-espresso.jpg','assets/pack-tabopen.jpg','assets/pack-zipper.jpg','assets/brew.jpg','assets/hero.jpg','assets/emblem.png','assets/logo-wide.jpg'];
+  var ADM_IMGLBL={'assets/card-peanut.jpg':'원두 카드 · 피넛버터','assets/card-abaya.jpg':'원두 카드 · 게이샤','assets/pack-beans.jpg':'패킹 · 원두','assets/pack-pourover.jpg':'패킹 · 핸드드립','assets/pack-espresso.jpg':'패킹 · 에스프레소','assets/pack-tabopen.jpg':'패킹 · 탭오픈','assets/pack-zipper.jpg':'패킹 · 지퍼백','assets/brew.jpg':'추출 장면','assets/hero.jpg':'홈 배경','assets/emblem.png':'엠블럼','assets/logo-wide.jpg':'가로 로고'};
+
+  function wonOf(n){
+    var v=Number(n); if(!isFinite(v)) v=0;
+    return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'원';
+  }
+  function inp(id,value,ph,type){
+    var n=document.createElement('input');
+    n.id=id; n.type=type||'text';
+    if(ph) n.setAttribute('placeholder',ph);
+    if(type==='password') n.setAttribute('autocomplete','off');
+    n.value=value==null?'':String(value);
+    return n;
+  }
+  function selEl(id,options,value){
+    var s=document.createElement('select'); s.id=id;
+    (options||[]).forEach(function(o){
+      var op=document.createElement('option'); op.value=o[0]; op.textContent=o[1];
+      if(o[0]===value) op.setAttribute('selected','');
+      s.appendChild(op);
+    });
+    s.value=value==null?'':value;
+    return s;
+  }
+  function fld(labelText,inputEl,forCell,req){
+    var f=el('div','field');
+    var lb=el('label',null,labelText);
+    if(req) lb.appendChild(el('span','req',' *'));
+    if(forCell) lb.setAttribute('for',forCell);
+    f.appendChild(lb); f.appendChild(inputEl);
+    return f;
+  }
+  function abtn(label,cls,fn,id){
+    var b=el('button','adm-btn'+(cls?' '+cls:''),label); b.type='button';
+    if(id) b.id=id;
+    if(fn) b.addEventListener('click',fn);
+    return b;
+  }
+  function hdRow(cls,texts){
+    var r=el('div',cls);
+    (texts||[]).forEach(function(t){ r.appendChild(el('span',null,t)); });
+    return r;
+  }
+  function paneNote(text){ var p=el('p','adm-hint',text); return p; }
+  function showNote(id,msg){ noteIn(id,msg); var n=$('#'+id); if(n) n.className='adm-hint'+(msg?' on':''); }
+
+  /* ---------- 관리자 로그인 ---------- */
+  function openAdminLogin(){
+    showNote('al-note','');
+    bad('alf-pw',false);
+    var f=$('#al-pw'); if(f) f.value='';
+    openM('adminlogin');
+    setTimeout(function(){ var e=$('#al-pw'); if(e) e.focus({preventScroll:true}); },260);
+  }
+  $('#adminlogin-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var pw=$('#al-pw').value;
+    if(!pw){ bad('alf-pw',true); return; } else bad('alf-pw',false);
+    if(S.net===false){ closeM('adminlogin'); viewOnly('admin'); return; }
+    var btn=$('#al-submit'); setBusy(btn,true,'확인 중…');
+    api('api/admin/login',{password:pw}).then(function(j){
+      setBusy(btn,false);
+      S.admin=j.token; S.admData=null;
+      try{ sessionStorage.setItem('ecl.admin', j.token); }catch(e){}
+      closeM('adminlogin'); renderAcc();
+      toast('관리자 모드로 들어왔습니다.');
+      openAdmin();
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(offline(err)){ closeM('adminlogin'); viewOnly('admin'); return; }
+      showNote('al-note', err.message||'관리자로 들어가지 못했습니다.');
+    });
+  });
+
+  /* 관리자 요청 — X-Admin-Token 헤더를 붙인다. 토큰이 거절되면 관리자 모드가 풀린다. */
+  function apiAdmin(path,payload){
+    var opt={method:payload?'POST':'GET',cache:'no-store',headers:{'X-Admin-Token':S.admin||''}};
+    if(payload){ opt.headers['Content-Type']='application/json'; opt.body=JSON.stringify(payload); }
+    return fetch(path,opt).then(function(r){
+      return r.text().then(function(t){
+        var j={}; try{ j=JSON.parse(t); }catch(e){}
+        if(r.status===401 || r.status===403){
+          S.admin=null; S.admData=null;
+          try{ sessionStorage.removeItem('ecl.admin'); }catch(e){}
+          renderAcc();
+        }
+        if(!r.ok) throw new Error((j&&j.error)||('요청을 처리하지 못했습니다 ('+r.status+')'));
+        return j;
+      });
+    });
+  }
+
+  function lockAdmin(){
+    S.admin=null; S.admData=null; S.admEditing=null; S.admPost=null; S.admPendingImg=null;
+    try{ sessionStorage.removeItem('ecl.admin'); }catch(e){}
+    renderAcc(); closeM('adminpanel');
+    toast('관리자 모드를 잠갔습니다.');
+  }
+
+  /* ---------- 패널 열기 · 불러오기 ---------- */
+  function openAdmin(){
+    if(!S.admin){ openAdminLogin(); return; }
+    closeM('auth');
+    S.admTab='coffee'; S.admEditing=null; S.admPost=null; S.admPendingImg=null;
+    var pane=$('#adm-pane');
+    if(pane){ pane.innerHTML=''; pane.appendChild(paneNote('불러오는 중입니다…')); }
+    setAdmTabs();
+    openM('adminpanel');
+    loadAdmin();
+  }
+  function loadAdmin(){
+    apiAdmin('api/admin/overview').then(function(j){
+      S.admData=j;
+      renderAdmin();
+    }).catch(function(err){
+      var pane=$('#adm-pane'); if(!pane) return;
+      pane.innerHTML='';
+      if(offline(err) || S.net===false){
+        pane.appendChild(paneNote('보기 전용 화면에서는 관리자 기능을 쓸 수 없습니다. Pickle 앱에서 이 미니앱을 열어 주세요.'));
+        return;
+      }
+      if(!S.admin){
+        closeM('adminpanel'); openAdminLogin();
+        showNote('al-note','관리자 세션이 끝났습니다. 비밀번호를 다시 넣어 주세요.');
+        return;
+      }
+      var box=el('div','adm-lock');
+      box.appendChild(el('p',null, err.message||'관리자 정보를 불러오지 못했습니다.'));
+      box.appendChild(abtn('다시 시도',null,function(){ loadAdmin(); }));
+      pane.appendChild(box);
+    });
+  }
+  function setAdmTabs(){
+    $$('[data-adm]').forEach(function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-adm')===S.admTab?'true':'false');
+    });
+  }
+  function renderAdmin(){
+    setAdmTabs();
+    if(!S.admData) return;
+    if(S.admTab==='wholesale') return paneWholesale();
+    if(S.admTab==='members') return paneMembers();
+    if(S.admTab==='community') return paneCommunity();
+    if(S.admTab==='pw') return panePassword();
+    return paneCoffee();
+  }
+  function priceRange(p){
+    var vs=(p.sizes||[]).map(function(s){ return Number(s[1])||0; });
+    if(!vs.length) return '가격 미정';
+    var mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs);
+    return mn===mx? wonOf(mn) : wonOf(mn)+' ~ '+wonOf(mx);
+  }
+
+  /* ---------- ① 커피 상품 ---------- */
+  function paneCoffee(){
+    var pane=$('#adm-pane'); pane.innerHTML='';
+    if(S.admEditing) return paneProductForm();
+    var list=(S.admData.products||[]);
+    var head=el('div','adm-head');
+    var h=el('h4',null,'커피 상품'); h.appendChild(el('em',null,list.length+'종')); head.appendChild(h);
+    head.appendChild(abtn('+ 새 상품','prim',function(){ S.admEditing={}; S.admPendingImg=null; renderAdmin(); },'adm-new'));
+    pane.appendChild(head);
+    pane.appendChild(paneNote('저장하면 홈의 COFFEE 목록과 SELECTED BEANS(대표 3종)에 바로 반영됩니다.'));
+    var ul=el('ul','adm-list'); ul.id='adm-products';
+    if(!list.length) ul.appendChild(el('li',null,'아직 상품이 없습니다. “+ 새 상품”으로 등록해 주세요.'));
+    list.forEach(function(p){ ul.appendChild(productRow(p)); });
+    pane.appendChild(ul);
+  }
+  function productRow(p){
+    var li=el('li');
+    var th=el('div','adm-thumb');
+    if(p.img){ var im=document.createElement('img'); im.src=p.img; im.alt=''; th.appendChild(im); }
+    else th.appendChild(el('span',null,'EMBLEM'));
+    li.appendChild(th);
+    var mid=el('div');
+    mid.appendChild(el('div','adm-nm',p.name||'(이름 없음)'));
+    var sub=el('div','adm-sub',(p.catLabel||'')+' · '+priceRange(p));
+    if(p.featured) sub.appendChild(el('span','b',' · SELECTED'));
+    mid.appendChild(sub);
+    li.appendChild(mid);
+    var acts=el('div','adm-acts2');
+    acts.appendChild(abtn('수정',null,function(){ S.admEditing=p; S.admPendingImg=null; renderAdmin(); }));
+    acts.appendChild(abtn('삭제','del',function(){ confirmProductDelete(p); }));
+    li.appendChild(acts);
+    return li;
+  }
+  function confirmProductDelete(p){
+    notice('상품을 삭제할까요?','“'+(p.name||'')+'”을(를) 목록에서 지웁니다. 되돌릴 수 없습니다.',[
+      {label:'삭제',prim:true,fn:function(){ deleteProduct(p); }},
+      {label:'취소',fn:function(){}}
+    ]);
+  }
+  function deleteProduct(p){
+    apiAdmin('api/admin/products/delete',{id:p.id}).then(function(j){
+      if(S.admData) S.admData.products=j.products||[];
+      renderAdmin();
+      if(window.ECL) window.ECL.setProducts(j.products||[]);
+      toast('상품을 삭제했습니다.');
+    }).catch(function(err){
+      if(!S.admin){ closeM('adminpanel'); openAdminLogin(); return; }
+      toast(err.message||'삭제하지 못했습니다.');
+    });
+  }
+
+  function sizeRow(s){
+    var r=el('div','adm-line sz');
+    var a=inp('',s[0]||'','200g'); a.className='in-label'; r.appendChild(a);
+    var b=inp('',s[1]==null?'':s[1],'10500'); b.className='in-price'; b.setAttribute('inputmode','numeric'); r.appendChild(b);
+    var c=inp('',s[2]||'','12294647405'); c.className='in-no'; c.setAttribute('inputmode','numeric'); r.appendChild(c);
+    var x=el('button','x','×'); x.type='button'; x.setAttribute('aria-label','이 줄 지우기');
+    x.addEventListener('click',function(){ if(r.parent) r.parent.removeChild(r); });
+    r.appendChild(x);
+    return r;
+  }
+  function detailRow(d){
+    var r=el('div','adm-line dt');
+    var a=inp('',d&&d[0]||'','원산지'); a.className='in-k'; r.appendChild(a);
+    var b=inp('',d&&d[1]||'','Guatemala'); b.className='in-v'; r.appendChild(b);
+    var x=el('button','x','×'); x.type='button'; x.setAttribute('aria-label','이 줄 지우기');
+    x.addEventListener('click',function(){ if(r.parent) r.parent.removeChild(r); });
+    r.appendChild(x);
+    return r;
+  }
+
+  function paneProductForm(){
+    var pane=$('#adm-pane'); pane.innerHTML='';
+    var ed=S.admEditing||{};
+    var isNew=!ed.id;
+    var form=el('div','adm-form');
+    var head=el('div','adm-head');
+    head.appendChild(el('h4',null,isNew?'새 상품 등록':'상품 수정'));
+    form.appendChild(head);
+    form.appendChild(paneNote(isNew?'등록하면 홈의 COFFEE 목록 맨 아래에 붙습니다.':'고친 내용은 저장을 눌러야 반영됩니다.'));
+
+    form.appendChild(fld('분류',selEl('ap-cat',ADM_CATS,ed.cat||'blend'),'ap-cat',true));
+    form.appendChild(fld('상품명',inp('ap-name',ed.name||'','예) 피넛버터 블렌드'),'ap-name',true));
+    form.appendChild(fld('영문명',inp('ap-en',ed.en||'','Peanut Butter Blend'),'ap-en'));
+    form.appendChild(fld('테이스팅 노트',inp('ap-notes',ed.notes||'','Peanut · Roasted Almond · Butter'),'ap-notes'));
+    form.appendChild(fld('한 줄 요약',inp('ap-summary',ed.summary||'','고소한 · 산미 없음 · 진한 바디'),'ap-summary'));
+    var desc=document.createElement('textarea'); desc.id='ap-desc'; desc.value=ed.desc||'';
+    desc.setAttribute('placeholder','상품 설명을 적어 주세요. COFFEE에 마우스를 올렸을 때와 상세 화면에 나옵니다.');
+    form.appendChild(fld('상세 설명',desc,'ap-desc'));
+
+    /* 용량 · 가격 · 상품번호 */
+    var sz=el('div','adm-sec');
+    var szh=el('div','adm-sec-h'); szh.appendChild(el('span',null,'용량 · 가격 · 스마트스토어 상품번호'));
+    szh.appendChild(abtn('+ 줄 추가',null,function(){ szBox.appendChild(sizeRow(['','',''])); }));
+    sz.appendChild(szh);
+    sz.appendChild(hdRow('adm-hd sz',['용량','가격(원)','상품번호','']));
+    var szBox=el('div'); szBox.id='ap-sizes';
+    var sizes=(ed.sizes&&ed.sizes.length)?ed.sizes:[['','','']];
+    sizes.forEach(function(s){ szBox.appendChild(sizeRow(s)); });
+    sz.appendChild(szBox);
+    form.appendChild(sz);
+
+    /* 원산지 · 로스팅 스펙 */
+    var dt=el('div','adm-sec');
+    var dth=el('div','adm-sec-h'); dth.appendChild(el('span',null,'원산지 · 로스팅 스펙'));
+    dth.appendChild(abtn('+ 줄 추가',null,function(){ dtBox.appendChild(detailRow(null)); }));
+    dt.appendChild(dth);
+    dt.appendChild(hdRow('adm-hd dt',['항목','내용','']));
+    var dtBox=el('div'); dtBox.id='ap-details';
+    (ed.details||[]).forEach(function(d){ dtBox.appendChild(detailRow(d)); });
+    dt.appendChild(dtBox);
+    form.appendChild(dt);
+
+    /* 이미지 */
+    var isUp=(ed.img&&String(ed.img).indexOf('api/px/')===0);
+    var cur=isUp?'__upload__':(ed.img||'');
+    var opts=[];
+    if(isUp) opts.push(['__upload__','올린 사진 (지금 쓰는 사진)']);
+    opts.push(['','이미지 없음 (엠블럼)']);
+    ADM_IMGS.forEach(function(a){ opts.push([a,ADM_IMGLBL[a]||a]); });
+    var imgSec=el('div','adm-sec');
+    var ih=el('div','adm-sec-h'); ih.appendChild(el('span',null,'이미지')); imgSec.appendChild(ih);
+    var imgSel=selEl('ap-img',opts,cur);
+    var pvImg=(cur==='__upload__')?ed.img:cur;
+    var pv=el('div','adm-pv');
+    var box=el('div','box'); box.id='ap-pv';
+    if(pvImg){ var pim=document.createElement('img'); pim.src=pvImg; pim.alt=''; box.appendChild(pim); }
+    else box.appendChild(el('span',null,'EMBLEM'));
+    pv.appendChild(box);
+    var side=el('div'); side.appendChild(imgSel);
+    var lab=el('label','adm-file','내 기기 사진 올리기');
+    var file=document.createElement('input'); file.type='file'; file.accept='image/*'; file.id='ap-file';
+    lab.appendChild(file);
+    file.addEventListener('change',function(){
+      var f=file.files&&file.files[0]; if(!f) return;
+      resizePhoto(f,function(dataUrl,err){
+        if(err){ showNote('ap-note',err); return; }
+        S.admPendingImg=dataUrl;
+        var b=$('#ap-pv');
+        if(b){ b.innerHTML=''; var im=document.createElement('img'); im.src=dataUrl; im.alt=''; b.appendChild(im); }
+        if(imgSel){ if(!$$('#ap-img option[value="__upload__"]').length){ imgSel.appendChild(selOpt('__upload__','올린 사진 (새로 고름)')); } imgSel.value='__upload__'; }
+        showNote('ap-note','사진을 준비했습니다. 저장을 누르면 상품 사진이 됩니다.');
+      });
+    });
+    side.appendChild(lab);
+    pv.appendChild(side);
+    imgSec.appendChild(pv);
+    imgSec.appendChild(fld('이미지 설명(선택)',inp('ap-caption',ed.imgCaption||'','EARLY COFFEE LAB'),'ap-caption'));
+    form.appendChild(imgSec);
+
+    /* 대표 3종 */
+    S.admFeat=!!ed.featured;
+    var ft=el('div','adm-sec');
+    var fh=el('div','adm-sec-h'); fh.appendChild(el('span',null,'SELECTED BEANS (대표 3종)')); ft.appendChild(fh);
+    var tg=el('div','adm-toggle');
+    var onB=el('button',null,'표시'); onB.type='button'; onB.id='ap-feat-on';
+    var offB=el('button',null,'표시 안 함'); offB.type='button'; offB.id='ap-feat-off';
+    function paintFeat(){
+      onB.setAttribute('aria-pressed',S.admFeat?'true':'false');
+      offB.setAttribute('aria-pressed',S.admFeat?'false':'true');
+    }
+    onB.addEventListener('click',function(){ S.admFeat=true; paintFeat(); });
+    offB.addEventListener('click',function(){ S.admFeat=false; paintFeat(); });
+    paintFeat();
+    tg.appendChild(onB); tg.appendChild(offB);
+    ft.appendChild(tg);
+    form.appendChild(ft);
+
+    var note=el('p','adm-hint'); note.id='ap-note'; form.appendChild(note);
+    var foot=el('div','adm-foot');
+    foot.appendChild(abtn('저장','prim',saveProduct,'ap-save'));
+    foot.appendChild(abtn('취소',null,function(){ S.admEditing=null; S.admPendingImg=null; renderAdmin(); },'ap-cancel'));
+    form.appendChild(foot);
+    pane.appendChild(form);
+  }
+  function selOpt(v,t){ var o=document.createElement('option'); o.value=v; o.textContent=t; return o; }
+
+  function collectProduct(){
+    var sizes=[];
+    $$('#ap-sizes .adm-line').forEach(function(r){
+      var a=r.querySelector('.in-label'), b=r.querySelector('.in-price'), c=r.querySelector('.in-no');
+      var label=(a&&a.value||'').trim(), price=(b&&b.value||'').trim(), no=(c&&c.value||'').trim();
+      if(!label&&!price&&!no) return;
+      sizes.push({label:label,price:price,no:no});
+    });
+    var details=[];
+    $$('#ap-details .adm-line').forEach(function(r){
+      var a=r.querySelector('.in-k'), b=r.querySelector('.in-v');
+      var k=(a&&a.value||'').trim(), v=(b&&b.value||'').trim();
+      if(k&&v) details.push({k:k,v:v});
+    });
+    var imgSel=$('#ap-img');
+    var imgVal=imgSel?imgSel.value:'';
+    var payload={
+      cat:$('#ap-cat').value,
+      name:$('#ap-name').value.trim(),
+      en:$('#ap-en').value.trim(),
+      notes:$('#ap-notes').value.trim(),
+      summary:$('#ap-summary').value.trim(),
+      desc:$('#ap-desc').value.trim(),
+      sizes:sizes, details:details,
+      imgCaption:$('#ap-caption').value.trim(),
+      featured:!!S.admFeat
+    };
+    if(imgVal && imgVal!=='__upload__'){ payload.img=imgVal; }
+    else if(S.admPendingImg){ payload.imgData=S.admPendingImg; payload.img=''; }
+    else if(imgVal==='__upload__'){ payload.img=''; }
+    else { payload.img=''; payload.dropImg=true; }
+    if(S.admEditing&&S.admEditing.id) payload.id=S.admEditing.id;
+    return payload;
+  }
+  function saveProduct(){
+    var p=collectProduct();
+    if(p.name.length<2){ showNote('ap-note','상품명을 2자 이상 적어 주세요.'); return; }
+    if(!p.sizes.length){ showNote('ap-note','용량과 가격을 한 줄 이상 적어 주세요.'); return; }
+    var upd=!!(S.admEditing&&S.admEditing.id);
+    var btn=$('#ap-save'); setBusy(btn,true,'저장 중…');
+    apiAdmin(upd?'api/admin/products/update':'api/admin/products',p).then(function(j){
+      setBusy(btn,false);
+      if(S.admData) S.admData.products=j.products||[];
+      S.admEditing=null; S.admPendingImg=null;
+      renderAdmin();
+      if(window.ECL) window.ECL.setProducts(j.products||[]);
+      toast(upd?'상품을 수정했습니다.':'상품을 등록했습니다.');
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(!S.admin){ closeM('adminpanel'); openAdminLogin(); return; }
+      showNote('ap-note', err.message||'저장하지 못했습니다.');
+    });
+  }
+  function resizePhoto(file, cb){
+    var cv=document.createElement('canvas');
+    if(typeof FileReader==='undefined' || !cv || typeof cv.getContext!=='function'){
+      cb(null,'이 화면에서는 사진을 올릴 수 없습니다. Pickle 앱에서 열어 주세요.'); return;
+    }
+    var fr=new FileReader();
+    fr.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var tries=[[900,0.72],[700,0.66],[520,0.6],[400,0.55]], i=0;
+        (function step(){
+          var t=tries[Math.min(i,tries.length-1)];
+          var scale=Math.min(1, t[0]/Math.max(img.width||1,img.height||1));
+          var w=Math.max(1,Math.round((img.width||1)*scale)), h=Math.max(1,Math.round((img.height||1)*scale));
+          var c2=document.createElement('canvas'); c2.width=w; c2.height=h;
+          var cx=c2.getContext('2d');
+          cx.fillStyle='#FAF7ED'; cx.fillRect(0,0,w,h);
+          cx.drawImage(img,0,0,w,h);
+          var url=c2.toDataURL('image/jpeg',t[1]);
+          if(url.length<=100000 || i>=tries.length-1){ cb(url); return; }
+          i++; step();
+        })();
+      };
+      img.onerror=function(){ cb(null,'사진을 읽지 못했습니다. 다른 사진으로 해보세요.'); };
+      img.src=fr.result;
+    };
+    fr.onerror=function(){ cb(null,'사진을 읽지 못했습니다.'); };
+    fr.readAsDataURL(file);
+  }
+
+  /* ---------- ② 도매 단가표 ---------- */
+  function wsRow(r){
+    var row=el('div','adm-line ws');
+    var a=inp('',r.name||'','피넛버터 블렌드'); a.className='in-name'; row.appendChild(a);
+    var b=inp('',r.size||'','1kg'); b.className='in-size'; row.appendChild(b);
+    var c=inp('',r.retail==null?'':r.retail,'29500'); c.className='in-retail'; c.setAttribute('inputmode','numeric'); row.appendChild(c);
+    var d=inp('',r.price==null?'':r.price,'23600'); d.className='in-price'; d.setAttribute('inputmode','numeric'); row.appendChild(d);
+    var x=el('button','x','×'); x.type='button'; x.setAttribute('aria-label','이 줄 지우기');
+    x.addEventListener('click',function(){ if(row.parent) row.parent.removeChild(row); });
+    row.appendChild(x);
+    return row;
+  }
+  function paneWholesale(){
+    var pane=$('#adm-pane'); pane.innerHTML='';
+    var w=(S.admData.wholesale||{rows:[],notes:[]});
+    var head=el('div','adm-head');
+    head.appendChild(el('h4',null,'도매 단가표'));
+    var box=el('div'); box.id='adm-ws';
+    head.appendChild(abtn('+ 품목 추가',null,function(){ box.appendChild(wsRow({name:'',size:'',retail:'',price:''})); },'adm-wsadd'));
+    pane.appendChild(head);
+    pane.appendChild(paneNote('저장하면 사업자 회원에게 보이는 도매 단가표가 바로 바뀝니다. 정가는 취소선, 공급가는 실제 납품가로 보입니다.'));
+    pane.appendChild(hdRow('adm-hd ws',['품목','용량','정가','공급가','']));
+    (w.rows||[]).forEach(function(r){ box.appendChild(wsRow(r)); });
+    pane.appendChild(box);
+    var notes=document.createElement('textarea'); notes.id='aw-notes'; notes.value=(w.notes||[]).join('\n');
+    pane.appendChild(fld('안내 문구 (한 줄에 하나씩)',notes,'aw-notes'));
+    var note=el('p','adm-hint'); note.id='aw-note'; pane.appendChild(note);
+    var foot=el('div','adm-foot');
+    foot.appendChild(abtn('단가표 저장','prim',saveWholesale,'aw-save'));
+    pane.appendChild(foot);
+  }
+  function saveWholesale(){
+    var rows=[];
+    $$('#adm-ws .adm-line').forEach(function(r){
+      var a=r.querySelector('.in-name'),b=r.querySelector('.in-size'),c=r.querySelector('.in-retail'),d=r.querySelector('.in-price');
+      var name=(a&&a.value||'').trim();
+      if(!name) return;
+      rows.push({name:name,size:(b&&b.value||'').trim(),retail:(c&&c.value||'').trim(),price:(d&&d.value||'').trim()});
+    });
+    if(!rows.length){ showNote('aw-note','품목을 한 줄 이상 적어 주세요.'); return; }
+    var notes=[];
+    ($('#aw-notes').value||'').split('\n').forEach(function(t){ if(t.trim()) notes.push(t.trim()); });
+    var btn=$('#aw-save'); setBusy(btn,true,'저장 중…');
+    apiAdmin('api/admin/wholesale',{rows:rows,notes:notes}).then(function(j){
+      setBusy(btn,false);
+      if(S.admData) S.admData.wholesale=j.wholesale;
+      S.wholesale=null;
+      showNote('aw-note','');
+      toast('도매 단가표를 저장했습니다.');
+      if(S.member&&S.member.type==='business') renderB2B();
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(!S.admin){ closeM('adminpanel'); openAdminLogin(); return; }
+      showNote('aw-note', err.message||'저장하지 못했습니다.');
+    });
+  }
+
+  /* ---------- ③ 회원 ---------- */
+  function statusTag(s){
+    if(s==='pending') return ['wait','승인 대기'];
+    if(s==='blocked') return ['off','정지'];
+    return ['on','승인'];
+  }
+  function memberCard(m){
+    var c=el('div','adm-mem'); c.setAttribute('data-mid',m.id);
+    var top=el('div','top');
+    top.appendChild(el('div','nm',m.display||m.bizName||'(이름 없음)'));
+    var tags=el('div','tags');
+    tags.appendChild(el('span','adm-tag'+(m.type==='business'?' biz':''), m.type==='business'?'사업자':'일반'));
+    var st=statusTag(m.status);
+    tags.appendChild(el('span','adm-tag '+st[0], st[1]));
+    top.appendChild(tags); c.appendChild(top);
+    var kv=el('div','adm-kv');
+    function pair(k,v){ kv.appendChild(el('span','k',k)); kv.appendChild(el('span',v?null:'empty',v||'—')); }
+    pair('가입일', fmtDate(m.created_at)||m.created_at||'');
+    if(m.type==='business'){ pair('상호', m.bizName); pair('사업자번호', m.bizNo); pair('담당', m.manager); }
+    else { pair('이름', m.name||m.display); }
+    pair('연락처', m.phone); pair('이메일', m.email);
+    c.appendChild(kv);
+    var acts=el('div','adm-acts2');
+    var opts=[['active','승인']];
+    if(m.type==='business') opts.push(['pending','대기']);
+    opts.push(['blocked','정지']);
+    opts.forEach(function(o){
+      var b=el('button','adm-btn'+(m.status===o[0]?' prim':''),o[1]); b.type='button';
+      b.setAttribute('data-mstat',o[0]); b.setAttribute('data-mmid',m.id);
+      if(m.status===o[0]) b.setAttribute('aria-pressed','true');
+      b.addEventListener('click',function(){ setMemberStatus(m,o[0]); });
+      acts.appendChild(b);
+    });
+    acts.appendChild(abtn('삭제','del',function(){ confirmMemberDelete(m); }));
+    c.appendChild(acts);
+    return c;
+  }
+  function recalcStats(){
+    if(!S.admData) return;
+    var ms=S.admData.members||[];
+    var s=S.admData.stats||{};
+    s.members=ms.length;
+    s.general=0; s.business=0; s.pending=0; s.blocked=0;
+    ms.forEach(function(m){
+      if(m.type==='business') s.business++; else s.general++;
+      if(m.status==='pending') s.pending++;
+      if(m.status==='blocked') s.blocked++;
+    });
+    S.admData.stats=s;
+  }
+  function paneMembers(){
+    var pane=$('#adm-pane'); pane.innerHTML='';
+    var st=S.admData.stats||{};
+    var head=el('div','adm-head');
+    var h=el('h4',null,'회원'); h.appendChild(el('em',null,(st.members||0)+'명')); head.appendChild(h);
+    head.appendChild(abtn('새로고침',null,function(){ loadAdmin(); }));
+    pane.appendChild(head);
+    pane.appendChild(paneNote('일반 '+(st.general||0)+'명 · 사업자 '+(st.business||0)+'명 · 승인 대기 '+(st.pending||0)+'명 · 정지 '+(st.blocked||0)+'명. 사업자를 “대기”로 두면 도매 단가표가 잠기고, “정지”는 로그인까지 막습니다.'));
+    var box=el('div'); box.id='adm-members';
+    var list=S.admData.members||[];
+    if(!list.length) box.appendChild(paneNote('아직 가입한 회원이 없습니다.'));
+    list.forEach(function(m){ box.appendChild(memberCard(m)); });
+    pane.appendChild(box);
+  }
+  function setMemberStatus(m,st){
+    if(m.status===st) return;
+    apiAdmin('api/admin/members/status',{id:m.id,status:st}).then(function(j){
+      if(S.admData){
+        (S.admData.members||[]).forEach(function(x){ if(x.id===j.member.id) x.status=j.member.status; });
+        recalcStats();
+      }
+      renderAdmin();
+      toast(j.member.status==='blocked'?'회원을 정지했습니다.':(j.member.status==='pending'?'승인 대기로 바꿨습니다.':'회원을 승인했습니다.'));
+    }).catch(function(err){
+      if(!S.admin){ closeM('adminpanel'); openAdminLogin(); return; }
+      toast(err.message||'상태를 바꾸지 못했습니다.');
+    });
+  }
+  function confirmMemberDelete(m){
+    notice('회원을 삭제할까요?','“'+(m.display||'')+'” 계정을 지웁니다. 되돌릴 수 없습니다.',[
+      {label:'삭제',prim:true,fn:function(){ deleteMember(m); }},
+      {label:'취소',fn:function(){}}
+    ]);
+  }
+  function deleteMember(m){
+    apiAdmin('api/admin/members/delete',{id:m.id}).then(function(){
+      if(S.admData){
+        S.admData.members=(S.admData.members||[]).filter(function(x){ return x.id!==m.id; });
+        recalcStats();
+      }
+      renderAdmin(); toast('회원을 삭제했습니다.');
+    }).catch(function(err){
+      if(!S.admin){ closeM('adminpanel'); openAdminLogin(); return; }
+      toast(err.message||'삭제하지 못했습니다.');
+    });
+  }
+
+  /* ---------- ④ 게시판 ---------- */
+  function postRow(p){
+    var li=el('li');
+    var mid=el('div');
+    var c=CATS[p.cat]||{label:'글'};
+    mid.appendChild(el('div','adm-nm',p.title||'(제목 없음)'));
+    mid.appendChild(el('div','adm-sub',c.label+' · '+(p.author||'익명')+(fmtDate(p.created_at)?' · '+fmtDate(p.created_at):'')));
+    li.appendChild(el('div','adm-thumb'));
+    li.appendChild(mid);
+    var acts=el('div','adm-acts2');
+    acts.appendChild(abtn('수정',null,function(){ S.admPost=p; renderAdmin(); }));
+    acts.appendChild(abtn('삭제','del',function(){ confirmPostDelete(p); }));
+    li.appendChild(acts);
+    return li;
+  }
+  function paneCommunity(){
+    var pane=$('#adm-pane'); pane.innerHTML='';
+    if(S.admPost) return panePostForm(S.admPost==='new'?null:S.admPost);
+    var head=el('div','adm-head');
+    var h=el('h4',null,'게시판'); h.appendChild(el('em',null,((S.admData.posts||[]).length)+'건')); head.appendChild(h);
+    head.appendChild(abtn('+ 공지 작성','prim',function(){ S.admPost='new'; renderAdmin(); },'adm-postnew'));
+    pane.appendChild(head);
+    pane.appendChild(paneNote('관리자로는 글의 비밀번호 없이 바로 고치고 지울 수 있습니다.'));
+    var ul=el('ul','adm-list'); ul.id='adm-posts';
+    var list=S.admData.posts||[];
+    if(!list.length) ul.appendChild(el('li',null,'아직 글이 없습니다.'));
+    list.forEach(function(p){ ul.appendChild(postRow(p)); });
+    pane.appendChild(ul);
+  }
+  function panePostForm(post){
+    var pane=$('#adm-pane'); pane.innerHTML='';
+    var form=el('div','adm-form');
+    var head=el('div','adm-head'); head.appendChild(el('h4',null,post?'글 수정':'공지 작성')); form.appendChild(head);
+    if(!post) form.appendChild(paneNote('공지·로스팅 노트는 작성자를 “얼리 커피랩”으로 두면 사업자 표시가 붙습니다.'));
+    form.appendChild(fld('분류',selEl('ac-cat',[['notice','공지'],['roast','로스팅 노트'],['review','사업자 문의·후기']],post?post.cat:'notice'),'ac-cat',true));
+    form.appendChild(fld('제목',inp('ac-title',post?post.title:'','제목을 적어 주세요'),'ac-title',true));
+    form.appendChild(fld('작성자',inp('ac-author',post?post.author:'얼리 커피랩','예) 얼리 커피랩'),'ac-author'));
+    var body=document.createElement('textarea'); body.id='ac-body'; body.value=post?post.body:'';
+    body.setAttribute('placeholder','내용을 적어 주세요.');
+    form.appendChild(fld('내용',body,'ac-body',true));
+    var note=el('p','adm-hint'); note.id='ac-note'; form.appendChild(note);
+    var foot=el('div','adm-foot');
+    foot.appendChild(abtn('저장','prim',function(){ savePost(post); },'ac-save'));
+    foot.appendChild(abtn('취소',null,function(){ S.admPost=null; renderAdmin(); }));
+    form.appendChild(foot);
+    pane.appendChild(form);
+  }
+  function savePost(post){
+    var payload={cat:$('#ac-cat').value,title:$('#ac-title').value.trim(),
+                 author:$('#ac-author').value.trim(),body:$('#ac-body').value.trim()};
+    if(payload.title.length<2){ showNote('ac-note','제목을 2자 이상 적어 주세요.'); return; }
+    if(payload.body.length<2){ showNote('ac-note','내용을 적어 주세요.'); return; }
+    if(post&&post.id) payload.id=post.id;
+    var btn=$('#ac-save'); setBusy(btn,true,'저장 중…');
+    apiAdmin(post&&post.id?'api/admin/posts/update':'api/admin/posts',payload).then(function(){
+      setBusy(btn,false); S.admPost=null;
+      refreshPosts(); loadAdmin();
+      toast(post?'글을 수정했습니다.':'글을 올렸습니다.');
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(!S.admin){ closeM('adminpanel'); openAdminLogin(); return; }
+      showNote('ac-note', err.message||'저장하지 못했습니다.');
+    });
+  }
+  function confirmPostDelete(p){
+    notice('글을 삭제할까요?','“'+(p.title||'')+'”을(를) 지웁니다. 되돌릴 수 없습니다.',[
+      {label:'삭제',prim:true,fn:function(){ deletePost(p); }},
+      {label:'취소',fn:function(){}}
+    ]);
+  }
+  function deletePost(p){
+    apiAdmin('api/admin/posts/delete',{id:p.id}).then(function(){
+      if(S.admData){
+        S.admData.posts=(S.admData.posts||[]).filter(function(x){ return x.id!==p.id; });
+        S.admData.stats.posts=S.admData.posts.length;
+      }
+      renderAdmin(); refreshPosts();
+      toast('글을 삭제했습니다.');
+    }).catch(function(err){
+      if(!S.admin){ closeM('adminpanel'); openAdminLogin(); return; }
+      toast(err.message||'삭제하지 못했습니다.');
+    });
+  }
+
+  /* ---------- 관리자 비밀번호 ---------- */
+  function panePassword(){
+    var pane=$('#adm-pane'); pane.innerHTML='';
+    var form=el('div','adm-form');
+    var head=el('div','adm-head'); head.appendChild(el('h4',null,'관리자 비밀번호 변경')); form.appendChild(head);
+    form.appendChild(paneNote('바꾸면 다음부터 이 비밀번호로 관리자 모드에 들어옵니다. 잊지 않게 적어 두세요.'));
+    form.appendChild(fld('지금 비밀번호',inp('apw-cur','','지금 쓰는 관리자 비밀번호','password'),'apw-cur',true));
+    form.appendChild(fld('새 비밀번호',inp('apw-new','','8자 이상','password'),'apw-new',true));
+    form.appendChild(fld('새 비밀번호 확인',inp('apw-new2','','한 번 더 적어 주세요','password'),'apw-new2',true));
+    var note=el('p','adm-hint'); note.id='apw-note'; form.appendChild(note);
+    var foot=el('div','adm-foot');
+    foot.appendChild(abtn('비밀번호 바꾸기','prim',savePassword,'apw-save'));
+    foot.appendChild(abtn('돌아가기',null,function(){ S.admTab='coffee'; renderAdmin(); }));
+    form.appendChild(foot);
+    pane.appendChild(form);
+  }
+  function savePassword(){
+    var cur=$('#apw-cur').value, nxt=$('#apw-new').value, nxt2=$('#apw-new2').value;
+    if(nxt.length<8){ showNote('apw-note','새 비밀번호는 8자 이상으로 정해 주세요.'); return; }
+    if(nxt!==nxt2){ showNote('apw-note','새 비밀번호를 두 번 적은 것과 같게 적어 주세요.'); return; }
+    var btn=$('#apw-save'); setBusy(btn,true,'바꾸는 중…');
+    apiAdmin('api/admin/password',{current:cur,next:nxt}).then(function(j){
+      setBusy(btn,false);
+      if(j && j.token){ S.admin=j.token; try{ sessionStorage.setItem('ecl.admin', j.token); }catch(e){} }
+      $('#apw-cur').value=''; $('#apw-new').value=''; $('#apw-new2').value='';
+      showNote('apw-note','');
+      toast('관리자 비밀번호를 바꿨습니다. 새 비밀번호로 들어오세요.');
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(!S.admin){ closeM('adminpanel'); openAdminLogin(); return; }
+      showNote('apw-note', err.message||'비밀번호를 바꾸지 못했습니다.');
+    });
+  }
+
+  $('#adm-pwlink').addEventListener('click',function(){ S.admEditing=null; S.admPost=null; S.admTab='pw'; renderAdmin(); });
+  $('#adm-lock').addEventListener('click',lockAdmin);
+
+  /* ---------- 시작 ---------- */
+  MODALS.auth=$('#auth'); MODALS.bwrite=$('#bwrite'); MODALS.bview=$('#bview'); MODALS.notice=$('#notice');
+  MODALS.adminlogin=$('#adminlogin'); MODALS.adminpanel=$('#adminpanel');
+  restore();
+  renderAcc();
+  if(window.initialData && Array.isArray(window.initialData.posts)) setPosts(window.initialData.posts);
+  else setPosts(SEED);
+  renderB2B();
+  syncNote();
+
+  /* 백엔드가 닿는지 확인 — 보기 전용 링크에서는 실패한다 */
+  api('api/load').then(function(j){
+    if(!j || !Array.isArray(j.posts)) throw new Error('nobackend');
+    S.net=true; setPosts(j.posts); syncNote();
+    if(Array.isArray(j.products) && window.ECL) window.ECL.setProducts(j.products);
+    if(S.member) api('api/me',null).then(function(m){ if(m&&m.member){ S.member=m.member; persist(); renderAcc(); } }).catch(function(){});
+  }).catch(function(err){
+    offline(err); syncNote();
+    if(S.net!==true){ closeM('auth'); }
+  });
+
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible' && S.net!==false && !anyOpen()) refreshPosts();
+  });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var $=function(s,c){return (c||document).querySelector(s);};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  /* wide signal */
+  function wide(){ if(window.innerWidth>=900){document.documentElement.setAttribute('data-wide','');} else {document.documentElement.removeAttribute('data-wide');} }
+  wide(); window.addEventListener('resize',wide,{passive:true});
+
+  /* topbar */
+  var bar=$('#topbar'), hero=$('.hero'), dock=$('#dock');
+  var PAGE_NAMES=['main','brand','coffee','wholesale','community','contact'];
+  var PAGE_ALIAS={consulting:'wholesale', b2b:'wholesale'};
+  var pageEls={}, links=$$('.menu a');
+  $$('main .page').forEach(function(p){
+    var n=p.getAttribute('data-page'); if(n) pageEls[n]=p;
+  });
+  var curPage='', curAnchor=null;
+
+  function pageOf(name){
+    name=String(name||'').replace(/^#/,'');
+    if(pageEls[name]) return name;
+    var a=PAGE_ALIAS[name];
+    return (a&&pageEls[a])?a:'';
+  }
+  function onScroll(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    var h=hero?hero.offsetHeight:600;
+    var sub=!!curPage&&curPage!=='main';
+    if(sub||y>h*0.82){bar.classList.add('solid');}else{bar.classList.remove('solid');}
+    if(dock){
+      var show=sub?(y>80):(y>h*0.55);
+      if(show&&!$('#modal').classList.contains('open')){dock.classList.add('show');}else{dock.classList.remove('show');}
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* ---------- 메뉴별 페이지 전환 (해시 라우팅) ---------- */
+  function scrollToY(y,smooth){
+    y=Math.max(0,y||0);
+    try{ window.scrollTo({top:y,left:0,behavior:smooth?'smooth':'auto'}); }
+    catch(e){ window.scrollTo(0,y); }
+  }
+  function setPage(name,anchor,smooth){
+    name=pageOf(name)||'main';
+    if(!pageEls[name]) return;
+    PAGE_NAMES.forEach(function(k){
+      var el=pageEls[k]; if(!el) return;
+      var on=(k===name);
+      el.classList.toggle('on',on);
+      if(on) el.removeAttribute('hidden'); else el.setAttribute('hidden','');
+    });
+    curPage=name; curAnchor=anchor||null;
+    document.documentElement.setAttribute('data-page',name);
+    links.forEach(function(l){
+      var h=(l.getAttribute('href')||'').replace('#','');
+      var on=(pageOf(h)===name);
+      l.classList.toggle('on',on);
+      if(on) l.setAttribute('aria-current','page'); else l.removeAttribute('aria-current');
+    });
+    /* 서브 페이지는 항상 크림색 헤더, main 은 히어로 위에서만 투명 */
+    if(name!=='main'){ bar.classList.add('solid'); }
+    else if(anchor){ onScroll(); }
+    else { bar.classList.remove('solid'); }
+    var t=anchor?document.getElementById(anchor):null;
+    if(t){
+      scrollToY(t.getBoundingClientRect().top+(window.pageYOffset||0)-((bar?bar.offsetHeight:64)+10), smooth!==false);
+    } else {
+      scrollToY(0, smooth!==false);
+    }
+  }
+  /* 주소에는 페이지 이름만 남긴다. pushState 를 먼저 쓰고(화면 이동 없음),
+     막히면 해시로 되돌아간다. 둘 다 안 되면 화면 전환만 하고 주소는 그대로 둔다. */
+  function pushHash(name){
+    var url='#'+name;
+    try{
+      if(window.history&&window.history.pushState){ window.history.pushState({page:name},'',url); return; }
+    }catch(e){}
+    try{ window.location.hash=url; }catch(e){}
+  }
+  function go(name){
+    name=String(name||'').replace(/^#/,'')||'main';
+    var target=pageOf(name)||'main';
+    var anchor=(name===target||!document.getElementById(name))?null:name;
+    if((window.location.hash||'')!=='#'+target){ pushHash(target); }
+    setPage(target,anchor,true);
+  }
+  function route(){
+    var raw=(window.location.hash||'').replace(/^#/,'');
+    var target=pageOf(raw||'main')||'main';
+    var anchor=(raw&&raw!==target&&document.getElementById(raw))?raw:null;
+    if(target===curPage&&!anchor) return;
+    setPage(target,anchor,true);
+  }
+  window.ECL_NAV={go:go, route:route, page:function(){return curPage;}, pages:PAGE_NAMES.slice()};
+  window.addEventListener('hashchange',function(){ route(); });
+  window.addEventListener('popstate',function(){ route(); });
+  document.addEventListener('click',function(e){
+    var t=e.target, a=(t&&t.closest)?t.closest('a'):null;
+    if(!a) return;
+    var href=a.getAttribute('href')||'';
+    if(href.charAt(0)!=='#'||href.length<2) return;
+    if(e.preventDefault) e.preventDefault();
+    go(href.slice(1));
+  },false);
+
+  /* drawer */
+  var burger=$('#burger'), drawer=$('#drawer');
+  function setDrawer(open){
+    drawer.classList.toggle('open',open);
+    drawer.setAttribute('aria-hidden',open?'false':'true');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    document.body.style.overflow=open?'hidden':'';
+    if(open){var f=drawer.querySelector('a'); if(f) f.focus({preventScroll:true});}
+  }
+  burger.addEventListener('click',function(){setDrawer(!drawer.classList.contains('open'));});
+  $('#dclose').addEventListener('click',function(){setDrawer(false); burger.focus();});
+  $$('#drawer nav a').forEach(function(a){a.addEventListener('click',function(){setDrawer(false);});});
+
+  /* reveal */
+  var io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    $$('.rv').forEach(function(el,i){ el.style.transitionDelay=(Math.min(i%4,3)*70)+'ms'; io.observe(el); });
+  } else { $$('.rv').forEach(function(el){el.classList.add('in');}); }
+
+  /* products — 서버(백엔드)가 준 최신 목록으로 그린다 */
+  var DATA=JSON.parse(document.getElementById('pdata').textContent);
+  var byId={};
+  var beansBox=$('#beans'), selBox=$('#sel-rows');
+  var filter='all';
+
+  function won(n){ return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'원'; }
+  function cs(tag,cls,text){ var n=document.createElement(tag); if(cls!=null) n.className=cls; if(text!=null) n.textContent=text; return n; }
+  /* 사진이 없거나 못 불러오면(보기 전용 링크에서는 서버 사진이 안 보인다) 엠블럼으로 */
+  function pic(src,alt){
+    var im=document.createElement('img');
+    im.src=src||'assets/emblem.png'; im.alt=alt||'';
+    im.onerror=function(){ im.onerror=null; im.src='assets/emblem.png'; im.style.objectFit='contain'; };
+    return im;
+  }
+  function svgArrow(){
+    if(!document.createElementNS) return null;
+    var ns='http://www.w3.org/2000/svg';
+    var svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('fill','none');
+    svg.setAttribute('stroke','currentColor'); svg.setAttribute('stroke-width','2');
+    var pth=document.createElementNS(ns,'path'); pth.setAttribute('d','M7 17L17 7M17 7H9M17 7v8');
+    svg.appendChild(pth); return svg;
+  }
+
+  function beanEl(p){
+    var b=document.createElement('button');
+    b.className='bean'; b.type='button';
+    b.setAttribute('data-id',p.id||''); b.setAttribute('data-cat',p.cat||'blend');
+    b.setAttribute('aria-haspopup','dialog');
+    var th=cs('span','bthumb');
+    var im=pic(p.img,p.name); im.loading='lazy';
+    th.appendChild(im);
+    var body=cs('span','bbody');
+    body.appendChild(cs('span','cat',p.catLabel||''));
+    body.appendChild(cs('span','bname',p.name||''));
+    body.appendChild(cs('span','notes',p.notes||''));
+    var foot=cs('span','foot');
+    var sz=(p.sizes&&p.sizes[0])||['',0,''];
+    var pr=cs('span','p',won(sz[1]));
+    if(p.sizes&&p.sizes.length>1) pr.appendChild(cs('small','','부터'));
+    foot.appendChild(pr);
+    foot.appendChild(cs('span','more','자세히'));
+    body.appendChild(foot);
+    b.appendChild(th); b.appendChild(body);
+    return b;
+  }
+
+  function selectedEl(p,i){
+    var art=document.createElement('article'); art.className='row';
+    var media=cs('div','media');
+    var im=pic(p.img,p.name); im.loading='lazy';
+    media.appendChild(im);
+    var txt=cs('div','txt');
+    txt.appendChild(cs('p','idx','0'+(i+1)+' / '+(p.catLabel||'')));
+    txt.appendChild(cs('h3','',p.name||''));
+    txt.appendChild(cs('p','en',p.en||''));
+    txt.appendChild(cs('p','notes',p.notes||''));
+    txt.appendChild(cs('p','dsc',p.desc||''));
+    var meta=cs('div','meta');
+    var sz=(p.sizes&&p.sizes[0])||['',0,''];
+    var pt=cs('span','price-tag',won(sz[1]));
+    if(p.sizes&&p.sizes.length>1) pt.appendChild(cs('em','',sz[0]+'부터'));
+    meta.appendChild(pt);
+    if(sz[2]){
+      var a=document.createElement('a'); a.className='tlink';
+      a.href='https://smartstore.naver.com/early-/products/'+sz[2];
+      a.target='_blank'; a.rel='noopener';
+      a.appendChild(document.createTextNode('스마트스토어'));
+      var svg=svgArrow(); if(svg) a.appendChild(svg);
+      meta.appendChild(a);
+    }
+    txt.appendChild(meta);
+    art.appendChild(media); art.appendChild(txt);
+    return art;
+  }
+
+  function renderBeans(){
+    if(!beansBox) return;
+    beansBox.innerHTML='';
+    ECL.products.forEach(function(p){ beansBox.appendChild(beanEl(p)); });
+  }
+  var CATRANK={blend:0,single:1,decaf:2,drip:3,biz:4};
+  function renderSelected(){
+    if(!selBox) return;
+    var feat=ECL.products.filter(function(p){ return p.featured; });
+    if(!feat.length) feat=ECL.products.slice(0,3);
+    feat=feat.sort(function(a,b){
+      var ra=CATRANK[a.cat]==null?9:CATRANK[a.cat], rb=CATRANK[b.cat]==null?9:CATRANK[b.cat];
+      return ra-rb;
+    }).slice(0,3);
+    selBox.innerHTML='';
+    feat.forEach(function(p,i){ selBox.appendChild(selectedEl(p,i)); });
+  }
+  function applyFilter(){
+    if(!beansBox) return;
+    $$('.bean',beansBox).forEach(function(b){
+      var show=(filter==='all'||b.getAttribute('data-cat')===filter);
+      b.style.display=show?'':'none';
+    });
+  }
+
+  var ECL={
+    products:DATA.slice(),
+    setProducts:function(list){
+      if(!Array.isArray(list)) return;
+      ECL.products=list.slice();
+      byId={}; ECL.products.forEach(function(p){ byId[p.id]=p; });
+      renderBeans(); renderSelected(); applyFilter();
+    },
+    getProducts:function(){ return ECL.products.slice(); }
+  };
+  window.ECL=ECL;
+
+  if(beansBox){
+    beansBox.addEventListener('click',function(e){
+      var t=e.target; if(!t||!t.closest) return;
+      var b=t.closest('.bean');
+      if(b) openModal(b.getAttribute('data-id'));
+    });
+  }
+  $$('.chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      $$('.chip').forEach(function(o){ o.setAttribute('aria-pressed', o===c?'true':'false'); });
+      filter=c.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* 처음 그리기 — 서버가 준 products 가 있으면 그것으로, 없으면 내장 기본값으로 */
+  if(window.initialData && Array.isArray(window.initialData.products) && window.initialData.products.length){
+    ECL.setProducts(window.initialData.products);
+  } else {
+    ECL.setProducts(DATA);
+  }
+
+  /* modal */
+  var modal=$('#modal'), sheet=$('#sheet'), lastFocus=null;
+  function price(n){ return n.toLocaleString('ko-KR')+'원'; }
+  function openModal(id){
+    var p=byId[id]; if(!p) return;
+    lastFocus=document.activeElement;
+    $('#m-cat').textContent=p.catLabel;
+    $('#m-name').textContent=p.name;
+    $('#m-en').textContent=p.en;
+    $('#m-notes').textContent=p.notes;
+    $('#m-dsc').textContent=p.desc;
+    var media=$('#m-media'), img=$('#m-img'), cap=$('#m-cap');
+    media.className='sheet-media';
+    media.style.background='';
+    img.style.width=''; img.style.height=''; img.style.opacity='';
+    if(p.img){
+      img.style.display=''; img.src=p.img; img.alt=p.name;
+      img.onerror=function(){ img.onerror=null; img.src='assets/emblem.png'; media.classList.add('mono'); };
+      cap.textContent=p.imgCaption||''; cap.style.display='';
+      if(p.id==='abaya'||p.id==='peanut'){media.classList.add('contain');}
+    } else {
+      cap.style.display='none';
+      media.classList.add('mono');
+      media.style.background='var(--green)';
+      img.style.display=''; img.src='assets/emblem.png'; img.alt=''; img.style.width='46%'; img.style.height='auto'; img.style.opacity='.9';
+    }
+    var spec=$('#m-spec'); spec.innerHTML='';
+    (p.details||[]).forEach(function(d){
+      var tr=document.createElement('tr');
+      var th=document.createElement('th'); th.textContent=d[0];
+      var td=document.createElement('td'); td.textContent=d[1];
+      tr.appendChild(th); tr.appendChild(td); spec.appendChild(tr);
+    });
+    var buys=$('#m-buys'); buys.innerHTML='';
+    p.sizes.forEach(function(s){
+      if(s[2]){
+        var a=document.createElement('a');
+        a.href='https://smartstore.naver.com/early-/products/'+s[2];
+        a.target='_blank'; a.rel='noopener';
+        var l=document.createElement('span'); l.className='sz'; l.textContent=s[0];
+        var pr=document.createElement('span'); pr.className='pr'; pr.textContent=price(s[1]);
+        var ar=document.createElement('span'); ar.className='ar'; ar.textContent='구매';
+        a.appendChild(l); a.appendChild(pr); a.appendChild(ar);
+        buys.appendChild(a);
+      } else {
+        var row=document.createElement('div'); row.className='nobuy';
+        var l2=document.createElement('span'); l2.className='sz'; l2.textContent=s[0];
+        var pr2=document.createElement('span'); pr2.className='pr'; pr2.textContent=price(s[1]);
+        var ar2=document.createElement('span'); ar2.className='ar'; ar2.textContent='준비 중';
+        row.appendChild(l2); row.appendChild(pr2); row.appendChild(ar2);
+        buys.appendChild(row);
+      }
+    });
+    modal.hidden=false;
+    requestAnimationFrame(function(){modal.classList.add('open');});
+    document.body.style.overflow='hidden';
+    if(dock) dock.classList.remove('show');
+    setTimeout(function(){ $('#m-x').focus({preventScroll:true}); },60);
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.style.overflow='';
+    setTimeout(function(){ modal.hidden=true; if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true}); },240);
+    onScroll();
+  }
+  $('#m-x').addEventListener('click',closeModal);
+  $('#m-bd').addEventListener('click',closeModal);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(modal.classList.contains('open')) closeModal();
+      else if(drawer.classList.contains('open')){ setDrawer(false); burger.focus(); }
+    }
+  });
+
+  /* form */
+  var form=$('#inq'), done=$('#done');
+  function bad(id,on){ var f=$('#'+id); f.classList.toggle('bad',!!on); }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=$('#i-name').value.trim(), phone=$('#i-phone').value.trim(), msg=$('#i-msg').value.trim(), type=$('#i-type').value;
+    var ok=true;
+    if(name.length<1){bad('f-name',true);ok=false;} else bad('f-name',false);
+    if(phone.replace(/[^0-9]/g,'').length<8){bad('f-phone',true);ok=false;} else bad('f-phone',false);
+    if(msg.length<2){bad('f-msg',true);ok=false;} else bad('f-msg',false);
+    if(!ok){ var first=$('.field.bad input,.field.bad textarea'); if(first) first.focus(); return; }
+    $('#summary').textContent=
+      '문의 종류 : '+type+'\n'+
+      '성함/상호 : '+name+'\n'+
+      '연락처 : '+phone+'\n'+
+      '문의 내용 : '+msg;
+    form.hidden=true; done.hidden=false;
+    done.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $('#againbtn').addEventListener('click',function(){ done.hidden=true; form.hidden=false; $('#i-msg').focus(); });
+
+  /* 첫 화면: 해시에 맞는 페이지만 보여 준다 */
+  route();
+  onScroll();
+
+  $('#yr').textContent=String(new Date().getFullYear());
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"얼리 커피랩","alternateName":"EARLY COFFEE LAB","description":"경기도 김포의 스페셜티 커피 로스터리. 당일 로스팅 원두와 드립백, 카페 원두 납품, 창업 컨설팅, 머신 수리.","telephone":"+82-10-8453-1330","email":"early.aid@gmail.com","address":{"@type":"PostalAddress","addressLocality":"김포시","addressRegion":"경기도","addressCountry":"KR"},"priceRange":"₩","sameAs":["https://smartstore.naver.com/early-"]}
+</script>
+</body>
+</html>
