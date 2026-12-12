@@ -1585,7 +1585,9 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
             try{ sessionStorage.removeItem('ecl.admin'); }catch(e){}
             renderAcc();
           }
-          throw new Error((j&&(j.error||j.message))||('요청을 처리하지 못했습니다 ('+r.status+')'));
+          var err=new Error((j&&(j.error||j.message))||('요청을 처리하지 못했습니다 ('+r.status+')'));
+          err.status=r.status;
+          throw err;
         }
         return j;
       });
@@ -2898,7 +2900,10 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
     if(!j || !Array.isArray(j.posts)) throw new Error('nobackend');
     S.net=true; setPosts(j.posts); syncNote();
     if(Array.isArray(j.products) && window.ECL) window.ECL.setProducts(j.products);
-    if(S.member) api('api/me',null).then(function(m){ if(m&&m.member){ S.member=m.member; persist(); renderAcc(); } }).catch(function(){});
+    if(S.member) api('api/me',null).then(function(m){ if(m&&m.member){ S.member=m.member; persist(); renderAcc(); } }).catch(function(err){
+      /* 이 기기에 남은 로그인이 서버에서 더는 유효하지 않으면(만료·삭제) 조용히 로그아웃한다 */
+      if(LIVE && err && err.status===401){ S.token=null; S.member=null; persist(); renderAcc(); renderB2B(); }
+    });
   }).catch(function(err){
     offline(err); syncNote();
     if(S.net!==true){ closeM('auth'); }
