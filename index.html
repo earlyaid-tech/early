@@ -1182,7 +1182,10 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
     </div>
     <div class="bottom">
       <span>Copyright © <span id="yr">2026</span> EARLY COFFEE LAB All rights reserved.</span>
-      <button class="foot-admin" type="button" id="foot-admin" data-admin-open aria-label="관리자 로그인">ADMIN</button>
+      <span style="display:flex;gap:14px;align-items:center">
+        <button class="foot-admin" type="button" id="foot-pc-view">PC 버전 보기</button>
+        <button class="foot-admin" type="button" id="foot-admin" data-admin-open aria-label="관리자 로그인">ADMIN</button>
+      </span>
     </div>
   </div>
 </footer>
@@ -1635,6 +1638,24 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
     });
     openM('notice');
   }
+
+  /* ---------- PC 버전 보기 토글 (모바일에서 데스크톱 뷰포트 강제) ---------- */
+  (function(){
+    var vp=document.querySelector('meta[name="viewport"]');
+    var btn=$('#foot-pc-view');
+    if(!vp||!btn) return;
+    function apply(on){
+      vp.setAttribute('content', on ? 'width=1280' : 'width=device-width, initial-scale=1, viewport-fit=cover');
+      btn.textContent = on ? '모바일 버전' : 'PC 버전 보기';
+      try{ sessionStorage.setItem('ecl_pc_view', on ? '1' : ''); }catch(e){}
+    }
+    try{ if(sessionStorage.getItem('ecl_pc_view')==='1') apply(true); }catch(e){}
+    btn.addEventListener('click', function(){
+      var on = vp.getAttribute('content').indexOf('1280') === -1;
+      apply(on);
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  })();
 
   /* ---------- 이용약관 · 개인정보처리방침 ---------- */
   var LEGAL={
