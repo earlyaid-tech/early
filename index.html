@@ -1534,9 +1534,11 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
     if(window.initialData) return false;                 /* 앱이 넘겨준 첫 데이터 = 미니앱/보기 전용 링크 */
     var h=String(window.location.hostname||'').toLowerCase();
     var proto=String(window.location.protocol||'').toLowerCase();
-    if(!h && proto!=='file:') return false;
-    if(h==='localhost'||h==='127.0.0.1'||h==='0.0.0.0') return false;
-    return true;
+    /* 공개 웹 호스트에서만 라이브로 돈다. 그 밖의 주소(미니앱·미리보기 등)는 서버 없이 그대로 둔다. */
+    if(proto==='file:') return true;
+    if(h==='early-inc.com'||h==='www.early-inc.com'||h==='earlyaid-tech.github.io') return true;
+    if(/\.github\.io$/.test(h)) return true;
+    return false;
   })();
   function rpcArgs(path,payload){
     var p=payload||{};
