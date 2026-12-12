@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 얼리 커피랩 — 얼리커피 · 스페셜티 원두납품 · 카페창업컨설팅
+Sitemap: https://early-inc.com/sitemap.xml
