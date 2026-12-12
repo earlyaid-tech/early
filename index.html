@@ -627,6 +627,11 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .adm-pv .box{width:104px;height:88px;background:var(--cream2);display:grid;place-items:center;overflow:hidden;border:1px solid var(--line-soft);flex:none}
 .adm-pv .box img{width:100%;height:100%;object-fit:cover}
 .adm-pv .box span{font-size:8px;letter-spacing:.12em;color:rgba(34,34,34,.38)}
+.adm-pv .box.rnd{width:84px;height:84px;border-radius:50%;overflow:hidden;border:1px solid var(--line)}
+.adm-pv .box.rnd img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.adm-logo-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adm-thumb.rnd{border-radius:50%;width:46px;height:46px}
+.adm-thumb.rnd img{border-radius:50%}
 .adm-file{display:inline-flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.14em;color:var(--green);border:1px solid var(--line);padding:9px 12px;cursor:pointer;white-space:nowrap}
 .adm-file:hover{background:rgba(13,68,26,.05)}
 .adm-file input{display:none}
@@ -702,7 +707,13 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .pt-filters{display:flex;flex-wrap:wrap;gap:7px}
 .pt-count{margin:0;font-size:9.5px;letter-spacing:.16em;color:rgba(34,34,34,.45)}
 .pt-grid{display:grid;gap:10px;margin-top:14px}
-.pt-card{display:grid;gap:5px;text-align:left;padding:15px 16px;border:1px solid var(--line-soft);background:var(--cream3);transition:border-color .3s,transform .3s,box-shadow .3s;min-width:0}
+.pt-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:15px 16px;border:1px solid var(--line-soft);background:var(--cream3);transition:border-color .3s,transform .3s,box-shadow .3s;min-width:0}
+.pt-logo{width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--cream2);border:1px solid var(--line-soft);display:grid;place-items:center;flex:none}
+.pt-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.pt-logo i{font-family:var(--serif);font-style:normal;font-size:16px;line-height:1;color:var(--green);letter-spacing:0}
+.pt-body{display:grid;gap:5px;min-width:0}
+.pt-frow .pt-logo{width:34px;height:34px}
+.pt-frow .pt-logo i{font-size:12.5px}
 .pt-card:hover{border-color:rgba(13,68,26,.4);transform:translateY(-2px)}
 .pt-card.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
 .pt-card .kd{font-size:8px;letter-spacing:.22em;color:var(--brown)}
@@ -719,7 +730,10 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .leaflet-control-attribution{font-size:8.5px!important;background:rgba(250,247,237,.85)!important}
 .leaflet-control-attribution a{color:rgba(13,68,26,.8)}
 .leaflet-bar a{border-radius:0!important;color:var(--green)!important}
-.pt-pop{display:grid;gap:4px;min-width:178px;max-width:232px}
+.pt-pop .hd{display:flex;align-items:center;gap:9px;margin-bottom:2px}
+.pt-pop .hd .pt-logo{width:34px;height:34px}
+.pt-pop .hd .tx{min-width:0;display:grid;gap:1px}
+.pt-pop{display:grid;gap:4px;min-width:178px;max-width:262px}
 .pt-pop .kd{font-size:8px;letter-spacing:.2em;color:var(--brown)}
 .pt-pop .nm{font-family:var(--serif);font-size:14px;color:var(--green);line-height:1.5;word-break:keep-all}
 .pt-pop .ad{font-size:10.5px;line-height:1.7;color:rgba(34,34,34,.6);margin:0;word-break:keep-all}
@@ -1649,7 +1663,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="application/json" id="pdata">[{"id":"peanut","cat":"blend","catLabel":"BLEND","name":"피넛버터 블렌드","en":"Peanut Butter Blend","notes":"Peanut · Roasted Almond · Butter","summary":"고소한 · 산미 없음 · 진한 바디","featured":true,"desc":"얼리의 첫 번째 블렌딩. 브라질 세하도와 과테말라 원두를 미디엄 다크로 볶아 땅콩버터처럼 고소하고, 산미 없이 진한 바디를 냅니다. 우유를 더하면 더 부드럽습니다.","details":[["블렌드 구성","Brazil 60% · Guatemala 40%"],["로스팅 포인트","Medium Dark"]],"sizes":[["200g",10500,"12294647405"],["500g",18500,"12339033708"],["1kg",29500,"12381843156"],["200g × 2봉",19900,"13790987909"]],"img":"assets/card-peanut.jpg","imgCaption":"EARLY COFFEE LAB 원두 카드"},{"id":"citrus","cat":"blend","catLabel":"BLEND","name":"시트러스 블렌드","en":"Citrus Blend","notes":"Citrus · Bright Acidity · Clean Finish","summary":"상큼한 산미 · 시트러스 향","featured":false,"desc":"에티오피아와 콜롬비아 원두를 블렌딩해 상큼한 산미와 시트러스 향을 살렸습니다. 깔끔한 여운으로 핸드드립에 잘 맞습니다.","details":[["블렌드 구성","Ethiopia · Colombia"]],"sizes":[["200g",15000,"12291552675"],["500g",26000,"12329811861"],["1kg",45000,"12369258622"]],"img":"assets/pack-pourover.jpg","imgCaption":"패키지 이미지"},{"id":"eclipse","cat":"decaf","catLabel":"DECAF","name":"이클립스 디카페인","en":"Eclipse Decaf","notes":"Roasted Nut · Cocoa · Soft Body","summary":"고소함 · 산미 없음 · 부드러움","featured":true,"desc":"과테말라 디카페인 원두를 고소하게 볶았습니다. 카페인 부담 없이 저녁에도 한 잔. 산미 없이 부드럽게 내려집니다.","details":[["원산지","Guatemala"],["가공","Decaffeinated"]],"sizes":[["200g",14000,"12319637384"],["500g",24500,"12357020281"],["1kg",44000,"13348943485"]],"img":"assets/pack-espresso.jpg","imgCaption":"패키지 이미지"},{"id":"abaya","cat":"single","catLabel":"SINGLE ORIGIN","name":"에티오피아 아바야 게이샤","en":"Ethiopia Abaya Geisha G1 Natural","notes":"Cranberry · Plum · Peach","summary":"화사한 향 · 크랜베리와 복숭아","featured":true,"desc":"에티오피아 게라나 아바야 지역의 게이샤 G1 내추럴. 크랜베리와 자두의 상큼함, 복숭아의 달콤한 향이 어우러집니다. 미디엄 라이트로 볶아 향을 살렸습니다.","details":[["생산지","Gelana Abaya, Ethiopia"],["재배고도","1,900 – 2,000m"],["품종","Heirloom"],["가공","Natural"],["등급","G1"],["로스팅 포인트","Medium Light"]],"sizes":[["200g",11500,"11453328682"],["500g",25500,"12067113618"],["1kg",38000,"12067115238"],["200g × 2봉",23000,"13705877380"]],"img":"assets/card-abaya.jpg","imgCaption":"EARLY COFFEE LAB 원두 카드"},{"id":"koket","cat":"single","catLabel":"SINGLE ORIGIN","name":"에티오피아 코케허니 예가체프","en":"Ethiopia Koke Honey Yirgacheffe G1","notes":"Honey · Floral · Clean Acidity","summary":"꿀처럼 달콤한 향 · 깔끔한 산미","featured":false,"desc":"예가체프 코케허니 G1. 꿀처럼 달콤한 향과 깔끔한 산미로, 예가체프의 정석을 보여주는 한 잔입니다.","details":[["원산지","Yirgacheffe, Ethiopia"],["등급","G1"]],"sizes":[["200g",14000,"13685503819"]],"img":"assets/pack-tabopen.jpg","imgCaption":"패키지 이미지"},{"id":"kenya","cat":"single","catLabel":"SINGLE ORIGIN","name":"케냐 라가티 PB TOP","en":"Kenya Ragati PB TOP","notes":"Blackcurrant · Deep Body · Long Finish","summary":"진한 바디 · 산미 · 긴 여운","featured":false,"desc":"케냐 라가티 PB TOP. 케냐 특유의 진한 바디와 산미, 오래 남는 여운이 특징입니다.","details":[["원산지","Kenya"],["스크린","PB TOP"]],"sizes":[["200g",13500,"13673521901"]],"img":"assets/pack-tabopen.jpg","imgCaption":"패키지 이미지"},{"id":"jimma","cat":"single","catLabel":"SINGLE ORIGIN","name":"에티오피아 짐마게라 포레스트 74112","en":"Ethiopia Jimma Gera Forest 74112","notes":"Stone Fruit · Floral · Clean","summary":"화사한 산미 · 과일 향","featured":false,"desc":"에티오피아 짐마게라 포레스트 74112. 화사한 산미와 과일 향, 깨끗한 끝맛이 남습니다.","details":[["원산지","Jimma, Ethiopia"],["품종","74112"]],"sizes":[["200g",13500,"13673244747"]],"img":"assets/pack-tabopen.jpg","imgCaption":"패키지 이미지"},{"id":"brazil","cat":"single","catLabel":"SINGLE ORIGIN","name":"브라질 세하도","en":"Brazil Cerrado","notes":"Roasted Nut · Cocoa · Heavy Body","summary":"구수함 · 산미 없음 · 묵직한 바디","featured":false,"desc":"브라질 세하도. 산미 없이 고소하고 구수하며 묵직한 바디로, 매일 마시기 좋은 기본 원두입니다.","details":[["원산지","Cerrado, Brazil"]],"sizes":[["200g",9000,"12026990444"],["500g",16500,"12067103724"],["1kg",26500,"12067105330"]],"img":"assets/pack-beans.jpg","imgCaption":"패키지 이미지"},{"id":"acatenango","cat":"single","catLabel":"SINGLE ORIGIN","name":"과테말라 아카테낭고","en":"Guatemala Acatenango","notes":"Cocoa · Brown Sugar · Clean Finish","summary":"고소함 · 단맛 · 깔끔한 여운","featured":false,"desc":"과테말라 아카테낭고. 산미 없이 고소하고 단맛이 도는 스페셜티 원두입니다.","details":[["원산지","Acatenango, Guatemala"]],"sizes":[["200g",10600,"11453333999"],["500g",18500,"12067108320"],["1kg",31500,"12067109714"]],"img":"assets/pack-zipper.jpg","imgCaption":"패키지 이미지"},{"id":"tarrazu","cat":"single","catLabel":"SINGLE ORIGIN","name":"코스타리카 따라주 SHB EP","en":"Costa Rica Tarrazú SHB EP","notes":"Citrus · Soft Acidity · Clean Sweetness","summary":"부드러운 산미 · 깔끔한 단맛","featured":false,"desc":"코스타리카 따라주 SHB EP. 부드러운 산미와 깔끔한 단맛, 마시기 편한 균형이 장점입니다.","details":[["원산지","Tarrazú, Costa Rica"],["등급","SHB EP"]],"sizes":[["200g",10000,"12357024385"],["500g",17500,"12067090281"],["1kg",27000,"12067091957"]],"img":"assets/pack-pourover.jpg","imgCaption":"패키지 이미지"},{"id":"blend3","cat":"blend","catLabel":"BLEND","name":"블렌딩 원두 3종 택1","en":"Choose One of Three Blends","notes":"Peanut Butter / Citrus / Eclipse","summary":"피넛버터 · 시트러스 · 이클립스","featured":false,"desc":"피넛버터·시트러스·이클립스 세 가지 중 하나를 고르는 구성입니다. 세 가지 맛을 비교해 보기에 좋습니다.","details":[["구성","피넛버터 블렌드 / 시트러스 블렌드 / 이클립스 디카페인"]],"sizes":[["200g",14200,"12401354497"],["500g",23900,"12412109985"],["1kg",44000,"12663480293"]],"img":"assets/pack-zipper.jpg","imgCaption":"패키지 이미지"},{"id":"five","cat":"blend","catLabel":"BLEND","name":"스페셜티 원두 5종 택1","en":"Choose One of Five Single Origins","notes":"Brazil / Costa Rica / Guatemala / Mexico / Ethiopia","summary":"다섯 가지 산지 중 선택","featured":false,"desc":"브라질·코스타리카·과테말라·멕시코·에티오피아 다섯 가지 중 하나를 고르는 구성입니다. 취향을 찾는 단계에 좋습니다.","details":[["구성","브라질 세하도 / 코스타리카 따라주 / 과테말라 아카테낭고 / 멕시코 몬테 아술 / 에티오피아 아바야 게이샤"]],"sizes":[["200g",9000,"11453302068"],["500g",18000,"12067169044"],["1kg",27000,"12067186747"]],"img":"assets/pack-tabopen.jpg","imgCaption":"패키지 이미지"},{"id":"dripbag","cat":"drip","catLabel":"DRIP BAG","name":"스페셜티 드립백 10g","en":"Specialty Drip Bag · 10g","notes":"Single Serve · Nitrogen Flushed","summary":"개별 질소 포장 · 5종 택1","featured":false,"desc":"당일 로스팅한 원두를 10g씩 개별 질소 포장한 드립백입니다. 브라질·에티오피아 등 5종 중에서 고를 수 있습니다.","details":[["구성","1봉 10g · 5종 중 선택"],["포장","개별 질소 포장"]],"sizes":[["10g 1봉",780,"11663877272"]],"img":"assets/brew.jpg","imgCaption":"드립백 핸드드립 추출"},{"id":"sample","cat":"biz","catLabel":"FOR BUSINESS","name":"사업자 원두 샘플","en":"Wholesale Sample for Cafés","notes":"Peanut Butter · Citrus · Eclipse","summary":"사업자 확인 후 발송 · 3종","featured":false,"desc":"카페·매장 사업자용 원두 샘플입니다. 피넛버터·시트러스·이클립스 3종을 소량으로 먼저 받아보세요. 사업자 확인 후 발송됩니다.","details":[["구성","피넛버터 · 시트러스 · 이클립스 소량 샘플"],["신청","스마트스토어에서 주문 후 사업자 확인"]],"sizes":[["샘플 3종",10,"12629408630"]],"img":"assets/pack-zipper.jpg","imgCaption":"사업자 샘플 패키지"}]</script>
-<script type="application/json" id="ppdata">[{"id":"ptr-roastery","name":"얼리 커피랩 로스터리","region":"gimpo","kind":"roastery","address":"경기도 김포시 양촌읍 양곡2로30번길 51-16 양촌타워 101호","lat":37.6546426,"lng":126.6302253,"beans":"직접 볶는 로스터리 본점 · 원두 납품 · 카페 창업 상담 · 머신 수리","naver":"","insta":""},{"id":"ptr-sample-gurae","name":"김포 구래 카페 (샘플)","region":"gimpo","kind":"cafe","address":"경기도 김포시 구래동 (예시 주소 — 관리자에서 실제 납품처로 바꿔 주세요)","lat":37.6450784,"lng":126.6286828,"beans":"예시 — 피넛버터 블렌드 1kg 정기 납품","naver":"","insta":""},{"id":"ptr-sample-ilsan","name":"일산 카페 (샘플)","region":"ilsan","kind":"cafe","address":"경기도 고양시 일산동구 (예시 주소 — 관리자에서 실제 납품처로 바꿔 주세요)","lat":37.6589078,"lng":126.775029,"beans":"예시 — 시트러스 블렌드 · 스페셜티 드립백","naver":"","insta":""}]</script>
+<script type="application/json" id="ppdata">[{"id":"ptr-roastery","name":"얼리 커피랩 로스터리","region":"gimpo","kind":"roastery","address":"경기도 김포시 양촌읍 양곡2로30번길 51-16 양촌타워 101호","lat":37.6546426,"lng":126.6302253,"beans":"직접 볶는 로스터리 본점 · 원두 납품 · 카페 창업 상담 · 머신 수리","naver":"","insta":"","logo_url":"assets/emblem.png"},{"id":"ptr-sample-gurae","name":"푸른 한옥","region":"gimpo","kind":"cafe","address":"경기도 김포시 양촌읍 석모로 107 1동","lat":37.6519893,"lng":126.639088,"beans":"얼리 커피랩 스페셜티 원두 납품 파트너 매장","naver":"","insta":"","logo_url":""},{"id":"ptr-sample-ilsan","name":"일산 카페 (샘플)","region":"ilsan","kind":"cafe","address":"경기도 고양시 일산동구 (예시 주소 — 관리자에서 실제 납품처로 바꿔 주세요)","lat":37.6589078,"lng":126.775029,"beans":"예시 — 시트러스 블렌드 · 스페셜티 드립백","naver":"","insta":"","logo_url":""}]</script>
 <script>
 /* ================= B2B MEMBERS · COMMUNITY ================= */
 (function(){
@@ -3104,7 +3118,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var list=(S.admData.partners||[]);
     var head=el('div','adm-head');
     var h=el('h4',null,'파트너 매장'); h.appendChild(el('em',null,list.length+'곳')); head.appendChild(h);
-    head.appendChild(abtn('+ 새 매장 등록','prim',function(){ S.admPartner={}; renderAdmin(); },'ptr-new'));
+    head.appendChild(abtn('+ 새 매장 등록','prim',function(){ S.admPartner={}; S.admPendingLogo=null; renderAdmin(); },'ptr-new'));
     pane.appendChild(head);
     pane.appendChild(paneNote('여기에 등록한 매장이 PARTNERS 페이지의 지도 핀과 매장 카드에 바로 나옵니다. 이름에 (샘플)이 붙은 매장은 실제 납품처로 고쳐 주세요.'));
     var ul=el('ul','adm-list'); ul.id='adm-partners';
@@ -3114,14 +3128,17 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   }
   function partnerRow(p){
     var li=el('li'); li.setAttribute('data-pid',p.id||'');
-    var th=el('div','adm-thumb'); th.appendChild(el('span',null,p.kind==='roastery'?'본점':'카페')); li.appendChild(th);
+    var th=el('div','adm-thumb'+(p.logo_url?' rnd':''));
+    if(p.logo_url){ var ti=document.createElement('img'); ti.src=p.logo_url; ti.alt=''; th.appendChild(ti); }
+    else th.appendChild(el('span',null,p.kind==='roastery'?'본점':'카페'));
+    li.appendChild(th);
     var mid=el('div');
     mid.appendChild(el('div','adm-nm',p.name||'(이름 없음)'));
     var coords=(p.lat&&p.lng)?(Number(p.lat).toFixed(4)+', '+Number(p.lng).toFixed(4)):'좌표 없음';
     mid.appendChild(el('div','adm-sub',ptRegionLabel(p.region)+' · '+ptKindLabel(p.kind)+' · '+coords));
     li.appendChild(mid);
     var acts=el('div','adm-acts2');
-    acts.appendChild(abtn('수정',null,function(){ S.admPartner=p; renderAdmin(); }));
+    acts.appendChild(abtn('수정',null,function(){ S.admPartner=p; S.admPendingLogo=null; renderAdmin(); }));
     acts.appendChild(abtn('삭제','del',function(){ confirmPartnerDelete(p); }));
     li.appendChild(acts);
     return li;
@@ -3156,6 +3173,47 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     form.appendChild(fld('구분',selEl('ptr-kind',PT_KINDS,ed.kind||'cafe'),'ptr-kind',true));
     form.appendChild(fld('주소',inp('ptr-addr',ed.address||'','예) 경기도 김포시 구래동 ○○로 12'),'ptr-addr'));
 
+    /* 매장 로고 */
+    var logoSec=el('div','adm-sec');
+    var lgh=el('div','adm-sec-h'); lgh.appendChild(el('span',null,'매장 로고')); logoSec.appendChild(lgh);
+    logoSec.appendChild(paneNote('로고를 올리면 매장 카드와 지도 팝업에 동그랗게 나옵니다. 정사각으로 잘라 작게 줄여 저장하며, 로고가 없으면 매장 이름 첫 글자로 보여 줍니다.'));
+    var logoVal=(S.admPendingLogo!=null)?S.admPendingLogo:(ed.logo_url||'');
+    var pv=el('div','adm-pv');
+    var pbox=el('div','box rnd'); pbox.id='ptr-logo-pv';
+    function paintLogo(src){
+      pbox.innerHTML='';
+      if(src){ var im=document.createElement('img'); im.src=src; im.alt='매장 로고'; pbox.appendChild(im); }
+      else pbox.appendChild(el('span',null,'LOGO'));
+    }
+    paintLogo(logoVal);
+    pv.appendChild(pbox);
+    var lacts=el('div','adm-logo-acts');
+    var lab=el('label','adm-file','내 기기 사진 올리기');
+    var file=document.createElement('input'); file.type='file'; file.accept='image/*'; file.id='ptr-logo-file';
+    lab.appendChild(file);
+    file.addEventListener('change',function(){
+      var f=file.files&&file.files[0]; if(!f) return;
+      resizeLogo(f,function(dataUrl,err){
+        if(err){ showNote('ptr-note',err); return; }
+        S.admPendingLogo=dataUrl;
+        paintLogo(dataUrl);
+        if($('#ptr-logo-url')) $('#ptr-logo-url').value='';
+        showNote('ptr-note','로고를 준비했습니다. 저장을 누르면 매장 로고가 됩니다.');
+      });
+    });
+    lacts.appendChild(lab);
+    lacts.appendChild(abtn('로고 삭제',null,function(){
+      S.admPendingLogo='';
+      if($('#ptr-logo-url')) $('#ptr-logo-url').value='';
+      paintLogo('');
+      showNote('ptr-note','로고를 지웠습니다. 저장을 누르면 빠집니다.');
+    },'ptr-logo-del'));
+    pv.appendChild(lacts);
+    logoSec.appendChild(pv);
+    var logoIsUp=(ed.logo_url&&String(ed.logo_url).indexOf('data:')===0);
+    logoSec.appendChild(fld('로고 주소 (선택)',inp('ptr-logo-url',(ed.logo_url&&!logoIsUp)?ed.logo_url:'','https://... 또는 assets/emblem.png'),'ptr-logo-url'));
+    form.appendChild(logoSec);
+
     var geo=el('div','adm-sec');
     var gh=el('div','adm-sec-h'); gh.appendChild(el('span',null,'좌표 (지도 핀 위치)')); geo.appendChild(gh);
     geo.appendChild(paneNote('주소를 적고 “주소로 좌표 찾기”를 누르면 위도·경도를 채워 줍니다. 찾지 못하면 네이버지도·구글지도에서 확인해 직접 넣어 주세요.'));
@@ -3176,11 +3234,42 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var note=el('p','adm-hint'); note.id='ptr-note'; form.appendChild(note);
     var foot=el('div','adm-foot');
     foot.appendChild(abtn('저장','prim',savePartner,'ptr-save'));
-    foot.appendChild(abtn('취소',null,function(){ S.admPartner=null; renderAdmin(); },'ptr-cancel'));
+    foot.appendChild(abtn('취소',null,function(){ S.admPartner=null; S.admPendingLogo=null; renderAdmin(); },'ptr-cancel'));
     form.appendChild(foot);
     pane.appendChild(form);
   }
+  function resizeLogo(file, cb){
+    var cv=document.createElement('canvas');
+    if(typeof FileReader==='undefined' || !cv || typeof cv.getContext!=='function'){
+      cb(null,'이 화면에서는 사진을 올릴 수 없습니다. Pickle 앱에서 열어 주세요.'); return;
+    }
+    var fr=new FileReader();
+    fr.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var tries=[[200,0.82],[160,0.78],[128,0.72],[96,0.66]], i=0;
+        (function step(){
+          var t=tries[Math.min(i,tries.length-1)];
+          var c2=document.createElement('canvas'); c2.width=t[0]; c2.height=t[0];
+          var cx=c2.getContext('2d');
+          cx.fillStyle='#FAF7ED'; cx.fillRect(0,0,t[0],t[0]);
+          var w=img.width||1, h=img.height||1, side=Math.min(w,h);
+          cx.drawImage(img,(w-side)/2,(h-side)/2,side,side,0,0,t[0],t[0]);
+          var url=c2.toDataURL('image/jpeg',t[1]);
+          if(url.length<=60000 || i>=tries.length-1){ cb(url); return; }
+          i++; step();
+        })();
+      };
+      img.onerror=function(){ cb(null,'로고 사진을 읽지 못했습니다. 다른 사진으로 해보세요.'); };
+      img.src=fr.result;
+    };
+    fr.onerror=function(){ cb(null,'로고 사진을 읽지 못했습니다.'); };
+    fr.readAsDataURL(file);
+  }
   function collectPartner(){
+    var logo;
+    if(S.admPendingLogo!=null && S.admPendingLogo!==undefined) logo=String(S.admPendingLogo);
+    else logo=($('#ptr-logo-url')?($('#ptr-logo-url').value||'').trim():'');
     return {
       id:(S.admPartner&&S.admPartner.id)||'',
       name:($('#ptr-name').value||'').trim(),
@@ -3191,7 +3280,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       lng:($('#ptr-lng').value||'').trim(),
       beans:($('#ptr-beans').value||'').trim(),
       naver:($('#ptr-naver').value||'').trim(),
-      insta:($('#ptr-insta').value||'').trim()
+      insta:($('#ptr-insta').value||'').trim(),
+      logo_url:logo
     };
   }
   function savePartner(){
@@ -3205,7 +3295,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     apiAdmin(upd?'api/admin/partners/update':'api/admin/partners',p).then(function(j){
       setBusy(btn,false);
       if(S.admData) S.admData.partners=j.partners||[];
-      S.admPartner=null;
+      S.admPartner=null; S.admPendingLogo=null;
       renderAdmin();
       if(window.ECL_PARTNERS) window.ECL_PARTNERS.set(j.partners||[]);
       toast(upd?'매장 정보를 수정했습니다.':'매장을 등록했습니다.');
@@ -3713,6 +3803,27 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     a.textContent=label;
     return a;
   }
+  function initial(p){
+    var n=String((p&&p.name)||'').replace(/^[\s(（\[]+/,'').trim();
+    return n?n.charAt(0):'·';
+  }
+  function logoNode(p,cls){
+    var w=txt('span','pt-logo'+(cls?' '+cls:''));
+    var src=(p&&p.logo_url)||'';
+    if(src){
+      var im=document.createElement('img');
+      im.setAttribute('src',src); im.setAttribute('alt',(p.name||' 매장')+' 로고'); im.setAttribute('loading','lazy');
+      im.addEventListener('error',function(){
+        if(!im.parentNode) return;
+        im.parentNode.innerHTML='';
+        im.parentNode.appendChild(txt('i',null,initial(p)));
+      });
+      w.appendChild(im);
+    } else {
+      w.appendChild(txt('i',null,initial(p)));
+    }
+    return w;
+  }
 
   var SEED=[];
   try{ SEED=JSON.parse((document.getElementById('ppdata')||{}).textContent||'[]'); }catch(e){ SEED=[]; }
@@ -3740,11 +3851,14 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       b.type='button'; b.className='pt-card'+(selected===p.id?' on':'');
       b.setAttribute('data-id',p.id||'');
       b.setAttribute('aria-label',(p.name||'매장')+' 지도에서 보기');
-      b.appendChild(txt('span','kd',KIND[p.kind]||'파트너 매장'));
-      b.appendChild(txt('span','nm',p.name||''));
-      if(p.address) b.appendChild(txt('span','ad',p.address));
-      if(p.beans) b.appendChild(txt('span','bn',p.beans));
-      b.appendChild(txt('span','go','지도에서 보기 →'));
+      b.appendChild(logoNode(p));
+      var body=txt('span','pt-body');
+      body.appendChild(txt('span','kd',KIND[p.kind]||'파트너 매장'));
+      body.appendChild(txt('span','nm',p.name||''));
+      if(p.address) body.appendChild(txt('span','ad',p.address));
+      if(p.beans) body.appendChild(txt('span','bn',p.beans));
+      body.appendChild(txt('span','go','지도에서 보기 →'));
+      b.appendChild(body);
       b.addEventListener('click',function(){ select(p); });
       box.appendChild(b);
     });
@@ -3770,6 +3884,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       var ul=txt('ul','pt-flist');
       group.forEach(function(p){
         var li=txt('li','pt-frow');
+        li.appendChild(logoNode(p));
         var tx=txt('div','tx');
         tx.appendChild(txt('span','kd',KIND[p.kind]||'파트너 매장'));
         tx.appendChild(txt('span','nm',p.name||''));
@@ -3800,8 +3915,13 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   }
   function popupNode(p){
     var w=txt('div','pt-pop');
-    w.appendChild(txt('span','kd',KIND[p.kind]||'파트너 매장'));
-    w.appendChild(txt('strong','nm',p.name||''));
+    var hd=txt('div','hd');
+    hd.appendChild(logoNode(p));
+    var htx=txt('div','tx');
+    htx.appendChild(txt('span','kd',KIND[p.kind]||'파트너 매장'));
+    htx.appendChild(txt('strong','nm',p.name||''));
+    hd.appendChild(htx);
+    w.appendChild(hd);
     if(p.address) w.appendChild(txt('p','ad',p.address));
     if(p.beans) w.appendChild(txt('p','bn',p.beans));
     var lk=txt('div','lk');
