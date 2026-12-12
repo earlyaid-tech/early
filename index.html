@@ -830,6 +830,10 @@ html.pc-view .adm-head h4{font-size:17px}
 html.pc-view .adm-tabs button{padding:11px 3px;font-size:9px;letter-spacing:.06em}
 html.pc-view .pt-frow{flex-wrap:nowrap}
 html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
+/* 이미 넓은 화면에서는 PC 버전 보기 버튼이 필요 없다(폰에서만 쓴다) */
+@media (min-width:900px){
+  #foot-pc-view{display:none}
+}
 @media (max-width:899px){
   html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   html.pc-view .dock{display:none}
