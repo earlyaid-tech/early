@@ -339,7 +339,34 @@ section.dark .lead{color:rgba(250,247,237,.7)}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 .foot nav a{font-size:9.5px;letter-spacing:.2em;color:rgba(34,34,34,.55)}
 .foot nav a:hover{color:var(--green)}
-.foot .bottom{margin-top:clamp(24px,4vw,34px);padding-top:18px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:10.5px;letter-spacing:.06em;color:rgba(34,34,34,.4)}
+.foot .bottom{margin-top:clamp(24px,4vw,34px);padding-top:18px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.06em;color:rgba(34,34,34,.4)}
+.foot .legal{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:clamp(18px,3vw,24px)}
+.foot .legal button{font-size:10.5px;letter-spacing:.06em;color:rgba(13,68,26,.78);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(13,68,26,.24);padding:3px 2px;transition:color .3s,text-decoration-color .3s}
+.foot .legal button:hover{color:var(--green);text-decoration-color:var(--green)}
+.foot .legal .dot{color:rgba(34,34,34,.2);font-size:10px}
+.foot .biz{margin-top:clamp(14px,2.4vw,20px);display:grid;gap:3px;font-size:10px;line-height:1.85;letter-spacing:.04em;color:rgba(34,34,34,.46);word-break:keep-all}
+.foot .biz p{margin:0}
+.foot .biz b{font-weight:600;letter-spacing:.1em;color:rgba(13,68,26,.76)}
+.foot .biz .en{font-family:var(--latin);font-size:9.5px;letter-spacing:.16em;color:rgba(34,34,34,.38)}
+.foot .biz .sep{color:rgba(34,34,34,.2);padding:0 7px}
+.foot .biz a{color:rgba(13,68,26,.7);border-bottom:1px solid rgba(13,68,26,.16);padding-bottom:1px}
+.foot .biz a:hover{color:var(--green);border-color:var(--green)}
+.legal-sheet{max-width:720px}
+.legal-body{padding:clamp(20px,4vw,34px);max-height:min(72vh,760px);overflow:auto;-webkit-overflow-scrolling:touch}
+.legal-body h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,4vw,24px);color:var(--green);margin:0 0 4px;letter-spacing:.01em}
+.legal-body .eff{font-size:10px;letter-spacing:.14em;color:rgba(34,34,34,.38);margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
+.legal-body h4{font-size:11.5px;letter-spacing:.03em;color:var(--green);margin:20px 0 6px;font-weight:600}
+.legal-body h4:first-of-type{margin-top:0}
+.legal-body p,.legal-body li{font-size:12px;line-height:1.95;color:rgba(34,34,34,.66);word-break:keep-all}
+.legal-body p{margin:0 0 8px}
+.legal-body ul{margin:0 0 10px;padding-left:16px}
+.legal-body li{margin:1px 0}
+.legal-body table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:11.5px}
+.legal-body th,.legal-body td{border:1px solid var(--line-soft);padding:7px 9px;text-align:left;color:rgba(34,34,34,.66);vertical-align:top;line-height:1.75}
+.legal-body th{background:rgba(13,68,26,.045);color:var(--green);font-weight:600;white-space:nowrap}
+.legal-foot{display:flex;justify-content:flex-end;gap:8px;padding:0 clamp(20px,4vw,34px) clamp(18px,2.6vw,24px)}
+.legal-foot button{border:1px solid var(--line);padding:11px 20px;font-size:10px;letter-spacing:.16em;color:var(--green)}
+.legal-foot button:hover{background:var(--green);color:var(--cream);border-color:var(--green)}
 
 /* ---------- dock ---------- */
 .dock{
@@ -1142,9 +1169,19 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
         <a href="#contact">CONTACT</a>
       </nav>
     </div>
+    <div class="legal">
+      <button class="legal-link" type="button" data-legal="terms">이용약관</button>
+      <span class="dot" aria-hidden="true">·</span>
+      <button class="legal-link" type="button" data-legal="privacy">개인정보처리방침</button>
+    </div>
+    <div class="biz">
+      <p><b>얼리 커피랩</b> <span class="en">EARLY COFFEE LAB</span><span class="sep">|</span>대표 서현석</p>
+      <p>사업자등록번호 427-46-01051<span class="sep">|</span>통신판매업신고번호 2024-경기김포-8364</p>
+      <p>경기도 김포시 양촌읍 양곡리 1313 양촌타워 101호</p>
+      <p>연락처 <a href="tel:01084531330">010-8453-1330</a><span class="sep">|</span>이메일 early-@naver.com</p>
+    </div>
     <div class="bottom">
-      <span>© <span id="yr">2026</span> 얼리 커피랩. All rights reserved.</span>
-      <span>대표 서현석 · 010-8453-1330 · early.aid@gmail.com</span>
+      <span>Copyright © <span id="yr">2026</span> EARLY COFFEE LAB All rights reserved.</span>
       <button class="foot-admin" type="button" id="foot-admin" data-admin-open aria-label="관리자 로그인">ADMIN</button>
     </div>
   </div>
@@ -1363,6 +1400,21 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
   </div>
 </div>
 
+<!-- legal modal (이용약관 · 개인정보처리방침) -->
+<div class="modal" id="legal" hidden role="dialog" aria-modal="true" aria-label="이용약관 및 개인정보처리방침">
+  <div class="bd" data-close="legal"></div>
+  <div class="sheet legal-sheet" role="document">
+    <div class="sheet-bar">
+      <span>EARLY COFFEE LAB</span>
+      <button class="sheet-x" type="button" data-close="legal" aria-label="닫기">×</button>
+    </div>
+    <div class="legal-body" id="legal-body"></div>
+    <div class="legal-foot">
+      <button type="button" data-close="legal">닫기</button>
+    </div>
+  </div>
+</div>
+
 <!-- admin login modal -->
 <div class="modal" id="adminlogin" hidden role="dialog" aria-modal="true" aria-labelledby="al-title">
   <div class="bd" data-close="adminlogin"></div>
@@ -1472,7 +1524,76 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
   function anyOpen(){ for(var k in MODALS){ if(MODALS[k] && MODALS[k].classList.contains('open')) return true; } return false; }
 
   /* ---------- 서버 호출 ---------- */
+  /* 공개 웹(early-inc.com)은 Supabase RPC 로, Pickle 앱 안(미니앱 · 보기 전용 링크)은
+     기존 api/... (Flask 백엔드) 로 부른다. anon 키만 쓴다 — service_role 키는 넣지 않는다. */
+  var SB_URL='https://yfiwhpfagvxpzhqvduop.supabase.co';
+  var SB_KEY='sb_publishable_hJxiL2kK5tYJa4dw7ArqBg_bWKCE1yg';
+  var LIVE=(function(){
+    if(!SB_URL||!SB_KEY) return false;
+    if(typeof window==='undefined'||!window.location) return false;
+    if(window.initialData) return false;                 /* 앱이 넘겨준 첫 데이터 = 미니앱/보기 전용 링크 */
+    var h=String(window.location.hostname||'').toLowerCase();
+    var proto=String(window.location.protocol||'').toLowerCase();
+    if(!h && proto!=='file:') return false;
+    if(h==='localhost'||h==='127.0.0.1'||h==='0.0.0.0') return false;
+    return true;
+  })();
+  function rpcArgs(path,payload){
+    var p=payload||{};
+    var T=S.token||'';
+    var A=S.admin||'';
+    if(path==='api/load') return ['rpc_load',{}];
+    if(path==='api/me') return ['rpc_me',{p_token:T}];
+    if(path==='api/wholesale') return ['rpc_wholesale',{p_token:T}];
+    if(path==='api/login') return ['rpc_login',{p_email:p.email||'',p_password:p.password||''}];
+    if(path==='api/register') return ['rpc_register',{p_type:p.memberType||'general',p_email:p.email||'',
+      p_password:p.password||'',p_phone:p.phone||'',p_name:p.name||'',p_biz_name:p.bizName||'',
+      p_biz_no:p.bizNo||'',p_manager:p.manager||''}];
+    if(path==='api/posts') return ['rpc_post_create',{p_token:T,p_title:p.title||'',p_cat:p.cat||'',
+      p_body:p.body||'',p_author:p.author||'',p_password:p.password||''}];
+    if(path==='api/posts/check') return ['rpc_post_check',{p_id:p.id||'',p_password:p.password||''}];
+    if(path==='api/posts/update') return ['rpc_post_update',{p_id:p.id||'',p_password:p.password||'',
+      p_title:p.title||'',p_cat:p.cat||'',p_body:p.body||''}];
+    if(path==='api/posts/delete') return ['rpc_post_delete',{p_id:p.id||'',p_password:p.password||''}];
+    if(path==='api/admin/login') return ['rpc_admin_login',{p_password:p.password||''}];
+    if(path==='api/admin/overview') return ['rpc_admin_overview',{p_token:A}];
+    if(path==='api/admin/products') return ['rpc_admin_product_save',{p_token:A,p_id:'',p_product:p}];
+    if(path==='api/admin/products/update') return ['rpc_admin_product_save',{p_token:A,p_id:p.id||'',p_product:p}];
+    if(path==='api/admin/products/delete') return ['rpc_admin_product_delete',{p_token:A,p_id:p.id||''}];
+    if(path==='api/admin/wholesale') return ['rpc_admin_wholesale_save',{p_token:A,p_rows:p.rows||[],p_notes:p.notes||[]}];
+    if(path==='api/admin/members/status') return ['rpc_admin_member_status',{p_token:A,p_id:p.id||'',p_status:p.status||''}];
+    if(path==='api/admin/members/delete') return ['rpc_admin_member_delete',{p_token:A,p_id:p.id||''}];
+    if(path==='api/admin/posts') return ['rpc_admin_post_save',{p_token:A,p_id:'',p_title:p.title||'',
+      p_cat:p.cat||'',p_body:p.body||'',p_author:p.author||''}];
+    if(path==='api/admin/posts/update') return ['rpc_admin_post_save',{p_token:A,p_id:p.id||'',
+      p_title:p.title||'',p_cat:p.cat||'',p_body:p.body||'',p_author:p.author||''}];
+    if(path==='api/admin/posts/delete') return ['rpc_admin_post_delete',{p_token:A,p_id:p.id||''}];
+    if(path==='api/admin/password') return ['rpc_admin_password',{p_token:A,p_current:p.current||'',p_next:p.next||''}];
+    return null;
+  }
+  function rpcCall(fn,args,admin){
+    return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',cache:'no-store',
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify(args||{})}).then(function(r){
+      return r.text().then(function(t){
+        var j={}; try{ j=JSON.parse(t); }catch(e){}
+        if(!r.ok){
+          if(admin && (r.status===401||r.status===403)){
+            S.admin=null; S.admData=null;
+            try{ sessionStorage.removeItem('ecl.admin'); }catch(e){}
+            renderAcc();
+          }
+          throw new Error((j&&(j.error||j.message))||('요청을 처리하지 못했습니다 ('+r.status+')'));
+        }
+        return j;
+      });
+    });
+  }
   function api(path,payload){
+    if(LIVE){
+      var m=rpcArgs(path,payload);
+      if(m) return rpcCall(m[0],m[1],false);
+    }
     var opt={method:payload?'POST':'GET',cache:'no-store',headers:{}};
     if(payload){ opt.headers['Content-Type']='application/json'; opt.body=JSON.stringify(payload); }
     if(S.token) opt.headers['Authorization']='Bearer '+S.token;
@@ -1488,6 +1609,10 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 
   /* 보기 전용 안내 */
   function viewOnly(what){
+    if(LIVE){
+      notice('연결이 잠시 끊겼습니다','서버에 연결하지 못했습니다. 네트워크 상태를 확인하고, 잠시 뒤 다시 시도해 주세요. 글과 회원 정보는 서버에 안전하게 남아 있습니다.',[{label:'닫기',fn:function(){}}]);
+      return;
+    }
     var t='보기 전용 화면입니다';
     var p='이 주소는 사이트를 보여 주기 위한 화면이라 글쓰기와 로그인이 저장되지 않습니다. Pickle 앱에서 이 화면을 열면 회원가입·로그인과 글쓰기를 그대로 쓰실 수 있습니다.';
     if(what==='wholesale'){ t='도매 단가표는 앱에서 열립니다'; p='보기 전용 화면에서는 서버에 연결되지 않아 사업자 도매 단가표를 불러오지 못합니다. Pickle 앱에서 이 미니앱을 열고 사업자 회원으로 로그인해 주세요.'; }
@@ -1505,6 +1630,81 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
       box.appendChild(b);
     });
     openM('notice');
+  }
+
+  /* ---------- 이용약관 · 개인정보처리방침 ---------- */
+  var LEGAL={
+    terms:{title:'이용약관',eff:'시행일 2026년 12월 13일 · 얼리 커피랩 (early-inc.com)',html:[
+      '<h4>제1조 (목적)</h4>',
+      '<p>이 약관은 얼리 커피랩(이하 “회사”)이 운영하는 early-inc.com(이하 “사이트”)에서 제공하는 상품 소개, 사업자 회원 전용 도매 단가 정보, 커뮤니티 게시판 등 서비스의 이용 조건과 절차, 회사와 회원의 권리와 의무를 정하는 것을 목적으로 합니다.</p>',
+      '<h4>제2조 (정의)</h4>',
+      '<ul>',
+      '<li>“회원”이란 일반회원과 사업자 회원을 말하며, 사이트에서 정한 절차에 따라 가입한 사람을 말합니다.</li>',
+      '<li>“사업자 회원”이란 사업자등록번호를 제출하고 회사의 확인을 받은 회원을 말합니다.</li>',
+      '<li>“도매 단가”란 사업자 회원에게만 공개되는 원두 납품 예시 가격을 말합니다.</li>',
+      '</ul>',
+      '<h4>제3조 (회원 가입)</h4>',
+      '<p>회원은 이메일과 비밀번호로 가입하며, 사업자 회원은 상호명·사업자등록번호·담당자 성함을 함께 적어야 합니다. 사업자 회원은 회사가 사업자등록번호를 확인한 뒤 도매 단가 안내를 이용할 수 있습니다.</p>',
+      '<h4>제4조 (회원의 의무)</h4>',
+      '<ul>',
+      '<li>회원은 본인의 비밀번호를 스스로 관리하고 타인에게 빌려 주어서는 안됩니다.</li>',
+      '<li>가입 정보가 바뀌거나 다른 사람이 자기 계정을 쓰는 것을 알게 되면 바로 회사에 알려야 합니다.</li>',
+      '</ul>',
+      '<h4>제5조 (커뮤니티 게시판)</h4>',
+      '<ul>',
+      '<li>게시글은 작성자가 등록할 때 정한 비밀번호로 직접 수정·삭제할 수 있습니다.</li>',
+      '<li>다른 사람의 권리를 침해하는 내용, 사실과 다른 내용, 광고성 도배, 수량 이상의 반복 게시는 사전 안내 없이 삭제될 수 있습니다.</li>',
+      '<li>게시글의 권리는 작성자에게 있으며, 회사는 사이트 운영 안내 목적으로 게시글을 화면상에 표시합니다.</li>',
+      '</ul>',
+      '<h4>제6조 (상품 구매와 배송)</h4>',
+      '<p>상품의 주문·결제·배송은 사이트에 연결된 판매처(네이버 스마트스토어 등)의 약관과 정책에 따릅니다. 도매 단가는 예시로 안내되는 가격이며, 실제 공급가와 배송 조건은 수량·납품 주기·지역을 상담한 뒤 확정합니다.</p>',
+      '<h4>제7조 (서비스의 변경과 중단)</h4>',
+      '<p>회사는 사이트의 기능을 상품 소개, 정보 안내 목적으로 제공하며, 시스템 점검·서버 장애·천재지변이 있는 경우 서비스를 잠시 멈출 수 있습니다.</p>',
+      '<h4>제8조 (책임의 한계)</h4>',
+      '<p>회사는 회원이 게시판에 올린 내용, 회원 간 거래, 사이트에 표시되는 외부 판매처의 정보에 대하여 책임지지 않습니다. 다만 회사의 고의 또는 중대한 과실로 회원에게 손해가 생긴 경우에는 관계 법령에 따릅니다.</p>',
+      '<h4>제9조 (약관의 변경)</h4>',
+      '<p>회사는 이 약관을 고칠 때 사이트에 미리 알리고, 고지는 시행일 7일 전부터 합니다. 회원에게 불리한 변경은 30일 전에 알립니다.</p>',
+      '<h4>제10조 (준거법과 관할)</h4>',
+      '<p>이 약관은 대한민국 법을 따르며, 회사와 회원 사이의 분쟁은 관계 법령에 정한 관할 법원에서 다룹니다.</p>',
+      '<p style="margin-top:16px;color:rgba(34,34,34,.5)">문의: early-@naver.com · 010-8453-1330</p>'
+    ].join('')},
+    privacy:{title:'개인정보처리방침',eff:'시행일 2026년 12월 13일 · 얼리 커피랩 (early-inc.com)',html:[
+      '<p>얼리 커피랩(이하 “회사”)은 early-inc.com을 운영하면서 이용자의 개인정보를 아래와 같이 수집·이용하고 안전하게 지키기 위해 노력합니다.</p>',
+      '<h4>1. 수집하는 개인정보 항목</h4>',
+      '<table>',
+      '<tr><th>구분</th><th>수집 항목</th><th>수집·이용 목적</th></tr>',
+      '<tr><td>일반회원</td><td>이름(닉네임), 연락처, 이메일, 비밀번호</td><td>회원 확인과 로그인, 커뮤니티 게시판 이용, 문의 답변</td></tr>',
+      '<tr><td>사업자 회원</td><td>상호명, 사업자등록번호, 담당자 성함, 연락처, 이메일, 비밀번호</td><td>사업자 확인과 승인, 도매 단가표 공개, 원두 납품·샘플 상담</td></tr>',
+      '<tr><td>게시판 이용</td><td>작성자 이름, 글 내용, 작성 시 정한 비밀번호</td><td>글 등록과 본인 확인(수정·삭제)</td></tr>',
+      '</table>',
+      '<h4>2. 보유 및 이용 기간</h4>',
+      '<p>회원 정보는 회원 탈퇴 시 또는 수집·이용 목적을 다한 때에 바로 파기합니다. 게시글은 작성자가 삭제하거나 회사가 운영상 삭제할 때까지 보관합니다. 관계 법령에서 기간을 정한 경우에는 그 기간을 따릅니다.</p>',
+      '<h4>3. 파기 방법</h4>',
+      '<p>전자적으로 저장된 정보는 복구할 수 없는 방법으로 삭제합니다. 비밀번호는 원래 값을 알 수 없는 암호화(bcrypt) 방식으로만 저장하며, 담당자도 확인할 수 없습니다.</p>',
+      '<h4>4. 제3자 제공</h4>',
+      '<p>회사는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에는 그에 따릅니다.</p>',
+      '<h4>5. 처리 위탁</h4>',
+      '<p>회사는 회원·게시판 정보를 보관하기 위해 아래와 같이 클라우드 서비스를 이용하고 있습니다.</p>',
+      '<ul>',
+      '<li>Supabase Inc. — 사이트 데이터베이스 보관 (서버 위치: ap-northeast-1, 도쿄)</li>',
+      '</ul>',
+      '<h4>6. 이용자의 권리</h4>',
+      '<p>이용자는 언제든지 자기 정보를 조회·정정하거나 삭제·처리 정지를 요구할 수 있습니다. 요구는 아래 문의처로 연락 주시면 확인한 뒤 처리해 드립니다.</p>',
+      '<h4>7. 쿠키와 브라우저 저장소</h4>',
+      '<p>로그인 상태를 유지하기 위해 브라우저 저장소(localStorage)에 로그인 정보를 저장합니다. 브라우저 설정에서 사이트 데이터를 지우면 저장된 로그인 정보도 함께 삭제됩니다.</p>',
+      '<h4>8. 아동의 개인정보</h4>',
+      '<p>회사는 만 14세 미만 아동의 개인정보를 수집하지 않습니다.</p>',
+      '<h4>9. 문의처</h4>',
+      '<p>개인정보 보호 담당: 서현석 · 이메일 early-@naver.com · 전화 010-8453-1330<br>주소: 경기도 김포시 양촌읍 양곡리 1313 양촌타워 101호</p>',
+      '<p style="margin-top:14px;color:rgba(34,34,34,.5)">이 방침은 2026년 12월 13일부터 시행합니다.</p>'
+    ].join('')}
+  };
+  function openLegal(kind){
+    var d=LEGAL[kind]||LEGAL.terms, box=$('#legal-body');
+    if(!box) return;
+    box.innerHTML='<h3>'+d.title+'</h3><p class="eff">'+d.eff+'</p>'+d.html;
+    box.scrollTop=0;
+    openM('legal');
   }
 
   /* ---------- 세션 ---------- */
@@ -1722,7 +1922,9 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
   function syncNote(){
     var n=$('#cb-note'); if(!n) return;
     n.textContent = S.net===false
-      ? '지금은 보기 전용 화면이라 글쓰기가 저장되지 않습니다. Pickle 앱에서 열면 글을 남기고 수정·삭제할 수 있습니다.'
+      ? (LIVE
+        ? '서버에 연결하지 못해 글을 불러오지 못했습니다. 네트워크 상태를 확인하고 잠시 뒤 다시 열어 주세요.'
+        : '지금은 보기 전용 화면이라 글쓰기가 저장되지 않습니다. Pickle 앱에서 열면 글을 남기고 수정·삭제할 수 있습니다.')
       : '글은 이 사이트에 저장됩니다. 수정·삭제할 때는 등록할 때 정한 비밀번호가 필요합니다.';
   }
 
@@ -1928,6 +2130,8 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
     if(!t||!t.closest) return;
     var closer=t.closest('[data-close]');
     if(closer){ closeM(closer.getAttribute('data-close')); return; }
+    var legal=t.closest('[data-legal]');
+    if(legal){ openLegal(legal.getAttribute('data-legal')); return; }
     var auth=t.closest('[data-auth]');
     if(auth){
       var tab=auth.getAttribute('data-auth');
@@ -1977,7 +2181,7 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
   });
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape') return;
-    ['notice','bview','bwrite','auth','adminlogin','adminpanel'].forEach(function(id){ if(MODALS[id]&&MODALS[id].classList.contains('open')) closeM(id); });
+    ['notice','legal','bview','bwrite','auth','adminlogin','adminpanel'].forEach(function(id){ if(MODALS[id]&&MODALS[id].classList.contains('open')) closeM(id); });
   });
 
   /* ================= ADMIN MODE ================= */
@@ -2060,6 +2264,10 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 
   /* 관리자 요청 — X-Admin-Token 헤더를 붙인다. 토큰이 거절되면 관리자 모드가 풀린다. */
   function apiAdmin(path,payload){
+    if(LIVE){
+      var m=rpcArgs(path,payload);
+      if(m) return rpcCall(m[0],m[1],true);
+    }
     var opt={method:payload?'POST':'GET',cache:'no-store',headers:{'X-Admin-Token':S.admin||''}};
     if(payload){ opt.headers['Content-Type']='application/json'; opt.body=JSON.stringify(payload); }
     return fetch(path,opt).then(function(r){
@@ -2251,7 +2459,7 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
     form.appendChild(dt);
 
     /* 이미지 */
-    var isUp=(ed.img&&String(ed.img).indexOf('api/px/')===0);
+    var isUp=(ed.img&&(String(ed.img).indexOf('api/px/')===0||String(ed.img).indexOf('data:image/')===0));
     var cur=isUp?'__upload__':(ed.img||'');
     var opts=[];
     if(isUp) opts.push(['__upload__','올린 사진 (지금 쓰는 사진)']);
@@ -2674,6 +2882,7 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 
   /* ---------- 시작 ---------- */
   MODALS.auth=$('#auth'); MODALS.bwrite=$('#bwrite'); MODALS.bview=$('#bview'); MODALS.notice=$('#notice');
+  MODALS.legal=$('#legal');
   MODALS.adminlogin=$('#adminlogin'); MODALS.adminpanel=$('#adminpanel');
   restore();
   renderAcc();
