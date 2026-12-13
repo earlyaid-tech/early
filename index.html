@@ -643,7 +643,7 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .adm-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--cream)}
 .adm-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .adm-list li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line-soft)}
-.adm-thumb{width:54px;height:46px;background:var(--cream2);overflow:hidden;display:grid;place-items:center}
+.adm-thumb{width:54px;height:54px;background:var(--cream2);overflow:hidden;display:grid;place-items:center}
 .adm-thumb img{width:100%;height:100%;object-fit:cover}
 .adm-thumb span{font-size:7px;letter-spacing:.1em;color:rgba(34,34,34,.38)}
 .adm-nm{font-family:var(--serif);font-size:13.5px;line-height:1.5;word-break:keep-all}
@@ -671,7 +671,7 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .adm-line.pt-geo{grid-template-columns:1fr 1fr}
 .adm-hd.pt-geo{grid-template-columns:1fr 1fr}
 .adm-pv{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.adm-pv .box{width:104px;height:88px;background:var(--cream2);display:grid;place-items:center;overflow:hidden;border:1px solid var(--line-soft);flex:none}
+.adm-pv .box{width:110px;height:110px;background:var(--cream2);display:grid;place-items:center;overflow:hidden;border:1px solid var(--line-soft);flex:none}
 .adm-pv .box img{width:100%;height:100%;object-fit:cover}
 .adm-pv .box span{font-size:8px;letter-spacing:.12em;color:rgba(34,34,34,.38)}
 .adm-pv .box.rnd{width:84px;height:84px;border-radius:50%;overflow:hidden;border:1px solid var(--line)}
@@ -682,6 +682,29 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .adm-file{display:inline-flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.14em;color:var(--green);border:1px solid var(--line);padding:9px 12px;cursor:pointer;white-space:nowrap}
 .adm-file:hover{background:rgba(13,68,26,.05)}
 .adm-file input{display:none}
+/* 사진 자르기 — 올리는 사진은 항상 1:1 정사각형(800×800)으로 저장한다 */
+.crop{position:fixed;inset:0;z-index:150;display:grid;align-items:center;justify-items:center;padding:14px;background:rgba(6,20,10,.58);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.crop-sheet{width:100%;max-width:390px;max-height:calc(100% - 8px);overflow:auto;-webkit-overflow-scrolling:touch;background:var(--cream);border:1px solid var(--line);box-shadow:0 18px 50px rgba(6,20,10,.32);padding:13px 13px calc(13px + env(safe-area-inset-bottom));display:grid;gap:11px}
+.crop-h{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line-soft);padding-bottom:8px}
+.crop-h > span{font-family:var(--latin);font-size:9px;letter-spacing:.26em;color:rgba(34,34,34,.5)}
+.crop-x{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-size:18px;line-height:1;color:var(--green);flex:none}
+.crop-x:hover{background:rgba(13,68,26,.07)}
+.crop-stage{display:grid;place-items:center;min-width:0}
+.crop-frame{position:relative;width:100%;max-width:318px;aspect-ratio:1/1;overflow:hidden;background:var(--cream2);border:1px solid var(--line);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.crop-frame:active{cursor:grabbing}
+.crop-frame img{position:absolute;left:0;top:0;display:block;width:100%;height:100%;max-width:none;max-height:none;pointer-events:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+.crop-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(250,247,237,.32) 1px,transparent 1px),linear-gradient(90deg,rgba(250,247,237,.32) 1px,transparent 1px);background-size:33.334% 33.334%}
+.crop-hint{margin:0;font-size:10.5px;line-height:1.75;color:rgba(34,34,34,.55);word-break:keep-all}
+.crop-zoom{display:flex;align-items:center;gap:9px}
+.crop-zoom .zl{flex:none;width:12px;text-align:center;font-size:13px;color:rgba(34,34,34,.4);line-height:1}
+.crop-zoom input[type=range]{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:26px;background:transparent;margin:0}
+.crop-zoom input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(13,68,26,.28)}
+.crop-zoom input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;margin-top:-8.5px;border-radius:50%;background:var(--green);border:2px solid var(--cream);box-shadow:0 1px 3px rgba(6,20,10,.3)}
+.crop-zoom input[type=range]::-moz-range-track{height:2px;background:rgba(13,68,26,.28)}
+.crop-zoom input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--green)}
+.crop-note{margin:0;font-size:9px;letter-spacing:.13em;color:var(--brown)}
+.crop-foot{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.crop-foot .adm-btn{flex:1 1 90px;justify-content:center;text-align:center}
 .adm-toggle{display:flex;gap:0;border:1px solid var(--line)}
 .adm-toggle button{padding:9px 14px;font-size:9px;letter-spacing:.12em;color:rgba(34,34,34,.55)}
 .adm-toggle button[aria-pressed="true"]{background:var(--green);color:var(--cream)}
@@ -3566,18 +3589,20 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     lab.appendChild(file);
     file.addEventListener('change',function(){
       var f=file.files&&file.files[0]; if(!f) return;
-      resizePhoto(f,function(dataUrl,err){
+      cropPhotoFile(f,function(dataUrl,err){
+        file.value='';
         if(err){ showNote('ap-note',err); return; }
         S.admPendingImg=dataUrl;
         var b=$('#ap-pv');
         if(b){ b.innerHTML=''; var im=document.createElement('img'); im.src=dataUrl; im.alt=''; b.appendChild(im); }
         if(imgSel){ if(!$$('#ap-img option[value="__upload__"]').length){ imgSel.appendChild(selOpt('__upload__','올린 사진 (새로 고름)')); } imgSel.value='__upload__'; }
-        showNote('ap-note','사진을 준비했습니다. 저장을 누르면 상품 사진이 됩니다.');
+        showNote('ap-note','1:1 정사각형(800×800)으로 준비했습니다. 저장을 누르면 상품 사진이 됩니다.');
       });
     });
     side.appendChild(lab);
     pv.appendChild(side);
     imgSec.appendChild(pv);
+    imgSec.appendChild(el('p','adm-hint','사진을 고르면 1:1 정사각형으로 자르는 화면이 열립니다. 어느 비율의 사진을 올려도 800×800으로 저장됩니다.'));
     imgSec.appendChild(fld('이미지 설명(선택)',inp('ap-caption',ed.imgCaption||'','EARLY COFFEE LAB'),'ap-caption'));
     form.appendChild(imgSec);
 
@@ -3661,7 +3686,176 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       showNote('ap-note', err.message||'저장하지 못했습니다.');
     });
   }
-  function resizePhoto(file, cb){
+  /* ---------- 상품 사진 — 1:1 정사각형으로 자르기 ----------
+     네이버 스마트스토어 대표이미지처럼 정사각형 프레임 안에서 사진을 끌어 옮기고
+     막대로 확대·축소한다. 적용하면 늘 같은 규격(800×800) 캔버스로 구워 저장하므로
+     어떤 비율의 사진을 올려도 상품 카드 사진 크기가 같아진다. */
+  var CROP_TARGET=800;           // 저장 규격: 800×800 정사각형
+  var CROP_MAX_URL=100000;       // data URL 길이 한도(서버 상한 120000 안에서)
+  var cropDetach=null;           // 닫을 때 걷어 낼 크롭 화면의 이벤트
+
+  /* 프레임(side) 안에서 사진이 놓일 자리 — 순수 계산이라 테스트에서 그대로 부른다.
+     zoom 1 = 짧은 변이 프레임에 꽉 차는 상태(가운데 기준). dx·dy 는 프레임 픽셀. */
+  function cropRect(nw, nh, side, zoom, dx, dy){
+    nw=Math.max(1,Number(nw)||1); nh=Math.max(1,Number(nh)||1); side=Math.max(1,Number(side)||1);
+    zoom=Number(zoom); if(!(zoom>=1)) zoom=1;
+    var s=(side/Math.min(nw,nh))*zoom;
+    var dw=nw*s, dh=nh*s;
+    var ox=(side-dw)/2+(Number(dx)||0), oy=(side-dh)/2+(Number(dy)||0);
+    if(ox>0) ox=0;
+    if(ox<side-dw) ox=side-dw;
+    if(oy>0) oy=0;
+    if(oy<side-dh) oy=side-dh;
+    return {scale:s, dw:dw, dh:dh, ox:ox, oy:oy, sx:-ox/s, sy:-oy/s, size:side/s};
+  }
+
+  /* 잘라 낸 자리를 800×800 캔버스로 굽는다. 너무 무거우면 화질을 낮춰 같은 정사각형을 유지한다. */
+  function cropDataURL(img, rect, cb){
+    var cv=document.createElement('canvas');
+    if(!cv || typeof cv.getContext!=='function' || typeof cv.toDataURL!=='function'){
+      cb(null,'이 화면에서는 사진을 올릴 수 없습니다. Pickle 앱에서 열어 주세요.'); return;
+    }
+    var tries=[[CROP_TARGET,0.82],[CROP_TARGET,0.72],[CROP_TARGET,0.62],[720,0.7],[640,0.64],[520,0.58],[420,0.55]], i=0;
+    (function step(){
+      var t=tries[Math.min(i,tries.length-1)], side=t[0];
+      var c2=document.createElement('canvas'); c2.width=side; c2.height=side;
+      var cx=c2.getContext('2d');
+      cx.fillStyle='#FAF7ED'; cx.fillRect(0,0,side,side);
+      cx.drawImage(img, rect.sx, rect.sy, rect.size, rect.size, 0, 0, side, side);
+      var url=c2.toDataURL('image/jpeg',t[1]);
+      if(url.length<=CROP_MAX_URL || i>=tries.length-1){ cb(url); return; }
+      i++; step();
+    })();
+  }
+
+  function closeCropper(){
+    if(cropDetach){ try{ cropDetach(); }catch(e){} cropDetach=null; }
+    var w=document.getElementById('ecl-crop');
+    var p=w?(w.parentNode||w.parent):null;
+    if(p&&p.removeChild) p.removeChild(w);
+    var ap=document.getElementById('adminpanel');
+    document.body.style.overflow=(ap&&!ap.hidden)?'hidden':'';
+  }
+
+  /* 사진을 고르면 바로 크롭 화면을 띄운다 — 기본값이 가운데·꽉 참(zoom 1)이라
+     손대지 않고 «이대로 적용»만 눌러도 된다. */
+  function openCropper(info, cb){
+    closeCropper();
+    var side=300, zoom=1, dx=0, dy=0, done=false;
+    var wrap=el('div','crop'); wrap.id='ecl-crop';
+    wrap.setAttribute('role','dialog'); wrap.setAttribute('aria-modal','true');
+    wrap.setAttribute('aria-label','상품 사진 자르기 (1:1)');
+    var sheet=el('div','crop-sheet');
+    var head=el('div','crop-h');
+    head.appendChild(el('span',null,'PHOTO CROP · 1:1'));
+    var xb=el('button','crop-x','×'); xb.type='button'; xb.id='crop-x';
+    xb.setAttribute('aria-label','닫기'); head.appendChild(xb);
+    sheet.appendChild(head);
+    var stage=el('div','crop-stage');
+    var frame=el('div','crop-frame'); frame.id='crop-frame';
+    var im=el('img'); im.id='crop-img'; im.alt=''; im.src=info.src; im.draggable=false;
+    frame.appendChild(im);
+    frame.appendChild(el('span','crop-grid'));
+    stage.appendChild(frame);
+    sheet.appendChild(stage);
+    sheet.appendChild(el('p','crop-hint','사진을 끌어 위치를 옮기고, 막대로 확대·축소하세요. 정사각형 밖은 잘려 나갑니다.'));
+    var zrow=el('div','crop-zoom');
+    zrow.appendChild(el('span','zl','−'));
+    var zr=el('input'); zr.type='range'; zr.id='crop-zoom';
+    zr.min='1'; zr.max='3'; zr.step='0.01'; zr.value='1';
+    zr.setAttribute('aria-label','확대·축소');
+    zrow.appendChild(zr);
+    zrow.appendChild(el('span','zl','＋'));
+    sheet.appendChild(zrow);
+    var note=el('p','crop-note','800 × 800 정사각형으로 저장됩니다.'); note.id='crop-note';
+    sheet.appendChild(note);
+    var foot=el('div','crop-foot');
+    var okB=abtn('이대로 적용','prim',apply,'crop-apply');
+    var ctB=abtn('가운데로',null,function(){ zoom=1; dx=0; dy=0; zr.value='1'; draw(); },'crop-center');
+    var ccB=abtn('취소',null,cancel,'crop-cancel');
+    foot.appendChild(okB); foot.appendChild(ctB); foot.appendChild(ccB);
+    sheet.appendChild(foot);
+    wrap.appendChild(sheet);
+    document.body.appendChild(wrap);
+    document.body.style.overflow='hidden';
+
+    function cancel(){ if(done) return; done=true; closeCropper(); }
+    function measure(){
+      var r=null;
+      try{ r=frame.getBoundingClientRect(); }catch(e){ r=null; }
+      side=(r&&r.width)||frame.offsetWidth||300;
+      if(!(side>0)) side=300;
+    }
+    function draw(){
+      var r=cropRect(info.w, info.h, side, zoom, dx, dy);
+      dx=r.ox-(side-r.dw)/2; dy=r.oy-(side-r.dh)/2;   /* 넘어간 만큼 되돌려 둔다 */
+      im.style.left=r.ox+'px'; im.style.top=r.oy+'px';
+      im.style.width=r.dw+'px'; im.style.height=r.dh+'px';
+      return r;
+    }
+    function encode(img){
+      var r=cropRect(info.w, info.h, side, zoom, dx, dy);
+      if(okB) okB.disabled=true;
+      cropDataURL(img, r, function(url, err){
+        if(okB) okB.disabled=false;
+        if(err || !url){ if(note) note.textContent=err||'사진을 준비하지 못했습니다.'; return; }
+        done=true; closeCropper();
+        if(cb) cb(url);
+      });
+    }
+    function apply(){
+      if(done) return;
+      measure(); draw();
+      if(info.img){ encode(info.img); return; }
+      var i2=new Image();
+      i2.onload=function(){ encode(i2); };
+      i2.onerror=function(){ if(note) note.textContent='사진을 읽지 못했습니다. 다른 사진으로 해보세요.'; };
+      i2.src=info.src;
+    }
+
+    /* 끌어서 위치 옮기기 — 포인터를 쓰는 화면에서는 포인터만, 아니면 터치·마우스 */
+    var drag=null;
+    function pick(e){
+      var t=(e.touches&&e.touches[0])||(e.changedTouches&&e.changedTouches[0])||e;
+      return {x:Number(t.clientX)||0, y:Number(t.clientY)||0};
+    }
+    function down(e){ var p=pick(e); drag={x:p.x, y:p.y, dx:dx, dy:dy}; if(e.preventDefault) e.preventDefault(); }
+    function move(e){
+      if(!drag) return;
+      var p=pick(e); dx=drag.dx+(p.x-drag.x); dy=drag.dy+(p.y-drag.y); draw();
+      if(e.preventDefault) e.preventDefault();
+    }
+    function up(){ drag=null; }
+    var passive={passive:false};
+    var handlers=[];
+    function on(node,type,fn,opt){ if(!node||!node.addEventListener) return; node.addEventListener(type,fn,opt); handlers.push([node,type,fn,opt]); }
+    if(typeof window!=='undefined' && window.PointerEvent){
+      on(frame,'pointerdown',down,passive);
+      on(document,'pointermove',move,passive);
+      on(document,'pointerup',up);
+      on(document,'pointercancel',up);
+    } else {
+      on(frame,'mousedown',down);
+      on(document,'mousemove',move);
+      on(document,'mouseup',up);
+      on(frame,'touchstart',down,passive);
+      on(frame,'touchmove',move,passive);
+      on(frame,'touchend',up);
+    }
+    zr.addEventListener('input',function(){ zoom=Number(zr.value)||1; draw(); });
+    zr.addEventListener('change',function(){ zoom=Number(zr.value)||1; draw(); });
+    xb.addEventListener('click',cancel);
+    cropDetach=function(){
+      handlers.forEach(function(h){ try{ h[0].removeEventListener(h[1],h[2],h[3]); }catch(e){} });
+      handlers=[]; drag=null;
+    };
+    measure(); draw();
+
+    return {draw:draw, rect:function(){ return cropRect(info.w, info.h, side, zoom, dx, dy); }};
+  }
+
+  /* 고른 파일 → 이미지 → 크롭 화면 → 1:1 data URL */
+  function cropPhotoFile(file, cb){
     var cv=document.createElement('canvas');
     if(typeof FileReader==='undefined' || !cv || typeof cv.getContext!=='function'){
       cb(null,'이 화면에서는 사진을 올릴 수 없습니다. Pickle 앱에서 열어 주세요.'); return;
@@ -3669,27 +3863,16 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var fr=new FileReader();
     fr.onload=function(){
       var img=new Image();
-      img.onload=function(){
-        var tries=[[900,0.72],[700,0.66],[520,0.6],[400,0.55]], i=0;
-        (function step(){
-          var t=tries[Math.min(i,tries.length-1)];
-          var scale=Math.min(1, t[0]/Math.max(img.width||1,img.height||1));
-          var w=Math.max(1,Math.round((img.width||1)*scale)), h=Math.max(1,Math.round((img.height||1)*scale));
-          var c2=document.createElement('canvas'); c2.width=w; c2.height=h;
-          var cx=c2.getContext('2d');
-          cx.fillStyle='#FAF7ED'; cx.fillRect(0,0,w,h);
-          cx.drawImage(img,0,0,w,h);
-          var url=c2.toDataURL('image/jpeg',t[1]);
-          if(url.length<=100000 || i>=tries.length-1){ cb(url); return; }
-          i++; step();
-        })();
-      };
+      img.onload=function(){ openCropper({src:fr.result, w:img.width||1, h:img.height||1, img:img}, cb); };
       img.onerror=function(){ cb(null,'사진을 읽지 못했습니다. 다른 사진으로 해보세요.'); };
       img.src=fr.result;
     };
     fr.onerror=function(){ cb(null,'사진을 읽지 못했습니다.'); };
     fr.readAsDataURL(file);
   }
+
+  /* 테스트·확인용 입구 */
+  window.ECLCROP={TARGET:CROP_TARGET, MAX_URL:CROP_MAX_URL, rect:cropRect, open:openCropper, encode:cropDataURL, close:closeCropper};
 
   /* ---------- ② 도매 단가표 ---------- */
   function wsRow(r){
