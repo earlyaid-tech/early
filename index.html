@@ -3691,7 +3691,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
      막대로 확대·축소한다. 적용하면 늘 같은 규격(800×800) 캔버스로 구워 저장하므로
      어떤 비율의 사진을 올려도 상품 카드 사진 크기가 같아진다. */
   var CROP_TARGET=800;           // 저장 규격: 800×800 정사각형
-  var CROP_MAX_URL=100000;       // data URL 길이 한도(서버 상한 120000 안에서)
+  var CROP_MAX_URL=112000;       // data URL 길이 한도(서버 상한 120000 안에서)
   var cropDetach=null;           // 닫을 때 걷어 낼 크롭 화면의 이벤트
 
   /* 프레임(side) 안에서 사진이 놓일 자리 — 순수 계산이라 테스트에서 그대로 부른다.
@@ -3715,7 +3715,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(!cv || typeof cv.getContext!=='function' || typeof cv.toDataURL!=='function'){
       cb(null,'이 화면에서는 사진을 올릴 수 없습니다. Pickle 앱에서 열어 주세요.'); return;
     }
-    var tries=[[CROP_TARGET,0.82],[CROP_TARGET,0.72],[CROP_TARGET,0.62],[720,0.7],[640,0.64],[520,0.58],[420,0.55]], i=0;
+    var tries=[[CROP_TARGET,0.82],[CROP_TARGET,0.74],[CROP_TARGET,0.66],[CROP_TARGET,0.58],[CROP_TARGET,0.5],[CROP_TARGET,0.44],[720,0.6],[640,0.55]], i=0;
     (function step(){
       var t=tries[Math.min(i,tries.length-1)], side=t[0];
       var c2=document.createElement('canvas'); c2.width=side; c2.height=side;
