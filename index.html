@@ -5540,6 +5540,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var page=document.documentElement.getAttribute('data-page');
     /* 탭이 가려져 있거나 다른 페이지를 보고 있을 때는 넘기지 않고 기다린다 */
     if(document.visibilityState==='hidden'||(page&&page!=='main')){ schedule(); return; }
+    /* transitionend 를 못 받았어도(애니메이션이 꺼진 기기 등) 첫 장에서 다시 센다 */
+    if(idx>=LAST) rewind();
     moveTo(idx+1);
     schedule();
   }
