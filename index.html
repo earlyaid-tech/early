@@ -3512,7 +3512,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var b=inp('',s[1]==null?'':s[1],'10500'); b.className='in-price'; b.setAttribute('inputmode','numeric'); r.appendChild(b);
     var c=inp('',s[2]||'','12294647405'); c.className='in-no'; c.setAttribute('inputmode','numeric'); r.appendChild(c);
     var x=el('button','x','×'); x.type='button'; x.setAttribute('aria-label','이 줄 지우기');
-    x.addEventListener('click',function(){ if(r.parent) r.parent.removeChild(r); });
+    x.addEventListener('click',function(){ if(r.parentNode) r.parentNode.removeChild(r); });
     r.appendChild(x);
     return r;
   }
@@ -3521,7 +3521,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var a=inp('',d&&d[0]||'','원산지'); a.className='in-k'; r.appendChild(a);
     var b=inp('',d&&d[1]||'','Guatemala'); b.className='in-v'; r.appendChild(b);
     var x=el('button','x','×'); x.type='button'; x.setAttribute('aria-label','이 줄 지우기');
-    x.addEventListener('click',function(){ if(r.parent) r.parent.removeChild(r); });
+    x.addEventListener('click',function(){ if(r.parentNode) r.parentNode.removeChild(r); });
     r.appendChild(x);
     return r;
   }
@@ -3883,7 +3883,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var c=inp('',r.retail==null?'':r.retail,'29500'); c.className='in-retail'; c.setAttribute('inputmode','numeric'); row.appendChild(c);
     var d=inp('',r.price==null?'':r.price,'23600'); d.className='in-price'; d.setAttribute('inputmode','numeric'); row.appendChild(d);
     var x=el('button','x','×'); x.type='button'; x.setAttribute('aria-label','이 줄 지우기');
-    x.addEventListener('click',function(){ if(row.parent) row.parent.removeChild(row); });
+    x.addEventListener('click',function(){ if(row.parentNode) row.parentNode.removeChild(row); });
     row.appendChild(x);
     return row;
   }
