@@ -536,6 +536,48 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .auth-note.on{display:block}
 .auth-fine{margin:18px 0 0;font-size:10.5px;line-height:1.8;color:rgba(34,34,34,.45);word-break:keep-all}
 .auth-fine .linkish{border-bottom:1px solid rgba(13,68,26,.35);color:var(--green);padding:0 1px}
+
+/* ---------- 소셜 로그인 ---------- */
+.social-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);padding:12px 6px;font-size:10.5px;letter-spacing:.02em;color:var(--char);background:var(--cream3);transition:background .3s,border-color .3s,transform .3s}
+.social-btn:hover{border-color:rgba(13,68,26,.45);background:var(--cream2)}
+.social-btn .mk{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:700;flex:none;font-family:var(--sans);line-height:1}
+.social-btn.kakao .mk{background:#FEE500;color:#3C1E1E}
+.social-btn.google .mk{background:#fff;border:1px solid var(--line);color:#4285F4}
+.social-note{font-size:9.5px;line-height:1.7;color:rgba(34,34,34,.4);margin:0 0 18px;word-break:keep-all}
+.soc-or{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:9px;letter-spacing:.2em;color:rgba(34,34,34,.35)}
+.soc-or::before,.soc-or::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+.soc-account{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--cream2);border:1px solid var(--line-soft);margin:0 0 18px;font-size:11px;line-height:1.6}
+.soc-account .mk{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;background:#fff;border:1px solid var(--line)}
+.soc-account b{font-weight:500;display:block}
+.soc-account span{color:rgba(34,34,34,.5);font-size:10px}
+
+/* ---------- MY PAGE ---------- */
+.acc .who .mp{flex:none;font-size:8px;letter-spacing:.14em;color:var(--brown);opacity:.95;border-left:1px solid rgba(184,107,43,.4);padding-left:6px;margin-left:1px}
+.topbar.solid .acc .who .mp{color:var(--brown)}
+.my-sheet{max-width:620px}
+.my-tabs{display:flex;border-bottom:1px solid var(--line);margin:0 0 22px}
+.my-tabs button{flex:1;padding:11px 4px;font-size:10px;letter-spacing:.12em;color:rgba(34,34,34,.45);border-bottom:2px solid transparent;margin-bottom:-1px;text-align:center;transition:color .3s,border-color .3s}
+.my-tabs button[aria-selected="true"]{color:var(--green);border-bottom-color:var(--green)}
+.my-head{margin:0 0 18px}
+.my-head .eyebrow{font-size:9px;letter-spacing:.3em;color:var(--brown);margin:0 0 8px}
+.my-meta{margin:6px 0 0;font-size:11px;line-height:1.8;color:rgba(34,34,34,.55);word-break:keep-all}
+.my-badge{display:inline-block;font-size:8.5px;letter-spacing:.1em;padding:2px 6px;border:1px solid rgba(13,68,26,.32);color:var(--green);margin-right:6px;vertical-align:1px}
+.my-badge.biz{color:var(--brown);border-color:rgba(184,107,43,.5)}
+.my-badge.pend{color:#8E3224;border-color:rgba(163,58,42,.45)}
+.my-block{margin:26px 0 0;padding:22px 0 0;border-top:1px solid var(--line-soft)}
+.my-h{font-family:var(--serif);font-weight:400;font-size:15px;margin:0 0 8px;line-height:1.5}
+.my-hint{font-size:10.5px;line-height:1.85;color:rgba(34,34,34,.5);margin:0 0 14px;word-break:keep-all}
+.my-posts{list-style:none;margin:0;padding:0}
+.my-posts li{border-bottom:1px solid var(--line-soft)}
+.my-posts button{display:block;width:100%;text-align:left;padding:13px 2px;transition:padding-left .3s,color .3s}
+.my-posts button:hover{padding-left:6px;color:var(--green)}
+.my-posts .t{font-size:12.5px;line-height:1.6;display:block}
+.my-posts .d{font-size:10px;color:rgba(34,34,34,.42);display:block;margin-top:3px}
+.my-posts .empty{padding:18px 2px;font-size:11px;color:rgba(34,34,34,.45);line-height:1.8}
+.my-msg{margin:0 0 14px;font-size:11px;line-height:1.8;color:rgba(34,34,34,.5)}
+.form .submit.del{background:#8E3224;border-color:#8E3224}
+.form .submit.del:hover{background:#75291E}
 .bview .pcat{display:inline-block;margin-bottom:14px}
 .bview h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,4.2vw,24px);line-height:1.5;margin:0 0 10px;word-break:keep-all}
 .bview .bmeta{font-size:10.5px;letter-spacing:.06em;color:rgba(34,34,34,.45);padding-bottom:18px;border-bottom:1px solid var(--line-soft);margin-bottom:20px;word-break:break-word}
@@ -1431,6 +1473,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       <button class="sheet-x" type="button" data-close="auth" aria-label="닫기">×</button>
     </div>
     <div class="auth-body">
+      <div class="social-row">
+        <button class="social-btn kakao" type="button" id="soc-kakao" data-soc="kakao"><span class="mk">K</span>카카오로 시작하기</button>
+        <button class="social-btn google" type="button" id="soc-google" data-soc="google"><span class="mk">G</span>구글로 시작하기</button>
+      </div>
+      <p class="social-note">카카오·구글 계정으로 가입하면 따로 비밀번호를 정하지 않아도 됩니다. 처음 오신 분은 회원 유형과 연락처만 확인하고 바로 시작합니다.</p>
+      <div class="soc-or"><span>또는 이메일로</span></div>
       <div class="auth-tabs" role="tablist" aria-label="로그인 또는 회원가입">
         <button type="button" role="tab" id="tab-login" aria-selected="true">로그인</button>
         <button type="button" role="tab" id="tab-join" aria-selected="false">회원가입</button>
@@ -1579,6 +1627,182 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   </div>
 </div>
 
+<!-- MY PAGE (내 정보 관리) -->
+<div class="modal" id="mypage" hidden role="dialog" aria-modal="true" aria-labelledby="mp-h">
+  <div class="bd" data-close="mypage"></div>
+  <div class="sheet my-sheet" role="document">
+    <div class="sheet-bar">
+      <span>EARLY COFFEE LAB · MY PAGE</span>
+      <button class="sheet-x" type="button" data-close="mypage" aria-label="닫기">×</button>
+    </div>
+    <div class="auth-body">
+      <div class="my-head">
+        <p class="eyebrow">MY PAGE</p>
+        <h3 class="auth-h" id="mp-h">내 정보 관리</h3>
+        <p class="my-meta" id="mp-meta"></p>
+      </div>
+      <div class="my-tabs" role="tablist" aria-label="마이페이지 메뉴">
+        <button type="button" role="tab" data-mptab="info" aria-selected="true">내 정보</button>
+        <button type="button" role="tab" data-mptab="posts" aria-selected="false">내가 쓴 글</button>
+        <button type="button" role="tab" data-mptab="leave" aria-selected="false">회원 탈퇴</button>
+      </div>
+
+      <div class="my-pane" id="mp-info">
+        <p class="auth-note" id="mp-note"></p>
+        <form class="form" id="mp-form" novalidate>
+          <div class="field" id="mpf-email">
+            <label for="mp-email">이메일 (아이디)</label>
+            <input id="mp-email" type="email" readonly autocomplete="username">
+          </div>
+          <div class="field" id="mpf-name">
+            <label for="mp-name">이름 / 닉네임 <span class="req">*</span></label>
+            <input id="mp-name" type="text" autocomplete="nickname" placeholder="예) 홍길동">
+            <span class="err">이름을 적어주세요.</span>
+          </div>
+          <div class="field" id="mpf-bizname" hidden>
+            <label for="mp-bizName">상호명 <span class="req">*</span></label>
+            <input id="mp-bizName" type="text" autocomplete="organization" placeholder="예) 카페 ○○">
+            <span class="err">상호명을 적어주세요.</span>
+          </div>
+          <div class="field" id="mpf-bizno" hidden>
+            <label for="mp-bizNo">사업자등록번호 <span class="req">*</span></label>
+            <input id="mp-bizNo" type="text" inputmode="numeric" autocomplete="off" placeholder="000-00-00000">
+            <span class="err">사업자등록번호 10자리를 확인해 주세요.</span>
+          </div>
+          <div class="field" id="mpf-manager" hidden>
+            <label for="mp-manager">담당자 성함 <span class="req">*</span></label>
+            <input id="mp-manager" type="text" autocomplete="name" placeholder="예) 김사장">
+            <span class="err">담당자 성함을 적어주세요.</span>
+          </div>
+          <div class="field" id="mpf-phone">
+            <label for="mp-phone">연락처 <span class="req">*</span></label>
+            <input id="mp-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+            <span class="err">연락 가능한 번호를 적어주세요.</span>
+          </div>
+          <button class="submit" type="submit" id="mp-save">내 정보 저장</button>
+        </form>
+
+        <div class="my-block" id="mp-tobiz" hidden>
+          <h4 class="my-h">사업자 회원으로 전환</h4>
+          <p class="my-hint">사업자등록번호를 넣으면 도매 공급가 표와 맞춤 원두·샘플 신청이 바로 열립니다. 상호명·번호·담당자 성함을 적어 주세요.</p>
+          <p class="auth-note" id="mp-biznote"></p>
+          <form class="form" id="mp-bizform" novalidate>
+            <div class="field" id="mpbf-bizname">
+              <label for="mp-biz2">상호명 <span class="req">*</span></label>
+              <input id="mp-biz2" type="text" autocomplete="organization" placeholder="예) 카페 ○○">
+              <span class="err">상호명을 2자 이상 적어주세요.</span>
+            </div>
+            <div class="field" id="mpbf-bizno">
+              <label for="mp-bizno2">사업자등록번호 <span class="req">*</span></label>
+              <input id="mp-bizno2" type="text" inputmode="numeric" autocomplete="off" placeholder="000-00-00000">
+              <span class="err">사업자등록번호 10자리를 확인해 주세요.</span>
+            </div>
+            <div class="field" id="mpbf-manager">
+              <label for="mp-manager2">담당자 성함 <span class="req">*</span></label>
+              <input id="mp-manager2" type="text" autocomplete="name" placeholder="예) 김사장">
+              <span class="err">담당자 성함을 적어주세요.</span>
+            </div>
+            <button class="submit" type="submit" id="mp-tobiz-btn">사업자 회원으로 전환</button>
+          </form>
+        </div>
+
+        <div class="my-block" id="mp-pwblock">
+          <h4 class="my-h">비밀번호 변경</h4>
+          <p class="my-hint" id="mp-pwhint"></p>
+          <p class="auth-note" id="mp-pwnote"></p>
+          <form class="form" id="mp-pwform" novalidate>
+            <div class="field" id="mpf-cur" hidden>
+              <label for="mp-cur">지금 비밀번호 <span class="req">*</span></label>
+              <input id="mp-cur" type="password" autocomplete="current-password" placeholder="지금 쓰는 비밀번호">
+              <span class="err">지금 비밀번호를 적어주세요.</span>
+            </div>
+            <div class="field" id="mpf-new">
+              <label for="mp-new">새 비밀번호 <span class="req">*</span></label>
+              <input id="mp-new" type="password" autocomplete="new-password" placeholder="6자 이상">
+              <span class="err">새 비밀번호는 6자 이상이어야 합니다.</span>
+            </div>
+            <div class="field" id="mpf-new2">
+              <label for="mp-new2">새 비밀번호 확인 <span class="req">*</span></label>
+              <input id="mp-new2" type="password" autocomplete="new-password" placeholder="한 번 더 적어주세요">
+              <span class="err">새 비밀번호를 두 번 적은 것과 같게 적어 주세요.</span>
+            </div>
+            <button class="submit" type="submit" id="mp-pwsave">비밀번호 변경</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="my-pane" id="mp-posts" hidden>
+        <p class="my-msg" id="mp-posts-note">커뮤니티에 남긴 내 글을 모아 봅니다. 글을 누르면 내용이 열립니다.</p>
+        <ul class="my-posts" id="mp-postlist"></ul>
+      </div>
+
+      <div class="my-pane" id="mp-leave" hidden>
+        <h4 class="my-h">회원 탈퇴</h4>
+        <p class="my-hint">탈퇴하면 계정과 내 정보(이름·연락처·사업자 정보)가 바로 지워집니다. 커뮤니티에 남긴 글은 지워지지 않고 작성자만 ‘탈퇴한 회원’으로 바뀝니다. 탈퇴 후에는 같은 이메일로 다시 가입할 수 있습니다.</p>
+        <p class="auth-note" id="mp-wdnote"></p>
+        <form class="form" id="mp-wdform" novalidate>
+          <div class="field" id="mpf-wpw" hidden>
+            <label for="mp-wpw">비밀번호 확인 <span class="req">*</span></label>
+            <input id="mp-wpw" type="password" autocomplete="current-password" placeholder="지금 쓰는 비밀번호">
+            <span class="err">비밀번호를 적어주세요.</span>
+          </div>
+          <button class="submit del" type="submit" id="mp-withdraw">회원 탈퇴</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- social join (소셜 가입 추가정보) -->
+<div class="modal" id="socjoin" hidden role="dialog" aria-modal="true" aria-labelledby="sj-h">
+  <div class="bd" data-close="socjoin"></div>
+  <div class="sheet auth-sheet" role="document">
+    <div class="sheet-bar">
+      <span>EARLY COFFEE LAB · SOCIAL JOIN</span>
+      <button class="sheet-x" type="button" data-close="socjoin" aria-label="닫기">×</button>
+    </div>
+    <div class="auth-body">
+      <h3 class="auth-h" id="sj-h">가입 마무리</h3>
+      <p class="auth-sub">소셜 계정 확인이 끝났습니다. 얼리 커피랩에서 쓸 회원 유형과 연락처만 확인해 주세요.</p>
+      <div class="soc-account" id="sj-account"></div>
+      <p class="auth-note" id="sj-note"></p>
+      <div class="mtype" role="group" aria-label="회원 유형">
+        <button type="button" data-sjmtype="general" aria-pressed="true">일반회원<small>커뮤니티 · 소식</small></button>
+        <button type="button" data-sjmtype="business" aria-pressed="false">사업자회원<small>도매가 · 납품 상담</small></button>
+      </div>
+      <form class="form" id="socjoin-form" novalidate>
+        <div class="field" id="sjf-name">
+          <label for="sj-name">이름 / 닉네임 <span class="req">*</span></label>
+          <input id="sj-name" type="text" autocomplete="nickname" placeholder="예) 홍길동">
+          <span class="err">이름을 적어주세요.</span>
+        </div>
+        <div class="field" id="sjf-bizname" hidden>
+          <label for="sj-bizname">상호명 <span class="req">*</span></label>
+          <input id="sj-bizname" type="text" autocomplete="organization" placeholder="예) 카페 ○○">
+          <span class="err">상호명을 적어주세요.</span>
+        </div>
+        <div class="field" id="sjf-bizno" hidden>
+          <label for="sj-bizno">사업자등록번호 <span class="req">*</span></label>
+          <input id="sj-bizno" type="text" inputmode="numeric" autocomplete="off" placeholder="000-00-00000">
+          <span class="err">사업자등록번호 10자리를 확인해 주세요.</span>
+        </div>
+        <div class="field" id="sjf-manager" hidden>
+          <label for="sj-manager">담당자 성함 <span class="req">*</span></label>
+          <input id="sj-manager" type="text" autocomplete="name" placeholder="예) 김사장">
+          <span class="err">담당자 성함을 적어주세요.</span>
+        </div>
+        <div class="field" id="sjf-phone">
+          <label for="sj-phone">연락처 <span class="req">*</span></label>
+          <input id="sj-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+          <span class="err">연락 가능한 번호를 적어주세요.</span>
+        </div>
+        <button class="submit" type="submit" id="sj-submit">가입하고 시작하기</button>
+        <p class="auth-fine">소셜 계정의 이메일로 가입됩니다. 사업자등록번호는 납품 상담 확인에만 쓰고 게시판에는 표시하지 않습니다.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
 <!-- notice modal (보기 전용 등 안내) -->
 <div class="modal" id="notice" hidden role="dialog" aria-modal="true" aria-labelledby="notice-title">
   <div class="bd" data-close="notice"></div>
@@ -1686,7 +1910,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   ];
 
   var S={member:null,token:null,posts:[],filter:'all',net:null,mtype:'general',editId:null,editPw:'',viewing:null,wholesale:null,pwWhat:null,
-         admin:null,admTab:'coffee',admData:null,admEditing:null,admPost:null,admPendingImg:null,admFeat:false,admPartner:null};
+         admin:null,admTab:'coffee',admData:null,admEditing:null,admPost:null,admPendingImg:null,admFeat:false,admPartner:null,
+         mpTab:'info',mpProfile:null,mpPosts:null,mpNote:'',mpLoaded:false,
+         sjType:'general',sjProfile:null,socToken:''};
 
   /* ---------- 작은 도우미 ---------- */
   function el(tag,cls,text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
@@ -1744,6 +1970,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var A=S.admin||'';
     if(path==='api/load') return ['rpc_load',{}];
     if(path==='api/me') return ['rpc_me',{p_token:T}];
+    if(path==='api/member/profile') return ['rpc_member_profile',{p_token:T}];
+    if(path==='api/member/update') return ['rpc_member_update',{p_token:T,p_type:p.memberType||'',
+      p_name:p.name||'',p_phone:p.phone||'',p_biz_name:p.bizName||'',p_biz_no:p.bizNo||'',p_manager:p.manager||''}];
+    if(path==='api/member/password') return ['rpc_member_password',{p_token:T,p_current:p.current||'',p_next:p.next||''}];
+    if(path==='api/member/posts') return ['rpc_member_my_posts',{p_token:T}];
+    if(path==='api/member/withdraw') return ['rpc_member_withdraw',{p_token:T,p_password:p.password||''}];
     if(path==='api/wholesale') return ['rpc_wholesale',{p_token:T}];
     if(path==='api/login') return ['rpc_login',{p_email:p.email||'',p_password:p.password||''}];
     if(path==='api/register') return ['rpc_register',{p_type:p.memberType||'general',p_email:p.email||'',
@@ -1774,9 +2006,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(path==='api/admin/password') return ['rpc_admin_password',{p_token:A,p_current:p.current||'',p_next:p.next||''}];
     return null;
   }
-  function rpcCall(fn,args,admin){
+  function rpcCall(fn,args,admin,authToken){
     return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',cache:'no-store',
-      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+(authToken||SB_KEY),'Content-Type':'application/json'},
       body:JSON.stringify(args||{})}).then(function(r){
       return r.text().then(function(t){
         var j={}; try{ j=JSON.parse(t); }catch(e){}
@@ -1825,6 +2057,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(what==='wholesale'){ t='도매 단가표는 앱에서 열립니다'; p='보기 전용 화면에서는 서버에 연결되지 않아 사업자 도매 단가표를 불러오지 못합니다. Pickle 앱에서 이 미니앱을 열고 사업자 회원으로 로그인해 주세요.'; }
     if(what==='post'){ t='글은 앱에서 등록됩니다'; p='보기 전용 화면에서는 글쓰기가 저장되지 않습니다. Pickle 앱에서 이 미니앱을 열면 바로 글을 남길 수 있습니다.'; }
     if(what==='admin'){ t='관리자 화면은 앱에서 열립니다'; p='보기 전용 화면에서는 서버에 연결되지 않아 관리자 기능(상품·도매 단가표·회원·게시판·파트너 매장)을 쓸 수 없습니다. Pickle 앱에서 이 미니앱을 열고 관리자 비밀번호를 넣어 주세요.'; }
+    if(what==='mypage'){ t='MY PAGE는 앱에서 열립니다'; p='보기 전용 화면에서는 서버에 연결되지 않아 내 정보를 불러오거나 고칠 수 없습니다. Pickle 앱에서 이 미니앱을 열거나 early-inc.com에서 로그인해 주세요.'; }
     notice(t,p,[{label:'닫기',fn:function(){}}]);
   }
   function notice(title,text,acts){
@@ -1991,7 +2224,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   }
   function logout(){
     S.token=null; S.member=null; S.wholesale=null;
+    S.mpProfile=null; S.mpLoaded=false; S.mpPosts=null; S.mpNote=''; S.mpTab='info';
     persist(); renderAcc(); renderB2B();
+    if(MODALS.mypage && MODALS.mypage.classList.contains('open')) closeM('mypage');
     toast('로그아웃되었습니다.');
   }
 
@@ -2017,8 +2252,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         who.type='button';
         who.appendChild(el('span','tg',tagOf(S.member)));
         who.appendChild(el('span','nm',S.member.display));
-        who.title='회원 정보 확인 — 도매가 구역으로 이동';
-        who.addEventListener('click',function(){ goTo('#wholesale'); });
+        who.appendChild(el('span','mp','MY PAGE'));
+        who.title='MY PAGE — 내 정보 관리';
+        who.addEventListener('click',function(){ openMypage(); });
         acc.appendChild(who);
         acc.appendChild(el('span','dot','·'));
         var out=el('button','','로그아웃'); out.type='button'; out.addEventListener('click',logout);
@@ -2028,6 +2264,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         dacc.appendChild(el('span','me','')).innerHTML='';
         var me=dacc.firstChild; me.textContent='';
         var b=el('b','',tagOf(S.member)+' '); me.appendChild(b); me.appendChild(document.createTextNode(S.member.display));
+        var mp=el('button','','MY PAGE 내 정보'); mp.type='button';
+        mp.addEventListener('click',function(){ setDrawer(false); openMypage(); });
+        dacc.appendChild(mp);
         var o2=el('button','','로그아웃'); o2.type='button'; o2.addEventListener('click',function(){ logout(); setDrawer(false); });
         dacc.appendChild(o2);
       }
@@ -2253,10 +2492,398 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     else { btn.textContent=btn.dataset.label||btn.textContent; btn.disabled=false; }
   }
   function afterAuth(member){
-    renderAcc(); renderB2B(); closeM('auth');
+    renderAcc(); renderB2B(); closeM('auth'); closeM('socjoin');
     toast((member.type==='business'?'[사업자] ':'[일반] ')+member.display+' 님, 로그인되었습니다.');
     if(member.type==='business') setTimeout(function(){ goTo('#wholesale'); },320);
   }
+
+  /* ---------- MY PAGE (내 정보 관리) ---------- */
+  function bizNoFmt(v){
+    var d=digits(v).slice(0,10);
+    if(d.length>5) return d.slice(0,3)+'-'+d.slice(3,5)+'-'+d.slice(5);
+    if(d.length>3) return d.slice(0,3)+'-'+d.slice(3);
+    return d;
+  }
+  function mpLabel(t){ return t==='business'?'사업자회원':'일반회원'; }
+  function openMypage(){
+    if(!S.member){ closeM('auth'); openAuth('login'); return; }
+    if(S.net===false){ viewOnly('mypage'); return; }
+    S.mpTab='info';
+    paintMp();
+    openM('mypage');
+    if(!S.mpLoaded) loadMypage();
+  }
+  function paintMp(){
+    var p=S.mpProfile, m=S.member||{};
+    var type=(p&&p.type)||m.type||'general';
+    var meta=$('#mp-meta');
+    if(meta){
+      meta.textContent='';
+      meta.appendChild(el('span','my-badge'+(type==='business'?' biz':''),mpLabel(type)));
+      if(p&&p.status==='pending') meta.appendChild(el('span','my-badge pend','승인 대기'));
+      if(p&&p.status==='blocked') meta.appendChild(el('span','my-badge pend','이용 정지'));
+      meta.appendChild(document.createTextNode(p?(p.display||m.display||'')+' 님 · '+(p.email||m.email||''):'내 정보를 불러오는 중입니다…'));
+    }
+    $$('.my-tabs button').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-mptab')===S.mpTab?'true':'false'); });
+    ['info','posts','leave'].forEach(function(k){ var e=$('#mp-'+k); if(e) e.hidden=(k!==S.mpTab); });
+    if(!p) return;
+    $('#mp-email').value=p.email||'';
+    $('#mp-name').value=p.name||'';
+    $('#mp-bizName').value=p.bizName||'';
+    $('#mp-bizNo').value=bizNoFmt(p.bizNo||'');
+    $('#mp-manager').value=p.manager||'';
+    $('#mp-phone').value=p.phone||'';
+    var biz=(type==='business');
+    $('#mpf-name').hidden=biz; $('#mpf-bizname').hidden=!biz;
+    $('#mpf-bizno').hidden=!biz; $('#mpf-manager').hidden=!biz;
+    $('#mp-tobiz').hidden=biz;
+    $('#mpf-cur').hidden=!p.has_password; $('#mpf-wpw').hidden=!p.has_password;
+    $('#mp-pwhint').textContent=p.has_password
+      ? '비밀번호를 바꾸려면 지금 쓰는 비밀번호를 먼저 적어 주세요.'
+      : '카카오·구글로 가입한 계정은 아직 비밀번호가 없습니다. 새 비밀번호를 정하면 같은 이메일로도 로그인할 수 있습니다.';
+    noteIn('mp-note',S.mpNote||'');
+  }
+  function loadMypage(){
+    S.mpNote='';
+    api('api/member/profile').then(function(j){
+      if(j&&j.profile){
+        S.mpProfile=j.profile; S.mpLoaded=true;
+        if(j.member){ S.member=j.member; persist(); renderAcc(); }
+        paintMp();
+      }
+    }).catch(function(err){
+      if(offline(err)||S.net===false){ closeM('mypage'); viewOnly('mypage'); return; }
+      if(err&&err.status===401){ logout(); closeM('mypage'); openAuth('login'); return; }
+      S.mpNote=err.message||'내 정보를 불러오지 못했습니다.';
+      paintMp();
+    });
+  }
+  function setMpTab(k){
+    if(k==='posts' && !S.mpPosts) loadMyPosts();
+    S.mpTab=(k==='posts'||k==='leave')?k:'info';
+    paintMp();
+  }
+  function loadMyPosts(){
+    var ul=$('#mp-postlist'); if(!ul) return;
+    ul.innerHTML='';
+    ul.appendChild(el('li','empty','불러오는 중입니다…'));
+    api('api/member/posts').then(function(j){
+      S.mpPosts=(j&&j.posts)||[];
+      paintMyPosts();
+    }).catch(function(err){
+      ul.innerHTML='';
+      ul.appendChild(el('li','empty',(err&&err.message)||'내가 쓴 글을 불러오지 못했습니다.'));
+    });
+  }
+  function paintMyPosts(){
+    var ul=$('#mp-postlist'); if(!ul) return;
+    ul.innerHTML='';
+    var list=S.mpPosts||[];
+    if(!list.length){
+      ul.appendChild(el('li','empty','아직 쓴 글이 없습니다. 커뮤니티에서 첫 글을 남겨 보세요.'));
+      return;
+    }
+    list.forEach(function(p){
+      var li=el('li');
+      var b=el('button'); b.type='button';
+      var c=CATS[p.cat]||{label:'글'};
+      b.appendChild(el('span','t',p.title||'(제목 없음)'));
+      b.appendChild(el('span','d',(c.label||'글')+(fmtDate(p.created_at)?' · '+fmtDate(p.created_at):'')));
+      b.addEventListener('click',function(){ closeM('mypage'); setTimeout(function(){ openPost(p); },220); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
+  $('#mp-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var p=S.mpProfile||{}, type=p.type||(S.member&&S.member.type)||'general', ok=true;
+    var body={phone:$('#mp-phone').value.trim()};
+    if(type==='business'){
+      body.bizName=$('#mp-bizName').value.trim();
+      body.bizNo=$('#mp-bizNo').value;
+      body.manager=$('#mp-manager').value.trim();
+      if(body.bizName.length<2){ bad('mpf-bizname',true); ok=false; } else bad('mpf-bizname',false);
+      if(digits(body.bizNo).length!==10){ bad('mpf-bizno',true); ok=false; } else bad('mpf-bizno',false);
+      if(!body.manager){ bad('mpf-manager',true); ok=false; } else bad('mpf-manager',false);
+    }else{
+      body.name=$('#mp-name').value.trim();
+      if(!body.name){ bad('mpf-name',true); ok=false; } else bad('mpf-name',false);
+    }
+    if(digits(body.phone).length<8){ bad('mpf-phone',true); ok=false; } else bad('mpf-phone',false);
+    if(!ok) return;
+    var btn=$('#mp-save'); setBusy(btn,true,'저장 중…');
+    api('api/member/update',body).then(function(j){
+      setBusy(btn,false);
+      S.mpProfile=j.profile||S.mpProfile; S.mpNote='내 정보를 저장했습니다.';
+      if(j.member){ S.member=j.member; persist(); renderAcc(); }
+      paintMp(); toast('내 정보를 저장했습니다.');
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(offline(err)){ closeM('mypage'); viewOnly('mypage'); return; }
+      S.mpNote=(err&&err.message)||'내 정보를 저장하지 못했습니다.'; paintMp();
+    });
+  });
+
+  $('#mp-bizform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var body={memberType:'business', phone:$('#mp-phone').value.trim(),
+              bizName:$('#mp-biz2').value.trim(), bizNo:$('#mp-bizno2').value, manager:$('#mp-manager2').value.trim()};
+    var ok=true;
+    if(body.bizName.length<2){ bad('mpbf-bizname',true); ok=false; } else bad('mpbf-bizname',false);
+    if(digits(body.bizNo).length!==10){ bad('mpbf-bizno',true); ok=false; } else bad('mpbf-bizno',false);
+    if(!body.manager){ bad('mpbf-manager',true); ok=false; } else bad('mpbf-manager',false);
+    if(digits(body.phone).length<8){ bad('mpf-phone',true); ok=false; } else bad('mpf-phone',false);
+    if(!ok) return;
+    var btn=$('#mp-tobiz-btn'); setBusy(btn,true,'전환 중…');
+    api('api/member/update',body).then(function(j){
+      setBusy(btn,false);
+      S.mpProfile=j.profile||S.mpProfile; S.wholesale=null;
+      S.mpNote='사업자 회원으로 전환했습니다. 도매 단가표와 납품 상담을 바로 쓰실 수 있습니다.';
+      if(j.member){ S.member=j.member; persist(); renderAcc(); }
+      renderB2B(); paintMp(); toast('사업자 회원으로 전환했습니다.');
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(offline(err)){ closeM('mypage'); viewOnly('mypage'); return; }
+      noteIn('mp-biznote',(err&&err.message)||'전환하지 못했습니다.');
+    });
+  });
+
+  $('#mp-pwform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var p=S.mpProfile||{}, ok=true;
+    var cur=$('#mp-cur').value, nxt=$('#mp-new').value, nxt2=$('#mp-new2').value;
+    if(p.has_password && !cur){ bad('mpf-cur',true); ok=false; } else bad('mpf-cur',false);
+    if(nxt.length<6){ bad('mpf-new',true); ok=false; } else bad('mpf-new',false);
+    if(nxt!==nxt2){ bad('mpf-new2',true); ok=false; } else bad('mpf-new2',false);
+    if(!ok) return;
+    var btn=$('#mp-pwsave'); setBusy(btn,true,'바꾸는 중…');
+    api('api/member/password',{current:cur,next:nxt}).then(function(j){
+      setBusy(btn,false);
+      S.mpProfile=j.profile||S.mpProfile;
+      $('#mp-cur').value=''; $('#mp-new').value=''; $('#mp-new2').value='';
+      S.mpNote='비밀번호를 바꿨습니다.';
+      paintMp(); toast('비밀번호를 바꿨습니다.');
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(offline(err)){ closeM('mypage'); viewOnly('mypage'); return; }
+      noteIn('mp-pwnote',(err&&err.message)||'비밀번호를 바꾸지 못했습니다.');
+    });
+  });
+
+  function doWithdraw(pw){
+    api('api/member/withdraw',{password:pw||''}).then(function(){
+      S.token=null; S.member=null; S.wholesale=null; S.mpProfile=null; S.mpLoaded=false; S.mpPosts=null;
+      persist(); renderAcc(); renderB2B(); closeM('mypage');
+      toast('탈퇴했습니다. 그동안 고마웠습니다.');
+    }).catch(function(err){
+      if(offline(err)){ closeM('mypage'); viewOnly('mypage'); return; }
+      noteIn('mp-wdnote',(err&&err.message)||'탈퇴하지 못했습니다.');
+    });
+  }
+  $('#mp-wdform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var p=S.mpProfile||{};
+    var pw=$('#mp-wpw').value;
+    if(p.has_password && !pw){ bad('mpf-wpw',true); return; }
+    bad('mpf-wpw',false);
+    noteIn('mp-wdnote','');
+    notice('회원 탈퇴','계정과 내 정보가 바로 지워집니다. 커뮤니티에 남긴 글은 작성자만 ‘탈퇴한 회원’으로 바뀌고 그대로 남습니다. 탈퇴할까요?',[
+      {label:'탈퇴하기',prim:true,fn:function(){ doWithdraw(pw); }},
+      {label:'취소',fn:function(){}}
+    ]);
+  });
+  $('#mp-bizno2').addEventListener('input',function(){ this.value=bizNoFmt(this.value); });
+  $('#mp-bizNo').addEventListener('input',function(){ this.value=bizNoFmt(this.value); });
+
+  /* ---------- 소셜 로그인 (카카오 · 구글) ---------- */
+  var OAUTH_KEY='ecl.oauth';
+  function b64url(buf){
+    var a=new Uint8Array(buf), s='';
+    for(var i=0;i<a.length;i++) s+=String.fromCharCode(a[i]);
+    return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function siteUrl(){
+    var p=String((window.location&&window.location.pathname)||'/').replace(/index\.html$/,'');
+    return String((window.location&&window.location.origin)||'')+p;
+  }
+  function cleanQuery(){
+    try{
+      if(window.history&&window.history.replaceState){
+        window.history.replaceState({},'',String((window.location&&window.location.pathname)||'/')+((window.location&&window.location.hash)||''));
+      }
+    }catch(e){}
+  }
+  function socialNotReady(label){
+    notice(label+' 로그인은 아직 준비 중입니다', label+' 로그인을 켜면 이 버튼으로 바로 시작할 수 있습니다. 지금은 이메일로 로그인하거나 회원가입해 주세요.',[
+      {label:'이메일로 로그인',prim:true,fn:function(){ openAuth('login'); }},
+      {label:'닫기',fn:function(){}}
+    ]);
+  }
+  function socialStart(provider){
+    var label=provider==='kakao'?'카카오':'구글';
+    if(!LIVE){
+      notice('소셜 로그인은 홈페이지에서','카카오·구글 로그인은 early-inc.com 홈페이지에서 쓸 수 있습니다. Pickle 앱 화면에서는 이메일로 로그인해 주세요.',[
+        {label:'이메일로 로그인',prim:true,fn:function(){ openAuth('login'); }},
+        {label:'닫기',fn:function(){}}
+      ]);
+      return;
+    }
+    if(!(window.crypto&&crypto.subtle&&crypto.getRandomValues)||!window.TextEncoder){
+      noteIn('login-note',label+' 로그인을 시작할 수 없습니다. https 주소로 열어 주세요.'); return;
+    }
+    fetch(SB_URL+'/auth/v1/settings',{headers:{'apikey':SB_KEY}}).then(function(r){ return r.json(); }).then(function(j){
+      if(!(j&&j.external&&j.external[provider])){ socialNotReady(label); return; }
+      var verifier=b64url(crypto.getRandomValues(new Uint8Array(32)));
+      var state=b64url(crypto.getRandomValues(new Uint8Array(12)));
+      crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)).then(function(d){
+        try{ sessionStorage.setItem(OAUTH_KEY,JSON.stringify({v:verifier,s:state,p:provider})); }catch(e){}
+        var url=SB_URL+'/auth/v1/authorize?provider='+encodeURIComponent(provider)
+          +'&redirect_to='+encodeURIComponent(siteUrl())
+          +'&code_challenge='+encodeURIComponent(b64url(d))
+          +'&code_challenge_method=s256&state='+encodeURIComponent(state);
+        window.location.href=url;
+      }).catch(function(){ socialNotReady(label); });
+    }).catch(function(){
+      noteIn('login-note','소셜 로그인 상태를 확인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+  function rpcSocial(fn,args){
+    return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',cache:'no-store',
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+S.socToken,'Content-Type':'application/json'},
+      body:JSON.stringify(args||{})}).then(function(r){
+      return r.text().then(function(t){
+        var j={}; try{ j=JSON.parse(t); }catch(e){}
+        if(!r.ok){
+          var err=new Error((j&&(j.message||j.error))||('소셜 로그인 확인 실패 ('+r.status+')'));
+          err.status=r.status; throw err;
+        }
+        return j;
+      });
+    });
+  }
+  function socialReturn(){
+    if(!LIVE) return;
+    var q=null;
+    try{ q=new URLSearchParams((window.location&&window.location.search)||''); }catch(e){ return; }
+    var code=q.get('code'), err=q.get('error')||q.get('error_code');
+    if(!code && !err) return;
+    var saved=null;
+    try{ saved=JSON.parse(sessionStorage.getItem(OAUTH_KEY)||'null'); }catch(e){}
+    try{ sessionStorage.removeItem(OAUTH_KEY); }catch(e){}
+    cleanQuery();
+    if(err){
+      var desc=String(q.get('error_description')||'')+' '+err;
+      var text='로그인을 취소했거나 카카오·구글 쪽에서 확인이 끝나지 않았습니다. 다시 시도하거나 이메일로 로그인해 주세요.';
+      if(/provider is not enabled|unsupported provider|not enabled/i.test(desc)) text='이 로그인이 아직 준비 중입니다. 지금은 이메일로 로그인해 주세요.';
+      if(/access_denied/i.test(desc)) text='로그인을 취소하셨습니다. 다시 시도하거나 이메일로 로그인해 주세요.';
+      notice('소셜 로그인을 마치지 못했습니다',text,[
+        {label:'이메일로 로그인',prim:true,fn:function(){ openAuth('login'); }},
+        {label:'닫기',fn:function(){}}
+      ]);
+      return;
+    }
+    if(!saved||!saved.v){
+      notice('소셜 로그인을 이어갈 수 없습니다','브라우저에 남은 확인 정보가 없습니다. 다시 시도해 주세요.',[
+        {label:'다시 시도',prim:true,fn:function(){ openAuth('login'); }},{label:'닫기',fn:function(){}}
+      ]);
+      return;
+    }
+    notice('소셜 로그인 확인 중','카카오·구글 계정 확인을 마치고 있습니다. 잠시만 기다려 주세요.',[{label:'닫기',fn:function(){}}]);
+    fetch(SB_URL+'/auth/v1/token?grant_type=pkce',{method:'POST',cache:'no-store',
+      headers:{'apikey':SB_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({auth_code:code,code_verifier:saved.v})}).then(function(r){
+      return r.text().then(function(t){
+        var j={}; try{ j=JSON.parse(t); }catch(e){}
+        if(!r.ok) throw new Error(j.error_description||j.msg||j.error||('소셜 로그인 확인에 실패했습니다 ('+r.status+')'));
+        return j;
+      });
+    }).then(function(tok){
+      if(!tok||!tok.access_token) throw new Error('소셜 로그인 토큰을 받지 못했습니다.');
+      S.socToken=tok.access_token;
+      return fetch(SB_URL+'/auth/v1/user',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+tok.access_token}}).then(function(r){
+        return r.json();
+      }).then(function(user){
+        if(!user||!user.id) throw new Error('소셜 계정 정보를 확인하지 못했습니다.');
+        return rpcSocial('rpc_social_login_or_check',{});
+      });
+    }).then(function(j){
+      closeM('notice');
+      if(j&&j.exists&&j.token){
+        S.token=j.token; S.member=j.member; S.wholesale=null; persist();
+        afterAuth(j.member); toast('소셜 계정으로 로그인되었습니다.');
+      }else{
+        openSocialJoin(j&&j.profile);
+      }
+    }).catch(function(e){
+      closeM('notice');
+      notice('소셜 로그인을 마치지 못했습니다',(e&&e.message)||'잠시 뒤 다시 시도해 주세요.',[
+        {label:'다시 시도',prim:true,fn:function(){ openAuth('login'); }},{label:'닫기',fn:function(){}}
+      ]);
+    });
+  }
+  function setSjType(t){
+    S.sjType=(t==='business')?'business':'general';
+    $$('#socjoin .mtype button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-sjmtype')===S.sjType?'true':'false');
+    });
+    $('#sjf-name').hidden=(S.sjType==='business');
+    ['sjf-bizname','sjf-bizno','sjf-manager'].forEach(function(id){
+      var f=$('#'+id); if(f) f.hidden=(S.sjType!=='business');
+    });
+  }
+  function openSocialJoin(p){
+    p=p||{};
+    S.sjProfile=p; S.sjType='general';
+    noteIn('sj-note','');
+    var box=$('#sj-account');
+    if(box){
+      box.innerHTML='';
+      box.appendChild(el('span','mk',p.provider==='kakao'?'K':'G'));
+      var d=el('div');
+      d.appendChild(el('b','',p.name||(p.provider==='kakao'?'카카오 계정':'구글 계정')));
+      d.appendChild(el('span','',(p.email||'')+' · '+(p.provider==='kakao'?'카카오':'구글')+' 로그인'));
+      box.appendChild(d);
+    }
+    $('#sj-name').value=p.name||'';
+    $('#sj-phone').value=''; $('#sj-bizname').value=''; $('#sj-bizno').value=''; $('#sj-manager').value='';
+    setSjType('general');
+    openM('socjoin');
+    setTimeout(function(){ var f=$('#sj-name'); if(f) f.focus({preventScroll:true}); },260);
+  }
+  $('#socjoin-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var biz=S.sjType==='business', ok=true;
+    var body={memberType:S.sjType, phone:$('#sj-phone').value.trim()};
+    if(biz){
+      body.bizName=$('#sj-bizname').value.trim();
+      body.bizNo=$('#sj-bizno').value;
+      body.manager=$('#sj-manager').value.trim();
+      if(body.bizName.length<2){ bad('sjf-bizname',true); ok=false; } else bad('sjf-bizname',false);
+      if(digits(body.bizNo).length!==10){ bad('sjf-bizno',true); ok=false; } else bad('sjf-bizno',false);
+      if(!body.manager){ bad('sjf-manager',true); ok=false; } else bad('sjf-manager',false);
+    }else{
+      body.name=$('#sj-name').value.trim();
+      if(!body.name){ bad('sjf-name',true); ok=false; } else bad('sjf-name',false);
+    }
+    if(digits(body.phone).length<8){ bad('sjf-phone',true); ok=false; } else bad('sjf-phone',false);
+    if(!ok) return;
+    if(!S.socToken){ noteIn('sj-note','소셜 로그인 확인이 끝나지 않았습니다. MY PAGE에서 다시 시도해 주세요.'); return; }
+    var btn=$('#sj-submit'); setBusy(btn,true,'가입 중…');
+    rpcSocial('rpc_social_complete',{p_type:body.memberType, p_name:body.name||'', p_phone:body.phone,
+      p_biz_name:body.bizName||'', p_biz_no:body.bizNo||'', p_manager:body.manager||''}).then(function(j){
+      setBusy(btn,false);
+      if(!(j&&j.token)) throw new Error('가입을 마치지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+      S.token=j.token; S.member=j.member; S.wholesale=null; S.mpProfile=null; S.mpLoaded=false; persist();
+      closeM('socjoin'); afterAuth(j.member);
+    }).catch(function(err){
+      setBusy(btn,false);
+      noteIn('sj-note',(err&&err.message)||'가입을 마치지 못했습니다.');
+    });
+  });
+  $$('[data-soc]').forEach(function(b){
+    b.addEventListener('click',function(){ socialStart(b.getAttribute('data-soc')); });
+  });
+  $('#sj-bizno').addEventListener('input',function(){ this.value=bizNoFmt(this.value); });
 
   $('#login-form').addEventListener('submit',function(e){
     e.preventDefault();
@@ -2416,6 +3043,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     }
     var tb=t.closest('[data-tab]');
     if(tb){ setTab(tb.getAttribute('data-tab')); return; }
+    var mpt=t.closest('[data-mptab]');
+    if(mpt){ setMpTab(mpt.getAttribute('data-mptab')); return; }
+    var sjt=t.closest('[data-sjmtype]');
+    if(sjt){ setSjType(sjt.getAttribute('data-sjmtype')); return; }
     var mt2=t.closest('[data-mtype]');
     if(mt2){ setMType(mt2.getAttribute('data-mtype')); return; }
   });
@@ -2442,7 +3073,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   });
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape') return;
-    ['notice','legal','bview','bwrite','auth','adminlogin','adminpanel'].forEach(function(id){ if(MODALS[id]&&MODALS[id].classList.contains('open')) closeM(id); });
+    ['notice','legal','bview','bwrite','auth','mypage','socjoin','adminlogin','adminpanel'].forEach(function(id){ if(MODALS[id]&&MODALS[id].classList.contains('open')) closeM(id); });
   });
 
   /* ================= ADMIN MODE ================= */
@@ -3373,7 +4004,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
 
   /* ---------- 시작 ---------- */
   MODALS.auth=$('#auth'); MODALS.bwrite=$('#bwrite'); MODALS.bview=$('#bview'); MODALS.notice=$('#notice');
-  MODALS.legal=$('#legal');
+  MODALS.legal=$('#legal'); MODALS.mypage=$('#mypage'); MODALS.socjoin=$('#socjoin');
   MODALS.adminlogin=$('#adminlogin'); MODALS.adminpanel=$('#adminpanel');
   restore();
   renderAcc();
@@ -3399,6 +4030,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='visible' && S.net!==false && !anyOpen()) refreshPosts();
   });
+
+  /* 카카오·구글 로그인에서 돌아온 주소(?code=… 또는 ?error=…)를 처리한다 */
+  socialReturn();
 })();
 </script>
 <script>
