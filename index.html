@@ -124,8 +124,9 @@ section[id]{scroll-margin-top:var(--nav)}
   padding:calc(var(--nav) + env(safe-area-inset-top) + 30px) 20px calc(env(safe-area-inset-bottom) + 80px);
   color:var(--cream);text-align:center;isolation:isolate;
 }
-.hero-bg{position:absolute;inset:0;z-index:-2}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:52% 50%;transform:scale(1.02)}
+.hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero-track{display:flex;width:100%;height:100%;transform:translate3d(0,0,0);transition:transform .8s cubic-bezier(.4,0,.2,1);will-change:transform}
+.hero-slide{flex:0 0 100%;width:100%;height:100%;object-fit:cover;object-position:52% 50%;transform:scale(1.02);display:block;-webkit-user-drag:none;user-select:none}
 .hero-veil{
   position:absolute;inset:0;z-index:-1;
   background:
@@ -1074,7 +1075,16 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   <div class="page on" data-page="main" id="page-main">
   <!-- HERO / MAIN -->
   <section class="hero" id="main">
-    <div class="hero-bg"><img src="assets/hero.jpg" alt="얼리 커피랩 원두 패키지와 원두" fetchpriority="high"></div>
+    <div class="hero-bg">
+      <div class="hero-track" id="hero-track">
+        <img class="hero-slide" src="assets/hero.jpg" alt="얼리 커피랩 원두 패키지와 원두" fetchpriority="high">
+        <img class="hero-slide" src="assets/pack-pourover.jpg" alt="핸드드립으로 내리는 얼리 커피랩 원두" loading="lazy">
+        <img class="hero-slide" src="assets/brew.jpg" alt="원두 패키지와 모카포트·핸드드립 도구" loading="lazy">
+        <img class="hero-slide" src="assets/pack-beans.jpg" alt="원두를 담은 나무 스쿱과 얼리 커피랩 패키지" loading="lazy">
+        <img class="hero-slide" src="assets/pack-espresso.jpg" alt="에스프레소 한 잔과 얼리 커피랩 패키지" loading="lazy">
+        <img class="hero-slide" src="assets/hero.jpg" alt="" aria-hidden="true" loading="lazy">
+      </div>
+    </div>
     <div class="hero-veil"></div>
     <div class="hero-inner">
       <img class="hero-emblem rise" src="assets/emblem.png" alt="얼리 커피랩 엠블럼">
@@ -5505,6 +5515,54 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
   else boot();
+})();
+</script>
+<script>
+/* ---------- 히어로 배경 슬라이드 — 3초마다 왼쪽으로 한 장 ---------- */
+(function(){
+  "use strict";
+  var track=document.getElementById('hero-track');
+  if(!track) return;
+  var slides=track.querySelectorAll('.hero-slide');
+  var COUNT=slides.length;
+  if(COUNT<2) return;
+
+  var STEP=3000;        /* 다음 장으로 넘어가는 간격(3초) */
+  var LAST=COUNT-1;     /* 마지막 장은 첫 장의 복제본 */
+  var idx=0, timer=null;
+
+  function moveTo(k){
+    idx=k;
+    track.style.transform='translate3d(-'+(k*100)+'%,0,0)';
+  }
+  function schedule(){ timer=setTimeout(tick,STEP); }
+  function tick(){
+    var page=document.documentElement.getAttribute('data-page');
+    /* 탭이 가려져 있거나 다른 페이지를 보고 있을 때는 넘기지 않고 기다린다 */
+    if(document.visibilityState==='hidden'||(page&&page!=='main')){ schedule(); return; }
+    moveTo(idx+1);
+    schedule();
+  }
+  /* 복제본(마지막 장)에 닿으면 애니메이션 없이 첫 장으로 되돌린다 — 넘어가는 방향은 늘 왼쪽 */
+  function rewind(){
+    track.style.transition='none';
+    track.style.transform='translate3d(0,0,0)';
+    void track.offsetWidth;          /* 되감기를 먼저 화면에 반영시킨다 */
+    track.style.transition='';
+    idx=0;
+  }
+  track.addEventListener('transitionend',function(ev){
+    if(ev.target&&ev.target!==track) return;
+    if(ev.propertyName&&ev.propertyName!=='transform') return;
+    if(idx>=LAST) rewind();
+  });
+  /* 앱에서 페이지를 옮겼다가 돌아오면 그 자리에서 이어 간다 */
+  window.addEventListener('hashchange',function(){
+    if(document.documentElement.getAttribute('data-page')==='main'&&idx>=LAST) rewind();
+  });
+
+  window.ECL_HERO={next:tick, i:function(){return idx;}, count:COUNT};
+  schedule();
 })();
 </script>
 <script type="application/ld+json">
