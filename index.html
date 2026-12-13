@@ -1771,6 +1771,11 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         <button type="button" data-sjmtype="business" aria-pressed="false">사업자회원<small>도매가 · 납품 상담</small></button>
       </div>
       <form class="form" id="socjoin-form" novalidate>
+        <div class="field" id="sjf-email" hidden>
+          <label for="sj-email">이메일 <span class="req">*</span></label>
+          <input id="sj-email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com">
+          <span class="err">이메일 주소를 확인해 주세요.</span>
+        </div>
         <div class="field" id="sjf-name">
           <label for="sj-name">이름 / 닉네임 <span class="req">*</span></label>
           <input id="sj-name" type="text" autocomplete="nickname" placeholder="예) 홍길동">
@@ -1797,7 +1802,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
           <span class="err">연락 가능한 번호를 적어주세요.</span>
         </div>
         <button class="submit" type="submit" id="sj-submit">가입하고 시작하기</button>
-        <p class="auth-fine">소셜 계정의 이메일로 가입됩니다. 사업자등록번호는 납품 상담 확인에만 쓰고 게시판에는 표시하지 않습니다.</p>
+        <p class="auth-fine">소셜 계정의 이메일로 가입됩니다. 카카오에서 이메일을 받지 못하면 적어 주신 이메일로 가입합니다. 사업자등록번호는 납품 상담 확인에만 쓰고 게시판에는 표시하지 않습니다.</p>
       </form>
     </div>
   </div>
@@ -2843,19 +2848,30 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       box.appendChild(el('span','mk',p.provider==='kakao'?'K':'G'));
       var d=el('div');
       d.appendChild(el('b','',p.name||(p.provider==='kakao'?'카카오 계정':'구글 계정')));
-      d.appendChild(el('span','',(p.email||'')+' · '+(p.provider==='kakao'?'카카오':'구글')+' 로그인'));
+      d.appendChild(el('span','',(p.email||'이메일 미제공')+' · '+(p.provider==='kakao'?'카카오':'구글')+' 로그인'));
       box.appendChild(d);
     }
+    /* 카카오는 비즈 앱 전환 전까지 이메일을 주지 않을 수 있다 — 그때만 이메일을 직접 받는다 */
+    var needEmail=!p.email, ef=$('#sjf-email');
+    if(ef) ef.hidden=!needEmail;
+    if($('#sj-email')) $('#sj-email').value='';
+    bad('sjf-email',false);
+    if(needEmail) noteIn('sj-note','카카오 계정에서 이메일을 받지 못했습니다. 얼리 커피랩에 쓸 이메일을 적어 주세요(주문·문의 확인에 씁니다).');
     $('#sj-name').value=p.name||'';
     $('#sj-phone').value=''; $('#sj-bizname').value=''; $('#sj-bizno').value=''; $('#sj-manager').value='';
     setSjType('general');
     openM('socjoin');
-    setTimeout(function(){ var f=$('#sj-name'); if(f) f.focus({preventScroll:true}); },260);
+    setTimeout(function(){ var f=$(needEmail?'#sj-email':'#sj-name'); if(f) f.focus({preventScroll:true}); },260);
   }
   $('#socjoin-form').addEventListener('submit',function(e){
     e.preventDefault();
     var biz=S.sjType==='business', ok=true;
+    var needEmail=!(S.sjProfile&&S.sjProfile.email);
     var body={memberType:S.sjType, phone:$('#sj-phone').value.trim()};
+    if(needEmail){
+      body.email=$('#sj-email').value.trim();
+      if(!isEmail(body.email)){ bad('sjf-email',true); ok=false; } else bad('sjf-email',false);
+    }
     if(biz){
       body.bizName=$('#sj-bizname').value.trim();
       body.bizNo=$('#sj-bizno').value;
@@ -2872,7 +2888,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(!S.socToken){ noteIn('sj-note','소셜 로그인 확인이 끝나지 않았습니다. MY PAGE에서 다시 시도해 주세요.'); return; }
     var btn=$('#sj-submit'); setBusy(btn,true,'가입 중…');
     rpcSocial('rpc_social_complete',{p_type:body.memberType, p_name:body.name||'', p_phone:body.phone,
-      p_biz_name:body.bizName||'', p_biz_no:body.bizNo||'', p_manager:body.manager||''}).then(function(j){
+      p_biz_name:body.bizName||'', p_biz_no:body.bizNo||'', p_manager:body.manager||'',
+      p_email:body.email||''}).then(function(j){
       setBusy(btn,false);
       if(!(j&&j.token)) throw new Error('가입을 마치지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
       S.token=j.token; S.member=j.member; S.wholesale=null; S.mpProfile=null; S.mpLoaded=false; persist();
@@ -2885,6 +2902,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   $$('[data-soc]').forEach(function(b){
     b.addEventListener('click',function(){ socialStart(b.getAttribute('data-soc')); });
   });
+  window.ECL_SOCIAL={join:openSocialJoin};
   $('#sj-bizno').addEventListener('input',function(){ this.value=bizNoFmt(this.value); });
 
   $('#login-form').addEventListener('submit',function(e){
