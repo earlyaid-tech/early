@@ -3004,7 +3004,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       var job = LIVE ? attUploadLive(f,function(p){ item.progress=p; attRender(key); })
                      : attUploadMini(f,function(p){ item.progress=p; attRender(key); });
       job.then(function(url){
-        item.url=url; item.state='done'; item.progress=100; item.preview=''; attRender(key);
+        item.url=url; item.state='done'; item.progress=100;
+        if(!item.preview && attKind(item.type,item.name)==='image') item.preview=url;
+        attRender(key);
       }).catch(function(err){
         item.state='error'; attRender(key);
         attFlash(key, (err&&err.message)||'파일을 올리지 못했습니다.');
