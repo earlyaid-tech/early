@@ -639,6 +639,8 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .radios{display:flex;align-items:center;gap:20px;padding:2px 0}
 .radios label{display:flex;align-items:center;gap:7px;font-size:12.5px;color:rgba(34,34,34,.74);cursor:pointer}
 .radios input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--green)}
+.radios input[type=radio]{-webkit-appearance:auto;appearance:auto;width:16px;height:16px;border:0;background:none;padding:0;margin:0;border-radius:50%;flex:none;accent-color:var(--green)}
+.radios input[type=radio]:focus{outline:none}
 .opt{font-style:normal;font-size:10px;color:rgba(34,34,34,.4);margin-left:5px;letter-spacing:.02em}
 .birth-row{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:6px}
 .birth-row select{width:100%;border:1px solid rgba(34,34,34,.16);border-radius:2px;background:#fff;padding:13px 24px 13px 11px;font-family:inherit;font-size:14px;color:var(--char);-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23333' stroke-width='1.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:8px}
