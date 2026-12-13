@@ -633,6 +633,7 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .av-row{display:flex;flex-direction:column;align-items:center;gap:7px;margin:2px 0 14px}
 .av{width:84px;height:84px;border-radius:50%;overflow:hidden;background:var(--cream2);border:1px solid rgba(34,34,34,.08);display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:rgba(13,68,26,.72);line-height:1}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
+.av img.ph{width:66%;height:66%;object-fit:contain;opacity:.45}
 .av.sm{width:46px;height:46px;font-size:16px}
 .av-btn{font-size:10.5px;letter-spacing:.01em;color:rgba(34,34,34,.55);padding-bottom:1px;border-bottom:1px solid rgba(34,34,34,.18);cursor:pointer}
 .av-btn:hover{color:var(--green);border-bottom-color:rgba(13,68,26,.45)}
@@ -2218,7 +2219,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var box=$('#'+id); if(!box) return;
     box.innerHTML='';
     if(url){ var im=document.createElement('img'); im.src=url; im.alt='프로필 사진'; box.appendChild(im); return; }
-    box.appendChild(document.createTextNode(String(name||'').trim().slice(0,1)||'☕'));
+    var ch=String(name||'').trim().slice(0,1);
+    if(ch){ box.appendChild(document.createTextNode(ch)); return; }
+    var ph=document.createElement('img'); ph.src='assets/emblem.png'; ph.alt=''; ph.className='ph'; box.appendChild(ph);
   }
   function radiosOf(name){ return $$('input[name="'+name+'"]'); }
   function genderOf(name){
@@ -4340,7 +4343,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var top=el('div','top');
     var av=el('span','av sm');
     if(m.avatarUrl){ var aim=document.createElement('img'); aim.src=m.avatarUrl; aim.alt=''; av.appendChild(aim); }
-    else av.appendChild(document.createTextNode(String(m.display||m.bizName||'').slice(0,1)||'☕'));
+    else av.appendChild(document.createTextNode(String(m.display||m.bizName||'').slice(0,1)||'·'));
     top.appendChild(av);
     top.appendChild(el('div','nm',m.display||m.bizName||'(이름 없음)'));
     var tags=el('div','tags');
