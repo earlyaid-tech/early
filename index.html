@@ -556,10 +556,102 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .soc-account b{font-weight:500;display:block}
 .soc-account span{color:rgba(34,34,34,.5);font-size:10px}
 
+/* ---------- 로그인 · 회원가입 (모모스커피 스타일 · 1초 로그인) ---------- */
+.auth-sheet{max-width:480px}
+.auth2{padding:0 clamp(18px,5vw,32px) clamp(22px,4vw,30px)}
+.auth-brand{text-align:center;padding:clamp(16px,3.6vw,24px) 0 clamp(10px,2.4vw,16px)}
+.auth-brand img{width:56px;height:56px;display:block;margin:0 auto 9px;border-radius:50%;object-fit:cover}
+.auth-brand .wm{font-family:var(--serif);font-size:21px;line-height:1.2;letter-spacing:.4em;margin:0 -.4em 0 0;color:var(--green)}
+.auth-brand .ws{font-size:8px;letter-spacing:.4em;margin:6px -.4em 0 0;color:rgba(13,68,26,.5)}
+.auth-title{font-weight:700;font-size:20px;letter-spacing:-.01em;line-height:1.4;margin:0 0 8px;color:#191919}
+.auth-lead{margin:0 0 16px;font-size:12.5px;line-height:1.75;color:rgba(34,34,34,.62);word-break:keep-all}
+.kakao-cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:#FEE500;color:#191919;border-radius:10px;padding:16px 14px;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.3;transition:filter .25s,box-shadow .25s}
+.kakao-cta:hover{filter:brightness(.96);box-shadow:0 6px 18px rgba(254,229,0,.35)}
+.kakao-cta:active{transform:translateY(1px)}
+.kakao-cta svg{width:19px;height:19px;flex:none}
+.kakao-cta[hidden]{display:none}
+.kakao-hint{margin:8px 0 0;text-align:center;font-size:10.5px;letter-spacing:.01em;color:rgba(34,34,34,.45)}
+.auth-art{display:block;width:100%;height:auto;margin:10px 0 2px}
+.auth-or{display:flex;align-items:center;gap:12px;margin:12px 0 15px;font-size:10px;letter-spacing:.1em;color:rgba(34,34,34,.42)}
+.auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+.auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--cream2);border-radius:999px;margin:0 0 18px}
+.auth-switch button{padding:11px 6px;border-radius:999px;font-size:11.5px;letter-spacing:.01em;color:rgba(34,34,34,.55);text-align:center;transition:background .3s,color .3s}
+.auth-switch button[aria-selected="true"]{background:var(--green);color:var(--cream);font-weight:600}
+.auth2 .form{gap:15px}
+.line-field{position:relative}
+.line-field input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(34,34,34,.2);padding:12px 34px 12px 1px;font-family:inherit;font-size:14.5px;color:var(--char);border-radius:0;-webkit-appearance:none;appearance:none}
+.line-field input::placeholder{color:rgba(34,34,34,.4)}
+.line-field input:focus{outline:none;border-bottom-color:var(--green)}
+.line-field .err{display:none;font-size:10.5px;color:#A33A2A;margin-top:6px;letter-spacing:.02em}
+.line-field.bad input{border-bottom-color:#A33A2A}
+.line-field.bad .err{display:block}
+.line-field .eye{position:absolute;right:-5px;top:calc(50% - 2px);transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;color:rgba(34,34,34,.34);border-radius:50%}
+.line-field .eye:hover{color:var(--green)}
+.line-field .eye[aria-pressed="true"]{color:var(--green)}
+.line-field .eye svg{width:19px;height:19px}
+.auto-row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:rgba(34,34,34,.6);margin:2px 0 0}
+.auto-row input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--green);padding:0;border:0}
+.auth2 .form .submit{justify-self:stretch;width:100%;margin-top:4px;border-radius:10px;padding:15px 18px;font-size:12px;letter-spacing:.1em;font-weight:600;text-align:center}
+.auth-links{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 0;font-size:11px;color:rgba(34,34,34,.5)}
+.auth-links button{padding:2px 0;border-bottom:1px solid rgba(34,34,34,.16);color:rgba(34,34,34,.62);transition:color .3s,border-color .3s}
+.auth-links button:hover{color:var(--green);border-bottom-color:rgba(13,68,26,.45)}
+.auth2 .social-row{display:flex;justify-content:center;position:relative;margin:0;min-height:48px}
+.round-google{position:relative;z-index:2;width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid rgba(34,34,34,.16);display:grid;place-items:center;transition:box-shadow .3s,border-color .3s}
+.round-google:hover{border-color:rgba(34,34,34,.32);box-shadow:0 4px 14px rgba(8,43,17,.12)}
+.round-google svg{width:20px;height:20px}
+.round-google.busy{opacity:.55}
+.gsi-slot{position:absolute;left:50%;top:0;margin-left:-24px;width:48px;height:48px;overflow:hidden;border-radius:50%;opacity:0;z-index:3;cursor:pointer}
+.gsi-slot[hidden]{display:none}
+.gsi-slot iframe{max-width:none}
+.auth2 .social-note{margin:14px 0 0;text-align:center;font-size:9.5px;line-height:1.75;color:rgba(34,34,34,.38)}
+
+/* ---------- 소셜 가입 추가정보 (로그인 모달과 같은 톤) ---------- */
+.sj2 .sj-brand{display:flex;align-items:center;gap:9px;margin:2px 0 14px}
+.sj2 .sj-brand img{width:32px;height:32px;border-radius:50%;display:block}
+.sj2 .sj-brand span{font-family:var(--serif);font-size:11.5px;letter-spacing:.26em;color:rgba(13,68,26,.68)}
+.sj2 .auth-lead{margin-bottom:14px}
+.sj2 .soc-account{margin:0 0 16px;border-radius:2px}
+.sj2 .mtype{margin:0 0 16px;gap:6px}
+.sj2 .mtype button{border-radius:2px;padding:13px 8px;background:#fff}
+.sj2 .mtype button[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+.box-field{position:relative;margin:0}
+.box-field label{display:block;font-size:11px;letter-spacing:.01em;color:rgba(34,34,34,.72);margin:0 0 7px}
+.box-field label .req{color:#3B7FD4;margin-left:3px;font-size:11px;vertical-align:1px}
+.box-field input{width:100%;border:1px solid rgba(34,34,34,.16);border-radius:2px;background:#fff;padding:13px 13px;font-family:inherit;font-size:14.5px;color:var(--char);transition:border-color .25s,background .25s;-webkit-appearance:none;appearance:none}
+.box-field input::placeholder{color:rgba(34,34,34,.32)}
+.box-field input:focus{outline:none;border-color:var(--green)}
+.box-field input[readonly]{background:#F3F1EC;color:rgba(34,34,34,.55)}
+.box-field .err{display:none;font-size:10.5px;color:#A33A2A;margin-top:6px;letter-spacing:.02em}
+.box-field.bad input{border-color:#A33A2A}
+.box-field.bad .err{display:block}
+.sj2 .form{gap:14px}
+.sj2 .form .submit{justify-self:stretch;width:100%;margin-top:8px;background:#2A2A28;border-color:#2A2A28;border-radius:2px;padding:17px 18px;font-size:12.5px;letter-spacing:.05em;font-weight:600}
+.sj2 .form .submit:hover{background:#111110}
+.sj2 .auth-fine{margin-top:14px}
+
+/* 프로필 사진 · 성별 · 주소 · 생년월일 */
+.av-row{display:flex;flex-direction:column;align-items:center;gap:7px;margin:2px 0 14px}
+.av{width:84px;height:84px;border-radius:50%;overflow:hidden;background:var(--cream2);border:1px solid rgba(34,34,34,.08);display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:rgba(13,68,26,.72);line-height:1}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.sm{width:46px;height:46px;font-size:16px}
+.av-btn{font-size:10.5px;letter-spacing:.01em;color:rgba(34,34,34,.55);padding-bottom:1px;border-bottom:1px solid rgba(34,34,34,.18);cursor:pointer}
+.av-btn:hover{color:var(--green);border-bottom-color:rgba(13,68,26,.45)}
+.radios{display:flex;align-items:center;gap:20px;padding:2px 0}
+.radios label{display:flex;align-items:center;gap:7px;font-size:12.5px;color:rgba(34,34,34,.74);cursor:pointer}
+.radios input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--green)}
+.opt{font-style:normal;font-size:10px;color:rgba(34,34,34,.4);margin-left:5px;letter-spacing:.02em}
+.birth-row{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:6px}
+.birth-row select{width:100%;border:1px solid rgba(34,34,34,.16);border-radius:2px;background:#fff;padding:13px 24px 13px 11px;font-family:inherit;font-size:14px;color:var(--char);-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23333' stroke-width='1.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:8px}
+.birth-row select:focus{outline:none;border-color:var(--green)}
+.address-row{display:grid;gap:6px}
+.address-row input{width:100%}
+.box-field .hint{display:block;font-size:10px;line-height:1.7;color:rgba(34,34,34,.4);margin-top:6px;word-break:keep-all}
+
 /* ---------- MY PAGE ---------- */
 .acc .who .mp{flex:none;font-size:8px;letter-spacing:.14em;color:var(--brown);opacity:.95;border-left:1px solid rgba(184,107,43,.4);padding-left:6px;margin-left:1px}
 .topbar.solid .acc .who .mp{color:var(--brown)}
 .my-sheet{max-width:620px}
+.my-sheet .form .submit{justify-self:stretch;width:100%;border-radius:2px;letter-spacing:.06em}
 .my-tabs{display:flex;border-bottom:1px solid var(--line);margin:0 0 22px}
 .my-tabs button{flex:1;padding:11px 4px;font-size:10px;letter-spacing:.12em;color:rgba(34,34,34,.45);border-bottom:2px solid transparent;margin-bottom:-1px;text-align:center;transition:color .3s,border-color .3s}
 .my-tabs button[aria-selected="true"]{color:var(--green);border-bottom-color:var(--green)}
@@ -710,7 +802,8 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .adm-toggle button[aria-pressed="true"]{background:var(--green);color:var(--cream)}
 .adm-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:4px}
 .adm-mem{border:1px solid var(--line-soft);padding:12px 13px;display:grid;gap:8px;margin-bottom:8px}
-.adm-mem .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.adm-mem .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.adm-mem .top .av{flex:none;margin-right:2px}
 .adm-mem .nm{font-family:var(--serif);font-size:14px;line-height:1.5}
 .adm-mem .tags{display:flex;gap:4px;flex-wrap:wrap}
 .adm-tag{font-size:7.5px;letter-spacing:.1em;padding:2px 5px;border:1px solid currentColor;color:rgba(34,34,34,.45)}
@@ -1492,7 +1585,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   </div>
 </div>
 
-<!-- auth modal (로그인 · 회원가입) -->
+<!-- auth modal (로그인 · 회원가입 · 1초 로그인) -->
 <div class="modal" id="auth" hidden role="dialog" aria-modal="true" aria-labelledby="auth-h-login">
   <div class="bd" data-close="auth"></div>
   <div class="sheet auth-sheet" role="document">
@@ -1500,84 +1593,147 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       <span>EARLY COFFEE LAB · MEMBERS</span>
       <button class="sheet-x" type="button" data-close="auth" aria-label="닫기">×</button>
     </div>
-    <div class="auth-body">
-      <div class="social-row" id="social-row">
-        <button class="social-btn kakao" type="button" id="soc-kakao" data-soc="kakao"><span class="mk">K</span>카카오로 시작하기</button>
-        <button class="social-btn google" type="button" id="soc-google" data-soc="google"><span class="mk">G</span>구글로 시작하기</button>
-        <div class="gsi-slot" id="gsi-slot" hidden></div>
+    <div class="auth-body auth2">
+      <div class="auth-brand">
+        <img src="assets/emblem.png" alt="얼리 커피랩" width="56" height="56">
+        <p class="wm">EARLY</p>
+        <p class="ws">COFFEE LAB</p>
       </div>
-      <p class="social-note">카카오·구글 계정으로 가입하면 따로 비밀번호를 정하지 않아도 됩니다. 처음 오신 분은 회원 유형과 연락처만 확인하고 바로 시작합니다. 구글 로그인 창이 열리지 않는 브라우저에서는 이메일로 로그인해 주세요.</p>
-      <div class="soc-or"><span>또는 이메일로</span></div>
-      <div class="auth-tabs" role="tablist" aria-label="로그인 또는 회원가입">
-        <button type="button" role="tab" id="tab-login" aria-selected="true">로그인</button>
+      <h3 class="auth-title" id="auth-h-login">로그인</h3>
+      <p class="auth-lead" id="auth-lead">아이디와 비밀번호 입력하기 귀찮으시죠?<br>1초 회원가입으로 입력없이 간편하게 로그인 하세요.</p>
+      <button class="kakao-cta" type="button" id="soc-kakao" data-soc="kakao">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 2.9 6.1 2.9 10c0 2.5 1.6 4.7 4.1 5.9l-1 3.7c-.1.4.3.7.7.5l4.3-2.9c.3 0 .6.1 1 .1 5.2 0 9.2-3.1 9.2-7.3S17.2 3 12 3z"/></svg>
+        카카오 1초 로그인/회원가입
+      </button>
+      <p class="kakao-hint">1초만에 간편하게 시작하세요</p>
+      <svg class="auth-art" viewBox="0 0 320 88" aria-hidden="true">
+        <circle cx="62" cy="27" r="11" fill="#B86B2B" fill-opacity=".14"/>
+        <circle cx="62" cy="27" r="11" fill="none" stroke="#B86B2B" stroke-width="1.1" stroke-opacity=".55"/>
+        <g stroke="#B86B2B" stroke-width="1.1" stroke-opacity=".45" stroke-linecap="round">
+          <path d="M62 9V3M62 45v6M44 27h-6M80 27h6M49 14l-4-4M75 40l4 4M75 14l4-4M49 40l-4 4"/>
+        </g>
+        <path d="M256 16a9.5 9.5 0 1 0 10 13 11 11 0 0 1-10-13z" fill="none" stroke="#0D441A" stroke-width="1.1" stroke-opacity=".38"/>
+        <g fill="none" stroke="#0D441A" stroke-width="1.2" stroke-opacity=".32" stroke-linejoin="round">
+          <path d="M14 72l40-26 31 20 20-12 34 18"/>
+          <path d="M192 72l28-18 22 14 26-16 32 20"/>
+          <path d="M4 78h312" stroke-opacity=".45"/>
+        </g>
+        <g fill="none" stroke="#0D441A" stroke-width="1.4" stroke-opacity=".5" stroke-linecap="round">
+          <path d="M153 78V45a8 8 0 0 1 16 0v33"/>
+          <path d="M153 63h-6a6 6 0 0 1-6-6v-6"/>
+          <path d="M169 57h6a6 6 0 0 0 6-6v-4"/>
+        </g>
+      </svg>
+      <div class="auth-or"><span>또는</span></div>
+      <div class="auth-switch" role="tablist" aria-label="로그인 또는 회원가입">
+        <button type="button" role="tab" id="tab-login" aria-selected="true">기존 회원 로그인</button>
         <button type="button" role="tab" id="tab-join" aria-selected="false">회원가입</button>
       </div>
 
       <form class="form" id="login-form" novalidate>
-        <h3 class="auth-h" id="auth-h-login">회원 로그인</h3>
-        <p class="auth-sub">가입하신 이메일과 비밀번호를 입력해 주세요. 사업자 회원으로 로그인하면 도매 공급가 표가 열립니다.</p>
         <p class="auth-note" id="login-note"></p>
-        <div class="field" id="lf-email">
-          <label for="l-email">이메일 <span class="req">*</span></label>
-          <input id="l-email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="name@example.com">
+        <div class="line-field" id="lf-email">
+          <input id="l-email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="이메일" aria-label="이메일">
           <span class="err">이메일을 확인해 주세요.</span>
         </div>
-        <div class="field" id="lf-pw">
-          <label for="l-pw">비밀번호 <span class="req">*</span></label>
-          <input id="l-pw" name="password" type="password" autocomplete="current-password" placeholder="6자 이상">
+        <div class="line-field" id="lf-pw">
+          <input id="l-pw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호">
+          <button class="eye" type="button" id="l-pw-eye" aria-label="비밀번호 보기" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          </button>
           <span class="err">비밀번호를 입력해 주세요.</span>
         </div>
-        <button class="submit" type="submit">로그인</button>
-        <p class="auth-fine">아직 계정이 없으시면 <button type="button" class="linkish" data-tab="join">회원가입</button>에서 만들 수 있습니다.</p>
-        <p class="auth-fine">얼리 커피랩 사장님이신가요? <button type="button" class="linkish" data-admin-open>관리자 로그인</button></p>
+        <label class="auto-row"><input type="checkbox" id="l-auto" checked><span>자동 로그인</span></label>
+        <button class="submit" type="submit">기존 회원 로그인</button>
+        <div class="auth-links">
+          <button type="button" data-admin-open>관리자 로그인</button>
+          <button type="button" data-tab="join">가입하기</button>
+        </div>
       </form>
 
       <form class="form" id="join-form" hidden novalidate>
-        <h3 class="auth-h">회원가입</h3>
-        <p class="auth-sub">일반회원은 커뮤니티 글쓰기와 소식을, 사업자회원은 도매 공급가 표와 맞춤 원두 상담까지 이용하실 수 있습니다.</p>
+        <p class="auth-note" id="join-note"></p>
+        <div class="av-row">
+          <span class="av" id="j-av"></span>
+          <label class="av-btn">사진 넣기<input type="file" id="j-av-file" accept="image/*" hidden></label>
+        </div>
+        <div class="box-field" id="jf-email">
+          <label for="j-email">이메일<span class="req">•</span></label>
+          <input id="j-email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="name@example.com">
+          <span class="err">이메일을 확인해 주세요.</span>
+        </div>
+        <div class="box-field" id="jf-pw">
+          <label for="j-pw">비밀번호<span class="req">•</span></label>
+          <input id="j-pw" name="password" type="password" autocomplete="new-password" placeholder="6자 이상">
+          <span class="err">비밀번호는 6자 이상이어야 합니다.</span>
+        </div>
         <div class="mtype" role="group" aria-label="회원 유형">
           <button type="button" data-mtype="general" aria-pressed="true">일반회원<small>커뮤니티 · 소식</small></button>
           <button type="button" data-mtype="business" aria-pressed="false">사업자회원<small>도매가 · 납품 상담</small></button>
         </div>
-        <p class="auth-note" id="join-note"></p>
-        <div class="field" id="jf-name">
-          <label for="j-name">이름 / 닉네임 <span class="req">*</span></label>
+        <div class="box-field" id="jf-name">
+          <label for="j-name">이름 / 닉네임<span class="req">•</span></label>
           <input id="j-name" name="name" type="text" autocomplete="nickname" placeholder="예) 홍길동">
           <span class="err">이름을 적어주세요.</span>
         </div>
-        <div class="field" id="jf-bizname" hidden>
-          <label for="j-bizname">상호명 <span class="req">*</span></label>
+        <div class="box-field" id="jf-bizname" hidden>
+          <label for="j-bizname">상호명<span class="req">•</span></label>
           <input id="j-bizname" name="bizName" type="text" autocomplete="organization" placeholder="예) 카페 ○○">
           <span class="err">상호명을 적어주세요.</span>
         </div>
-        <div class="field" id="jf-bizno" hidden>
-          <label for="j-bizno">사업자등록번호 <span class="req">*</span></label>
+        <div class="box-field" id="jf-bizno" hidden>
+          <label for="j-bizno">사업자등록번호<span class="req">•</span></label>
           <input id="j-bizno" name="bizNo" type="text" inputmode="numeric" autocomplete="off" placeholder="000-00-00000">
           <span class="err">사업자등록번호 10자리를 확인해 주세요.</span>
         </div>
-        <div class="field" id="jf-manager" hidden>
-          <label for="j-manager">담당자 성함 <span class="req">*</span></label>
+        <div class="box-field" id="jf-manager" hidden>
+          <label for="j-manager">담당자 성함<span class="req">•</span></label>
           <input id="j-manager" name="manager" type="text" autocomplete="name" placeholder="예) 김사장">
           <span class="err">담당자 성함을 적어주세요.</span>
         </div>
-        <div class="field" id="jf-phone">
-          <label for="j-phone">연락처 <span class="req">*</span></label>
+        <div class="box-field" id="jf-gender">
+          <label>성별<em class="opt">선택</em></label>
+          <div class="radios">
+            <label><input type="radio" name="j-gender" value="male">남자</label>
+            <label><input type="radio" name="j-gender" value="female">여자</label>
+          </div>
+        </div>
+        <div class="box-field" id="jf-phone">
+          <label for="j-phone">연락처<span class="req">•</span></label>
           <input id="j-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
           <span class="err">연락 가능한 번호를 적어주세요.</span>
         </div>
-        <div class="field" id="jf-email">
-          <label for="j-email">이메일 (아이디) <span class="req">*</span></label>
-          <input id="j-email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="name@example.com">
-          <span class="err">이메일을 확인해 주세요.</span>
+        <div class="box-field" id="jf-address">
+          <label for="j-address">주소<em class="opt">선택</em></label>
+          <div class="address-row">
+            <input id="j-address" name="address" type="text" autocomplete="street-address" placeholder="기본 주소 (예: 경기도 김포시 구래동 6892-6)">
+            <input id="j-address2" name="addressDetail" type="text" autocomplete="address-line2" placeholder="상세 주소 (예: 1층 전체호)">
+          </div>
         </div>
-        <div class="field" id="jf-pw">
-          <label for="j-pw">비밀번호 <span class="req">*</span></label>
-          <input id="j-pw" name="password" type="password" autocomplete="new-password" placeholder="6자 이상">
-          <span class="err">비밀번호는 6자 이상이어야 합니다.</span>
+        <div class="box-field" id="jf-birth">
+          <label>생년월일<em class="opt">선택</em></label>
+          <div class="birth-row">
+            <select id="j-birth-y" aria-label="태어난 해"></select>
+            <select id="j-birth-m" aria-label="태어난 달"></select>
+            <select id="j-birth-d" aria-label="태어난 날"></select>
+          </div>
         </div>
-        <button class="submit" type="submit">가입하고 시작하기</button>
+        <div class="box-field" id="jf-referrer">
+          <label for="j-referrer">추천인<em class="opt">선택</em></label>
+          <input id="j-referrer" name="referrer" type="text" autocomplete="off" placeholder="추천인 코드 또는 아이디">
+        </div>
+        <button class="submit" type="submit" id="j-submit">가입하기</button>
         <p class="auth-fine">가입하면 바로 로그인됩니다. 사업자등록번호는 납품 상담 확인에만 쓰고 게시판에는 표시하지 않습니다.</p>
       </form>
+
+      <div class="auth-or"><span>또는</span></div>
+      <div class="social-row" id="social-row">
+        <button class="round-google" type="button" id="soc-google" data-soc="google" aria-label="구글로 로그인 또는 회원가입">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        </button>
+        <div class="gsi-slot" id="gsi-slot" hidden></div>
+      </div>
+      <p class="social-note">구글 계정으로도 1초 만에 시작할 수 있습니다. 연락처와 사업자 정보는 MY PAGE에서 언제든 채울 수 있습니다.</p>
     </div>
   </div>
 </div>
@@ -1679,34 +1835,64 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       <div class="my-pane" id="mp-info">
         <p class="auth-note" id="mp-note"></p>
         <form class="form" id="mp-form" novalidate>
-          <div class="field" id="mpf-email">
+          <div class="av-row">
+            <span class="av" id="mp-av"></span>
+            <label class="av-btn">사진 바꾸기<input type="file" id="mp-av-file" accept="image/*" hidden></label>
+          </div>
+          <div class="box-field" id="mpf-email">
             <label for="mp-email">이메일 (아이디)</label>
             <input id="mp-email" type="email" readonly autocomplete="username">
           </div>
-          <div class="field" id="mpf-name">
-            <label for="mp-name">이름 / 닉네임 <span class="req">*</span></label>
+          <div class="box-field" id="mpf-name">
+            <label for="mp-name">이름 / 닉네임 <span class="req">•</span></label>
             <input id="mp-name" type="text" autocomplete="nickname" placeholder="예) 홍길동">
             <span class="err">이름을 적어주세요.</span>
           </div>
-          <div class="field" id="mpf-bizname" hidden>
-            <label for="mp-bizName">상호명 <span class="req">*</span></label>
+          <div class="box-field" id="mpf-bizname" hidden>
+            <label for="mp-bizName">상호명 <span class="req">•</span></label>
             <input id="mp-bizName" type="text" autocomplete="organization" placeholder="예) 카페 ○○">
             <span class="err">상호명을 적어주세요.</span>
           </div>
-          <div class="field" id="mpf-bizno" hidden>
-            <label for="mp-bizNo">사업자등록번호 <span class="req">*</span></label>
+          <div class="box-field" id="mpf-bizno" hidden>
+            <label for="mp-bizNo">사업자등록번호 <span class="req">•</span></label>
             <input id="mp-bizNo" type="text" inputmode="numeric" autocomplete="off" placeholder="000-00-00000">
             <span class="err">사업자등록번호 10자리를 확인해 주세요.</span>
           </div>
-          <div class="field" id="mpf-manager" hidden>
-            <label for="mp-manager">담당자 성함 <span class="req">*</span></label>
+          <div class="box-field" id="mpf-manager" hidden>
+            <label for="mp-manager">담당자 성함 <span class="req">•</span></label>
             <input id="mp-manager" type="text" autocomplete="name" placeholder="예) 김사장">
             <span class="err">담당자 성함을 적어주세요.</span>
           </div>
-          <div class="field" id="mpf-phone">
-            <label for="mp-phone">연락처 <span class="req">*</span></label>
+          <div class="box-field" id="mpf-phone">
+            <label for="mp-phone">연락처 <span class="req">•</span></label>
             <input id="mp-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
             <span class="err">연락 가능한 번호를 적어주세요.</span>
+          </div>
+          <div class="box-field" id="mpf-gender">
+            <label>성별<em class="opt">선택</em></label>
+            <div class="radios">
+              <label><input type="radio" name="mp-gender" value="male">남자</label>
+              <label><input type="radio" name="mp-gender" value="female">여자</label>
+            </div>
+          </div>
+          <div class="box-field" id="mpf-address">
+            <label for="mp-address">주소<em class="opt">선택</em></label>
+            <div class="address-row">
+              <input id="mp-address" type="text" autocomplete="street-address" placeholder="기본 주소">
+              <input id="mp-address2" type="text" autocomplete="address-line2" placeholder="상세 주소">
+            </div>
+          </div>
+          <div class="box-field" id="mpf-birth">
+            <label>생년월일<em class="opt">선택</em></label>
+            <div class="birth-row">
+              <select id="mp-birth-y" aria-label="태어난 해"></select>
+              <select id="mp-birth-m" aria-label="태어난 달"></select>
+              <select id="mp-birth-d" aria-label="태어난 날"></select>
+            </div>
+          </div>
+          <div class="box-field" id="mpf-referrer">
+            <label for="mp-referrer">추천인<em class="opt">선택</em></label>
+            <input id="mp-referrer" type="text" autocomplete="off" placeholder="추천인 코드 또는 아이디">
           </div>
           <button class="submit" type="submit" id="mp-save">내 정보 저장</button>
         </form>
@@ -1782,7 +1968,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   </div>
 </div>
 
-<!-- social join (소셜 가입 추가정보) -->
+<!-- social join (소셜 가입 추가정보 · 로그인 모달과 같은 톤) -->
 <div class="modal" id="socjoin" hidden role="dialog" aria-modal="true" aria-labelledby="sj-h">
   <div class="bd" data-close="socjoin"></div>
   <div class="sheet auth-sheet" role="document">
@@ -1790,47 +1976,81 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       <span>EARLY COFFEE LAB · SOCIAL JOIN</span>
       <button class="sheet-x" type="button" data-close="socjoin" aria-label="닫기">×</button>
     </div>
-    <div class="auth-body">
-      <h3 class="auth-h" id="sj-h">가입 마무리</h3>
-      <p class="auth-sub">소셜 계정 확인이 끝났습니다. 얼리 커피랩에서 쓸 회원 유형과 연락처만 확인해 주세요.</p>
+    <div class="auth-body sj2">
+      <div class="sj-brand">
+        <img src="assets/emblem.png" alt="" width="34" height="34">
+        <span>EARLY COFFEE LAB</span>
+      </div>
+      <h3 class="auth-title" id="sj-h">회원가입</h3>
+      <p class="auth-lead" id="sj-sub">소셜 계정으로 확인되었습니다. 회원 유형과 연락처를 확인하고 가입하기를 눌러 주세요.</p>
       <div class="soc-account" id="sj-account"></div>
       <p class="auth-note" id="sj-note"></p>
-      <div class="mtype" role="group" aria-label="회원 유형">
+      <div class="mtype" id="sj-mtype" role="group" aria-label="회원 유형">
         <button type="button" data-sjmtype="general" aria-pressed="true">일반회원<small>커뮤니티 · 소식</small></button>
         <button type="button" data-sjmtype="business" aria-pressed="false">사업자회원<small>도매가 · 납품 상담</small></button>
       </div>
       <form class="form" id="socjoin-form" novalidate>
-        <div class="field" id="sjf-email" hidden>
-          <label for="sj-email">이메일 <span class="req">*</span></label>
+        <div class="av-row">
+          <span class="av" id="sj-av"></span>
+          <label class="av-btn">사진 바꾸기<input type="file" id="sj-av-file" accept="image/*" hidden></label>
+        </div>
+        <div class="box-field" id="sjf-email">
+          <label for="sj-email">이메일<span class="req">•</span></label>
           <input id="sj-email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com">
           <span class="err">이메일 주소를 확인해 주세요.</span>
         </div>
-        <div class="field" id="sjf-name">
-          <label for="sj-name">이름 / 닉네임 <span class="req">*</span></label>
+        <div class="box-field" id="sjf-name">
+          <label for="sj-name">이름 / 닉네임<span class="req">•</span></label>
           <input id="sj-name" type="text" autocomplete="nickname" placeholder="예) 홍길동">
           <span class="err">이름을 적어주세요.</span>
         </div>
-        <div class="field" id="sjf-bizname" hidden>
-          <label for="sj-bizname">상호명 <span class="req">*</span></label>
+        <div class="box-field" id="sjf-bizname" hidden>
+          <label for="sj-bizname">상호명<span class="req">•</span></label>
           <input id="sj-bizname" type="text" autocomplete="organization" placeholder="예) 카페 ○○">
           <span class="err">상호명을 적어주세요.</span>
         </div>
-        <div class="field" id="sjf-bizno" hidden>
-          <label for="sj-bizno">사업자등록번호 <span class="req">*</span></label>
+        <div class="box-field" id="sjf-bizno" hidden>
+          <label for="sj-bizno">사업자등록번호<span class="req">•</span></label>
           <input id="sj-bizno" type="text" inputmode="numeric" autocomplete="off" placeholder="000-00-00000">
           <span class="err">사업자등록번호 10자리를 확인해 주세요.</span>
         </div>
-        <div class="field" id="sjf-manager" hidden>
-          <label for="sj-manager">담당자 성함 <span class="req">*</span></label>
+        <div class="box-field" id="sjf-manager" hidden>
+          <label for="sj-manager">담당자 성함<span class="req">•</span></label>
           <input id="sj-manager" type="text" autocomplete="name" placeholder="예) 김사장">
           <span class="err">담당자 성함을 적어주세요.</span>
         </div>
-        <div class="field" id="sjf-phone">
-          <label for="sj-phone">연락처 <span class="req">*</span></label>
+        <div class="box-field" id="sjf-gender">
+          <label>성별<em class="opt">선택</em></label>
+          <div class="radios">
+            <label><input type="radio" name="sj-gender" value="male">남자</label>
+            <label><input type="radio" name="sj-gender" value="female">여자</label>
+          </div>
+        </div>
+        <div class="box-field" id="sjf-phone">
+          <label for="sj-phone">연락처<span class="req">•</span></label>
           <input id="sj-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
           <span class="err">연락 가능한 번호를 적어주세요.</span>
         </div>
-        <button class="submit" type="submit" id="sj-submit">가입하고 시작하기</button>
+        <div class="box-field" id="sjf-address">
+          <label for="sj-address">주소<em class="opt">선택</em></label>
+          <div class="address-row">
+            <input id="sj-address" type="text" autocomplete="street-address" placeholder="기본 주소 (예: 경기도 김포시 구래동 6892-6)">
+            <input id="sj-address2" type="text" autocomplete="address-line2" placeholder="상세 주소 (예: 1층 전체호)">
+          </div>
+        </div>
+        <div class="box-field" id="sjf-birth">
+          <label>생년월일<em class="opt">선택</em></label>
+          <div class="birth-row">
+            <select id="sj-birth-y" aria-label="태어난 해"></select>
+            <select id="sj-birth-m" aria-label="태어난 달"></select>
+            <select id="sj-birth-d" aria-label="태어난 날"></select>
+          </div>
+        </div>
+        <div class="box-field" id="sjf-referrer">
+          <label for="sj-referrer">추천인<em class="opt">선택</em></label>
+          <input id="sj-referrer" type="text" autocomplete="off" placeholder="추천인 코드 또는 아이디">
+        </div>
+        <button class="submit" type="submit" id="sj-submit">가입하기</button>
         <p class="auth-fine">소셜 계정의 이메일로 가입됩니다. 카카오에서 이메일을 받지 못하면 적어 주신 이메일로 가입합니다. 사업자등록번호는 납품 상담 확인에만 쓰고 게시판에는 표시하지 않습니다.</p>
       </form>
     </div>
@@ -1930,6 +2150,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   var $=function(s,c){return (c||document).querySelector(s);};
   var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
   var KEY='ecl.session';
+  var KEY_S='ecl.session.tab';   /* 자동 로그인을 끈 경우 이번 탭에만 두는 자리 */
   var CATS={notice:{label:'공지',cls:'notice'},roast:{label:'로스팅 노트',cls:'roast'},review:{label:'사업자 문의·후기',cls:'review'}};
   var SAMPLE_URL='https://smartstore.naver.com/early-/products/12629408630';
 
@@ -1946,13 +2167,102 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   var S={member:null,token:null,posts:[],filter:'all',net:null,mtype:'general',editId:null,editPw:'',viewing:null,wholesale:null,pwWhat:null,
          admin:null,admTab:'coffee',admData:null,admEditing:null,admPost:null,admPendingImg:null,admFeat:false,admPartner:null,
          mpTab:'info',mpProfile:null,mpPosts:null,mpNote:'',mpLoaded:false,
-         sjType:'general',sjProfile:null,socToken:''};
+         sjType:'general',sjProfile:null,socToken:'',autoLogin:true,
+         joinAvatar:'',sjAvatar:'',mpAvatar:''};
 
   /* ---------- 작은 도우미 ---------- */
   function el(tag,cls,text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
   function won(n){ return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'원'; }
   function digits(v){ return (v||'').replace(/\D/g,''); }
   function isEmail(v){ return /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(v||''); }
+  /* ---------- 프로필 사진 · 생년월일 · 성별 ---------- */
+  function fillSelect(id,list,ph){
+    var sel=$('#'+id); if(!sel) return;
+    sel.innerHTML='';
+    var first=document.createElement('option'); first.value=''; first.textContent=ph; sel.appendChild(first);
+    list.forEach(function(v){
+      var o=document.createElement('option'); o.value=String(v); o.textContent=String(v); sel.appendChild(o);
+    });
+  }
+  function initBirth(yId,mId,dId){
+    var now=new Date().getFullYear(), ys=[], ms=[], ds=[];
+    for(var y=now;y>=1920;y--) ys.push(y);
+    for(var m=1;m<=12;m++) ms.push(m);
+    for(var d=1;d<=31;d++) ds.push(d);
+    fillSelect(yId,ys,'연'); fillSelect(mId,ms,'월'); fillSelect(dId,ds,'일');
+  }
+  function birthOf(yId,mId,dId){
+    var y=$('#'+yId), m=$('#'+mId), d=$('#'+dId);
+    var yv=y?String(y.value||''):'', mv=m?String(m.value||''):'', dv=d?String(d.value||''):'';
+    if(!yv||!mv||!dv) return '';
+    return yv+'-'+('0'+mv).slice(-2)+'-'+('0'+dv).slice(-2);
+  }
+  function setBirth(yId,mId,dId,iso){
+    var p=String(iso||'').split('-');
+    var y=$('#'+yId), m=$('#'+mId), d=$('#'+dId);
+    if(y) y.value=p[0]||'';
+    if(m) m.value=p[1]?String(Number(p[1])):'';
+    if(d) d.value=p[2]?String(Number(p[2])):'';
+  }
+  function birthInvalid(yId,mId,dId){
+    var y=$('#'+yId), m=$('#'+mId), d=$('#'+dId);
+    var yv=y?String(y.value||''):'', mv=m?String(m.value||''):'', dv=d?String(d.value||''):'';
+    if(!(yv||mv||dv)) return false;
+    if(!(yv&&mv&&dv)) return true;
+    var dt=new Date(Number(yv),Number(mv)-1,Number(dv));
+    return !(dt.getFullYear()===Number(yv)&&dt.getMonth()===Number(mv)-1&&dt.getDate()===Number(dv));
+  }
+  function paintAvatar(id,url,name){
+    var box=$('#'+id); if(!box) return;
+    box.innerHTML='';
+    if(url){ var im=document.createElement('img'); im.src=url; im.alt='프로필 사진'; box.appendChild(im); return; }
+    box.appendChild(document.createTextNode(String(name||'').trim().slice(0,1)||'☕'));
+  }
+  function radiosOf(name){ return $$('input[name="'+name+'"]'); }
+  function genderOf(name){
+    var out='';
+    radiosOf(name).forEach(function(r){ if(r.checked) out=r.value||''; });
+    return out;
+  }
+  function setGender(name,val){
+    radiosOf(name).forEach(function(r){ r.checked=!!val&&r.value===val; });
+  }
+  /* 올린 사진은 180px 정사각형으로 줄여 data URL 로 둔다(서버·DB에 작게 들어간다) */
+  function readAvatar(file,cb){
+    if(!file) return;
+    if(file.size && file.size>6*1024*1024){ cb('','사진은 6MB 이하만 올릴 수 있습니다.'); return; }
+    var fr=new FileReader();
+    fr.onload=function(){
+      var src=String(fr.result||'');
+      try{
+        var img=new Image();
+        img.onload=function(){
+          try{
+            var n=180, cv=document.createElement('canvas'); cv.width=n; cv.height=n;
+            var cx=cv.getContext('2d');
+            var side=Math.min(img.width||n,img.height||n);
+            cx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,n,n);
+            cb(cv.toDataURL('image/jpeg',0.82),'');
+          }catch(e){ cb(src,''); }
+        };
+        img.onerror=function(){ cb(src,''); };
+        img.src=src;
+      }catch(e){ cb(src,''); }
+    };
+    fr.readAsDataURL(file);
+  }
+  function wireAvatar(fileId,avId,setter,getName){
+    var inp=$('#'+fileId); if(!inp) return;
+    inp.addEventListener('change',function(){
+      var f=this.files&&this.files[0];
+      readAvatar(f,function(url,msg){
+        if(msg){ toast(msg); return; }
+        setter(url);
+        paintAvatar(avId,url,getName?getName():'');
+      });
+      try{ this.value=''; }catch(e){}
+    });
+  }
   function fmtDate(iso){
     if(!iso) return '';
     var d=new Date(iso); if(isNaN(d.getTime())) return '';
@@ -2006,7 +2316,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(path==='api/me') return ['rpc_me',{p_token:T}];
     if(path==='api/member/profile') return ['rpc_member_profile',{p_token:T}];
     if(path==='api/member/update') return ['rpc_member_update',{p_token:T,p_type:p.memberType||'',
-      p_name:p.name||'',p_phone:p.phone||'',p_biz_name:p.bizName||'',p_biz_no:p.bizNo||'',p_manager:p.manager||''}];
+      p_name:p.name||'',p_phone:p.phone||'',p_biz_name:p.bizName||'',p_biz_no:p.bizNo||'',p_manager:p.manager||'',
+      p_gender:p.gender||'',p_address:p.address||'',p_address_detail:p.addressDetail||'',
+      p_birth_date:p.birthDate||'',p_referrer:p.referrer||'',p_avatar_url:p.avatarUrl||''}];
     if(path==='api/member/password') return ['rpc_member_password',{p_token:T,p_current:p.current||'',p_next:p.next||''}];
     if(path==='api/member/posts') return ['rpc_member_my_posts',{p_token:T}];
     if(path==='api/member/withdraw') return ['rpc_member_withdraw',{p_token:T,p_password:p.password||''}];
@@ -2014,7 +2326,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(path==='api/login') return ['rpc_login',{p_email:p.email||'',p_password:p.password||''}];
     if(path==='api/register') return ['rpc_register',{p_type:p.memberType||'general',p_email:p.email||'',
       p_password:p.password||'',p_phone:p.phone||'',p_name:p.name||'',p_biz_name:p.bizName||'',
-      p_biz_no:p.bizNo||'',p_manager:p.manager||''}];
+      p_biz_no:p.bizNo||'',p_manager:p.manager||'',p_gender:p.gender||'',p_address:p.address||'',
+      p_address_detail:p.addressDetail||'',p_birth_date:p.birthDate||'',p_referrer:p.referrer||'',
+      p_avatar_url:p.avatarUrl||''}];
     if(path==='api/posts') return ['rpc_post_create',{p_token:T,p_title:p.title||'',p_cat:p.cat||'',
       p_body:p.body||'',p_author:p.author||'',p_password:p.password||''}];
     if(path==='api/posts/check') return ['rpc_post_check',{p_id:p.id||'',p_password:p.password||''}];
@@ -2238,7 +2552,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   /* ---------- 세션 ---------- */
   function restore(){
     try{
-      var raw=localStorage.getItem(KEY);
+      var raw=localStorage.getItem(KEY)||sessionStorage.getItem(KEY_S);
       if(raw){
         var o=JSON.parse(raw);
         if(o && o.token && o.member && o.member.display){ S.token=o.token; S.member=o.member; }
@@ -2250,10 +2564,13 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       if(at) S.admin=at;
     }catch(e){}
   }
+  /* 자동 로그인을 켜면 이 브라우저(localStorage)에, 끄면 이번 세션(sessionStorage)에만 남긴다. */
   function persist(){
     try{
-      if(S.token && S.member) localStorage.setItem(KEY,JSON.stringify({token:S.token,member:S.member}));
-      else localStorage.removeItem(KEY);
+      var raw=(S.token&&S.member)?JSON.stringify({token:S.token,member:S.member}):'';
+      var keep=S.autoLogin!==false;
+      if(raw && keep) localStorage.setItem(KEY,raw); else localStorage.removeItem(KEY);
+      if(raw && !keep) sessionStorage.setItem(KEY_S,raw); else sessionStorage.removeItem(KEY_S);
     }catch(e){}
   }
   function logout(){
@@ -2495,11 +2812,20 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   }
 
   /* ---------- 가입 / 로그인 ---------- */
+  var AUTH_COPY={
+    login:{t:'로그인',l:'아이디와 비밀번호 입력하기 귀찮으시죠?<br>1초 회원가입으로 입력없이 간편하게 로그인 하세요.'},
+    join:{t:'회원가입',l:'일반회원은 커뮤니티와 소식을, 사업자회원은 도매 공급가와 맞춤 원두 상담까지.<br>아래에서 회원 유형을 고르고 시작하세요.'}
+  };
   function setTab(t){
+    t=(t==='join')?'join':'login';
+    var c=AUTH_COPY[t];
     $('#tab-login').setAttribute('aria-selected',t==='login'?'true':'false');
     $('#tab-join').setAttribute('aria-selected',t==='join'?'true':'false');
     $('#login-form').hidden=t!=='login';
     $('#join-form').hidden=t!=='join';
+    var ti=$('#auth-h-login'), ld=$('#auth-lead');
+    if(ti) ti.textContent=c.t;
+    if(ld) ld.innerHTML=c.l;
   }
   function setMType(t){
     S.mtype=(t==='business'?'business':'general');
@@ -2512,6 +2838,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     setTab(tab==='join'?'join':'login');
     setMType(mtype||'general');
     noteIn('login-note',''); noteIn('join-note','');
+    var au=$('#l-auto'); if(au) S.autoLogin=(au.checked!==false);
     openM('auth');
     setTimeout(function(){
       var f=(tab==='join')?$('#j-name'):$('#l-email');
@@ -2569,6 +2896,13 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     $('#mp-bizNo').value=bizNoFmt(p.bizNo||'');
     $('#mp-manager').value=p.manager||'';
     $('#mp-phone').value=p.phone||'';
+    S.mpAvatar=p.avatarUrl||'';
+    paintAvatar('mp-av',S.mpAvatar,p.display||p.name||'');
+    setGender('mp-gender',p.gender||'');
+    $('#mp-address').value=p.address||'';
+    $('#mp-address2').value=p.addressDetail||'';
+    setBirth('mp-birth-y','mp-birth-m','mp-birth-d',p.birthDate||'');
+    $('#mp-referrer').value=p.referrer||'';
     var biz=(type==='business');
     $('#mpf-name').hidden=biz; $('#mpf-bizname').hidden=!biz;
     $('#mpf-bizno').hidden=!biz; $('#mpf-manager').hidden=!biz;
@@ -2633,7 +2967,11 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   $('#mp-form').addEventListener('submit',function(e){
     e.preventDefault();
     var p=S.mpProfile||{}, type=p.type||(S.member&&S.member.type)||'general', ok=true;
-    var body={phone:$('#mp-phone').value.trim()};
+    var body={phone:$('#mp-phone').value.trim(),
+      gender:genderOf('mp-gender'),
+      address:$('#mp-address').value.trim(), addressDetail:$('#mp-address2').value.trim(),
+      birthDate:birthOf('mp-birth-y','mp-birth-m','mp-birth-d'),
+      referrer:$('#mp-referrer').value.trim(), avatarUrl:S.mpAvatar||''};
     if(type==='business'){
       body.bizName=$('#mp-bizName').value.trim();
       body.bizNo=$('#mp-bizNo').value;
@@ -2646,6 +2984,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       if(!body.name){ bad('mpf-name',true); ok=false; } else bad('mpf-name',false);
     }
     if(digits(body.phone).length<8){ bad('mpf-phone',true); ok=false; } else bad('mpf-phone',false);
+    if(birthInvalid('mp-birth-y','mp-birth-m','mp-birth-d')){ noteIn('mp-note','생년월일을 다시 골라 주세요.'); ok=false; }
     if(!ok) return;
     var btn=$('#mp-save'); setBusy(btn,true,'저장 중…');
     api('api/member/update',body).then(function(j){
@@ -2833,13 +3172,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     (document.head||document.body).appendChild(s);
   }
   function gsiButtonWidth(){
-    return Math.min(400,Math.max(240,Math.round((window.innerWidth||460)-56)));
+    return 240;
   }
   function gsiShow(){
     var box=$('#gsi-slot'); if(!box) return false;
     box.hidden=false;
     var row=$('#social-row'); if(row) row.classList.add('gsi');
-    var custom=$('#soc-google'); if(custom) custom.hidden=true;
     return true;
   }
   function gsiHide(){
@@ -2883,9 +3221,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   function googleStart(){
     if(gsi.ready) return;
     var btn=$('#soc-google');
-    setBusy(btn,true,'여는 중…');
+    if(btn) btn.classList.add('busy');
     gsiPrepare(function(ok){
-      setBusy(btn,false);
+      if(btn) btn.classList.remove('busy');
       if(ok){ toast('구글 로그인 버튼이 준비되었습니다. 한 번 더 눌러 주세요.'); return; }
       googleFallback();
     });
@@ -3025,15 +3363,22 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       ]);
     });
   }
+  /* 소셜 인증을 마치고 돌아오면 추가정보(회원 유형·연락처)를 확인해 가입을 마무리한다.
+     소셜에서 받은 이메일과 이름은 미리 채워 두고, 이메일은 읽기 전용으로 보여 준다.
+     카카오는 비즈 앱 전환 전까지 이메일을 주지 않을 수 있어 그때만 이메일을 직접 받는다. */
+  function paintSj(){
+    var type=(S.sjType==='business')?'business':'general';
+    $$('#socjoin .mtype button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-sjmtype')===type?'true':'false');
+    });
+    var nm=$('#sjf-name'); if(nm) nm.hidden=(type==='business');
+    ['sjf-bizname','sjf-bizno','sjf-manager'].forEach(function(id){
+      var f=$('#'+id); if(f) f.hidden=(type!=='business');
+    });
+  }
   function setSjType(t){
     S.sjType=(t==='business')?'business':'general';
-    $$('#socjoin .mtype button').forEach(function(b){
-      b.setAttribute('aria-pressed', b.getAttribute('data-sjmtype')===S.sjType?'true':'false');
-    });
-    $('#sjf-name').hidden=(S.sjType==='business');
-    ['sjf-bizname','sjf-bizno','sjf-manager'].forEach(function(id){
-      var f=$('#'+id); if(f) f.hidden=(S.sjType!=='business');
-    });
+    paintSj();
   }
   function openSocialJoin(p){
     p=p||{};
@@ -3048,23 +3393,40 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       d.appendChild(el('span','',(p.email||'이메일 미제공')+' · '+(p.provider==='kakao'?'카카오':'구글')+' 로그인'));
       box.appendChild(d);
     }
-    /* 카카오는 비즈 앱 전환 전까지 이메일을 주지 않을 수 있다 — 그때만 이메일을 직접 받는다 */
-    var needEmail=!p.email, ef=$('#sjf-email');
-    if(ef) ef.hidden=!needEmail;
-    if($('#sj-email')) $('#sj-email').value='';
-    bad('sjf-email',false);
+    /* 이메일 칸은 늘 보이고, 소셜에서 받은 값은 읽기 전용으로 채운다 */
+    var needEmail=!p.email;
+    var ef=$('#sjf-email'); if(ef) ef.hidden=false;
+    var ei=$('#sj-email');
+    if(ei){
+      ei.value=p.email||'';
+      if(needEmail) ei.removeAttribute('readonly'); else ei.setAttribute('readonly','');
+    }
+    bad('sjf-email',false); bad('sjf-name',false); bad('sjf-phone',false);
     if(needEmail) noteIn('sj-note','카카오 계정에서 이메일을 받지 못했습니다. 얼리 커피랩에 쓸 이메일을 적어 주세요(주문·문의 확인에 씁니다).');
+    S.sjAvatar=p.avatarUrl||'';
+    paintAvatar('sj-av',S.sjAvatar,p.name);
     $('#sj-name').value=p.name||'';
     $('#sj-phone').value=''; $('#sj-bizname').value=''; $('#sj-bizno').value=''; $('#sj-manager').value='';
-    setSjType('general');
+    $('#sj-address').value=''; $('#sj-address2').value=''; $('#sj-referrer').value='';
+    setBirth('sj-birth-y','sj-birth-m','sj-birth-d','');
+    setGender('sj-gender','');
+    paintSj();
     openM('socjoin');
-    setTimeout(function(){ var f=$(needEmail?'#sj-email':'#sj-name'); if(f) f.focus({preventScroll:true}); },260);
+    setTimeout(function(){
+      var f=$(needEmail?'#sj-email':'#sj-name');
+      if(f&&!f.hidden) f.focus({preventScroll:true});
+    },260);
   }
   $('#socjoin-form').addEventListener('submit',function(e){
     e.preventDefault();
     var biz=S.sjType==='business', ok=true;
-    var needEmail=!(S.sjProfile&&S.sjProfile.email);
-    var body={memberType:S.sjType, phone:$('#sj-phone').value.trim()};
+    var p=S.sjProfile||{};
+    var needEmail=!p.email;
+    var body={memberType:S.sjType, phone:$('#sj-phone').value.trim(),
+      gender:genderOf('sj-gender'),
+      address:$('#sj-address').value.trim(), addressDetail:$('#sj-address2').value.trim(),
+      birthDate:birthOf('sj-birth-y','sj-birth-m','sj-birth-d'),
+      referrer:$('#sj-referrer').value.trim(), avatarUrl:S.sjAvatar||''};
     if(needEmail){
       body.email=$('#sj-email').value.trim();
       if(!isEmail(body.email)){ bad('sjf-email',true); ok=false; } else bad('sjf-email',false);
@@ -3077,19 +3439,23 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       if(digits(body.bizNo).length!==10){ bad('sjf-bizno',true); ok=false; } else bad('sjf-bizno',false);
       if(!body.manager){ bad('sjf-manager',true); ok=false; } else bad('sjf-manager',false);
     }else{
-      body.name=$('#sj-name').value.trim();
+      body.name=($('#sj-name').value||'').trim() || p.name || '';
       if(!body.name){ bad('sjf-name',true); ok=false; } else bad('sjf-name',false);
     }
     if(digits(body.phone).length<8){ bad('sjf-phone',true); ok=false; } else bad('sjf-phone',false);
+    if(birthInvalid('sj-birth-y','sj-birth-m','sj-birth-d')){ noteIn('sj-note','생년월일을 다시 골라 주세요.'); ok=false; }
     if(!ok) return;
-    if(!S.socToken){ noteIn('sj-note','소셜 로그인 확인이 끝나지 않았습니다. MY PAGE에서 다시 시도해 주세요.'); return; }
+    if(!S.socToken){ noteIn('sj-note','소셜 로그인 확인이 끝나지 않았습니다. 창을 닫고 다시 시도해 주세요.'); return; }
     var btn=$('#sj-submit'); setBusy(btn,true,'가입 중…');
     rpcSocial('rpc_social_complete',{p_type:body.memberType, p_name:body.name||'', p_phone:body.phone,
       p_biz_name:body.bizName||'', p_biz_no:body.bizNo||'', p_manager:body.manager||'',
-      p_email:body.email||''}).then(function(j){
+      p_email:body.email||'', p_gender:body.gender||'', p_address:body.address||'',
+      p_address_detail:body.addressDetail||'', p_birth_date:body.birthDate||'',
+      p_referrer:body.referrer||'', p_avatar_url:body.avatarUrl||''}).then(function(j){
       setBusy(btn,false);
       if(!(j&&j.token)) throw new Error('가입을 마치지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
       S.token=j.token; S.member=j.member; S.wholesale=null; S.mpProfile=null; S.mpLoaded=false; persist();
+      S.socToken='';
       closeM('socjoin'); afterAuth(j.member);
     }).catch(function(err){
       setBusy(btn,false);
@@ -3102,6 +3468,20 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   window.ECL_SOCIAL={join:openSocialJoin};
   $('#sj-bizno').addEventListener('input',function(){ this.value=bizNoFmt(this.value); });
 
+  /* 비밀번호 보기 눈 아이콘 · 자동 로그인 */
+  var eyeBtn=$('#l-pw-eye');
+  if(eyeBtn){
+    eyeBtn.addEventListener('click',function(){
+      var inp=$('#l-pw'), on=inp.getAttribute('type')==='password';
+      inp.setAttribute('type', on?'text':'password');
+      this.setAttribute('aria-pressed', on?'true':'false');
+      this.setAttribute('aria-label', on?'비밀번호 숨기기':'비밀번호 보기');
+      inp.focus({preventScroll:true});
+    });
+  }
+  var autoBox=$('#l-auto');
+  if(autoBox) autoBox.addEventListener('change',function(){ S.autoLogin=(this.checked!==false); });
+
   $('#login-form').addEventListener('submit',function(e){
     e.preventDefault();
     var email=$('#l-email').value.trim(), pw=$('#l-pw').value, ok=true;
@@ -3109,6 +3489,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(pw.length<1){ bad('lf-pw',true); ok=false; } else bad('lf-pw',false);
     if(!ok) return;
     if(S.net===false){ closeM('auth'); viewOnly('login'); return; }
+    var au=$('#l-auto'); S.autoLogin=(au?au.checked!==false:true);
     var btn=$('#login-form .submit'); setBusy(btn,true,'로그인 중…');
     api('api/login',{email:email,password:pw}).then(function(j){
       setBusy(btn,false);
@@ -3123,7 +3504,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   $('#join-form').addEventListener('submit',function(e){
     e.preventDefault();
     var biz=S.mtype==='business', ok=true;
-    var body={memberType:S.mtype,email:$('#j-email').value.trim(),password:$('#j-pw').value,phone:$('#j-phone').value.trim()};
+    var body={memberType:S.mtype,email:$('#j-email').value.trim(),password:$('#j-pw').value,
+      phone:$('#j-phone').value.trim(),name:$('#j-name').value.trim(),
+      gender:genderOf('j-gender'),
+      address:$('#j-address').value.trim(), addressDetail:$('#j-address2').value.trim(),
+      birthDate:birthOf('j-birth-y','j-birth-m','j-birth-d'),
+      referrer:$('#j-referrer').value.trim(), avatarUrl:S.joinAvatar||''};
     if(biz){
       body.bizName=$('#j-bizname').value.trim();
       body.bizNo=$('#j-bizno').value;
@@ -3138,7 +3524,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(digits(body.phone).length<8){ bad('jf-phone',true); ok=false; } else bad('jf-phone',false);
     if(!isEmail(body.email)){ bad('jf-email',true); ok=false; } else bad('jf-email',false);
     if(body.password.length<6){ bad('jf-pw',true); ok=false; } else bad('jf-pw',false);
-    if(!ok){ var f=$('#join-form .field.bad input'); if(f) f.focus(); return; }
+    if(birthInvalid('j-birth-y','j-birth-m','j-birth-d')){ noteIn('join-note','생년월일을 다시 골라 주세요.'); ok=false; }
+    if(!ok){ var f=$('#join-form .field.bad input, #join-form .box-field.bad input'); if(f) f.focus(); return; }
     if(S.net===false){ closeM('auth'); viewOnly('join'); return; }
     var btn=$('#join-form .submit'); setBusy(btn,true,'가입 중…');
     api('api/register',body).then(function(j){
@@ -3272,6 +3659,14 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   $$('#join-form .mtype button').forEach(function(b){
     b.addEventListener('click',function(){ setMType(b.getAttribute('data-mtype')); });
   });
+  /* 생년월일 드롭다운 · 프로필 사진 올리기 */
+  initBirth('j-birth-y','j-birth-m','j-birth-d');
+  initBirth('sj-birth-y','sj-birth-m','sj-birth-d');
+  initBirth('mp-birth-y','mp-birth-m','mp-birth-d');
+  paintAvatar('j-av','', '');
+  wireAvatar('j-av-file','j-av',function(u){ S.joinAvatar=u; },function(){ return $('#j-name')?$('#j-name').value:''; });
+  wireAvatar('sj-av-file','sj-av',function(u){ S.sjAvatar=u; },function(){ return $('#sj-name')?$('#sj-name').value:''; });
+  wireAvatar('mp-av-file','mp-av',function(u){ S.mpAvatar=u; },function(){ return (S.mpProfile&&S.mpProfile.display)||(S.member&&S.member.display)||''; });
   $$('.bchip').forEach(function(c){
     c.addEventListener('click',function(){
       $$('.bchip').forEach(function(o){ o.setAttribute('aria-pressed',o===c?'true':'false'); });
@@ -3941,6 +4336,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   function memberCard(m){
     var c=el('div','adm-mem'); c.setAttribute('data-mid',m.id);
     var top=el('div','top');
+    var av=el('span','av sm');
+    if(m.avatarUrl){ var aim=document.createElement('img'); aim.src=m.avatarUrl; aim.alt=''; av.appendChild(aim); }
+    else av.appendChild(document.createTextNode(String(m.display||m.bizName||'').slice(0,1)||'☕'));
+    top.appendChild(av);
     top.appendChild(el('div','nm',m.display||m.bizName||'(이름 없음)'));
     var tags=el('div','tags');
     tags.appendChild(el('span','adm-tag'+(m.type==='business'?' biz':''), m.type==='business'?'사업자':'일반'));
@@ -3953,6 +4352,11 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(m.type==='business'){ pair('상호', m.bizName); pair('사업자번호', m.bizNo); pair('담당', m.manager); }
     else { pair('이름', m.name||m.display); }
     pair('연락처', m.phone); pair('이메일', m.email);
+    if(m.gender) pair('성별', m.gender==='female'?'여자':'남자');
+    if(m.birthDate) pair('생년월일', m.birthDate);
+    var addr=[m.address||'', m.addressDetail||''].filter(Boolean).join(' ');
+    if(addr) pair('주소', addr);
+    if(m.referrer) pair('추천인', m.referrer);
     c.appendChild(kv);
     var acts=el('div','adm-acts2');
     var opts=[['active','승인']];
