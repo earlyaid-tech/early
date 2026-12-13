@@ -2509,6 +2509,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(!S.member){ closeM('auth'); openAuth('login'); return; }
     if(S.net===false){ viewOnly('mypage'); return; }
     S.mpTab='info';
+    S.mpNote='';
+    ['mp-pwnote','mp-wdnote','mp-biznote'].forEach(function(id){ noteIn(id,''); });
     paintMp();
     openM('mypage');
     if(!S.mpLoaded) loadMypage();
