@@ -468,6 +468,8 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .buys .sz{font-size:12.5px}
 .buys .pr{font-family:var(--serif);font-size:13.5px}
 .buys .ar{font-size:10px;letter-spacing:.16em;color:rgba(34,34,34,.4)}
+.buys a.buyall{justify-content:center;gap:8px;margin-top:10px;border:1px solid var(--green);color:var(--green);letter-spacing:.06em;font-size:11.5px}
+.buys a.buyall:hover{background:var(--green);border-color:var(--green);color:var(--cream);padding-left:2px}
 .sheet-info .fine{font-size:10.5px;line-height:1.8;color:rgba(34,34,34,.45);margin:12px 0 0}
 
 /* ---------- account (header) ---------- */
@@ -797,6 +799,12 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .adm-sub .b{color:rgba(184,107,43,.9)}
 .adm-acts2{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
 .adm-acts2 .adm-btn{padding:7px 10px;font-size:8.5px}
+.adm-mv{width:26px;height:26px;display:inline-grid;place-items:center;border:1px solid var(--line-soft);color:rgba(13,68,26,.72);font-size:9px;line-height:1;transition:background .25s,color .25s,border-color .25s}
+.adm-mv:hover{background:rgba(13,68,26,.07);border-color:var(--line)}
+.adm-mv[disabled]{opacity:.28;cursor:default}
+.adm-line.cat{grid-template-columns:minmax(0,1fr) 26px 26px 30px}
+.adm-line.cat .mv{width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--line-soft);font-size:9px;color:rgba(13,68,26,.72);line-height:1}
+.adm-line.cat .mv:hover{background:rgba(13,68,26,.07);border-color:var(--line)}
 .adm-form{display:grid;gap:15px}
 .adm-sec{padding-top:4px}
 .adm-sec-h{font-size:9px;letter-spacing:.2em;color:rgba(34,34,34,.45);padding-bottom:7px;margin-bottom:3px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -897,14 +905,22 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
   .adm-head h4{font-size:16px}
   .adm-tabs button{padding:9px 2px;font-size:8.5px;letter-spacing:.02em}
 }
-/* 관리자 탭 5개 (COFFEE · WHOLESALE · MEMBERS · COMMUNITY · PARTNERS) */
-.adm-tabs{grid-template-columns:repeat(5,1fr)}
+/* 관리자 탭 6개 (COFFEE · WHOLESALE · MEMBERS · COMMUNITY · PARTNERS · PAGES) */
+.adm-tabs{grid-template-columns:repeat(6,1fr)}
+/* 좁은 폰에서는 3열 두 줄로 — 글자가 찌그러지지 않게 */
+@media (max-width:599px){
+  .adm-tabs{grid-template-columns:repeat(3,1fr)}
+  .adm-tabs button{padding:8px 2px;font-size:8px;letter-spacing:0}
+  .adm-tabs button em{font-size:7px;letter-spacing:.1em}
+}
 
 /* ---------- PARTNERS (지도 · 파트너 매장) ---------- */
 .pt-map-shell{position:relative;margin-top:clamp(20px,3.4vw,32px);border:1px solid var(--line);background:var(--cream2);overflow:hidden;isolation:isolate}
 #pt-map{width:100%;height:clamp(300px,52vw,470px);background:var(--cream2);z-index:0}
 .pt-map-shell.is-fallback #pt-map{display:none}
 .pt-map-shell:not(.is-fallback) .pt-fallback{display:none}
+.pt-loading{position:absolute;inset:0;display:none;place-items:center;background:var(--cream2);color:rgba(34,34,34,.55);font-size:clamp(12px,1.4vw,14px);letter-spacing:.02em;text-align:center;padding:0 18px}
+.pt-map-shell.is-loading .pt-loading{display:grid}
 .pt-fallback{padding:clamp(15px,2.8vw,24px);display:grid;gap:clamp(14px,2.4vw,20px)}
 .pt-fallback[hidden]{display:none}
 .pt-fgroup{display:grid;gap:6px}
@@ -1161,22 +1177,22 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   <section class="hero" id="main">
     <div class="hero-bg">
       <div class="hero-track" id="hero-track">
-        <img class="hero-slide" src="assets/hero.jpg" alt="얼리 커피랩 원두 패키지와 원두" fetchpriority="high">
+        <img class="hero-slide" src="assets/hero.jpg" alt="얼리 커피랩 원두 패키지와 원두" fetchpriority="high" data-site-key="hero_img" data-site-dup="hero_img">
         <img class="hero-slide" src="assets/pack-pourover.jpg" alt="핸드드립으로 내리는 얼리 커피랩 원두" loading="lazy">
         <img class="hero-slide" src="assets/brew.jpg" alt="원두 패키지와 모카포트·핸드드립 도구" loading="lazy">
         <img class="hero-slide" src="assets/pack-beans.jpg" alt="원두를 담은 나무 스쿱과 얼리 커피랩 패키지" loading="lazy">
         <img class="hero-slide" src="assets/pack-espresso.jpg" alt="에스프레소 한 잔과 얼리 커피랩 패키지" loading="lazy">
-        <img class="hero-slide" src="assets/hero.jpg" alt="" aria-hidden="true" loading="lazy">
+        <img class="hero-slide" src="assets/hero.jpg" alt="" aria-hidden="true" loading="lazy" data-site-dup="hero_img">
       </div>
     </div>
     <div class="hero-veil"></div>
     <div class="hero-inner">
       <img class="hero-emblem rise" src="assets/emblem.png" alt="얼리 커피랩 엠블럼">
-      <h1 class="rise d1">EARLY COFFEE LAB</h1>
-      <p class="kr rise d2">얼리 커피랩</p>
+      <h1 class="rise d1" data-site-key="hero_title">EARLY COFFEE LAB</h1>
+      <p class="kr rise d2" data-site-key="hero_kr">얼리 커피랩</p>
       <div class="rule rise d2"></div>
-      <p class="tag rise d3">좋은 커피는 서두르지 않습니다.<br>매일 아침, 소량으로 볶아 보내드립니다.</p>
-      <p class="sub rise d4">SPECIALTY COFFEE ROASTERY · GIMPO</p>
+      <p class="tag rise d3" data-site-key="hero_tag" data-site-lines="br">좋은 커피는 서두르지 않습니다.<br>매일 아침, 소량으로 볶아 보내드립니다.</p>
+      <p class="sub rise d4" data-site-key="hero_sub">SPECIALTY COFFEE ROASTERY · GIMPO</p>
     </div>
     <div class="scroll-cue"><span>SCROLL</span><i></i></div>
   </section>
@@ -1292,16 +1308,18 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   <section class="sec" id="brand">
     <div class="wrap">
       <div class="sec-head rv"><span class="num">01</span><span class="lbl">BRAND</span><span class="hr"></span></div>
-      <h2 class="sec-title rv">김포의 작은 로스터리,<br>얼리 커피랩입니다.</h2>
+      <h2 class="sec-title rv" data-site-key="brand_title" data-site-lines="br">김포의 작은 로스터리,<br>얼리 커피랩입니다.</h2>
 
       <div class="brand-top">
         <div class="copy rv">
-          <p>얼리 커피랩은 경기도 김포에서 스페셜티 원두를 소량으로 로스팅하는 1인 로스터리입니다. 생두를 직접 골라 샘플을 볶아 보고, 커핑으로 향과 밸런스를 확인한 뒤 프로파일을 잡습니다.</p>
-          <p>원두를 보내는 일에서 시작해, 이제는 카페에 원두를 납품하고 매장의 장비와 레시피를 함께 정리합니다. 처음 카페를 준비하는 분들이 겪는 시행착오를 조금이라도 줄이는 것이 목표입니다.</p>
+          <p data-site-key="brand_lead">얼리 커피랩은 경기도 김포에서 스페셜티 원두를 소량으로 로스팅하는 1인 로스터리입니다. 생두를 직접 골라 샘플을 볶아 보고, 커핑으로 향과 밸런스를 확인한 뒤 프로파일을 잡습니다.</p>
+          <div data-site-key="brand_body" data-site-lines="p">
+            <p>원두를 보내는 일에서 시작해, 이제는 카페에 원두를 납품하고 매장의 장비와 레시피를 함께 정리합니다. 처음 카페를 준비하는 분들이 겪는 시행착오를 조금이라도 줄이는 것이 목표입니다.</p>
+          </div>
           <p class="strong">화려한 설명보다, 잔에 담긴 맛으로 이야기합니다.</p>
         </div>
         <figure class="logo-frame rv" style="margin:0">
-          <img src="assets/logo-wide.jpg" alt="EARLY COFFEE LAB 로고" loading="lazy">
+          <img src="assets/logo-wide.jpg" alt="EARLY COFFEE LAB 로고" loading="lazy" data-site-key="brand_img">
           <figcaption>EARLY COFFEE LAB · 얼리 커피랩</figcaption>
         </figure>
       </div>
@@ -1387,8 +1405,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   <section class="sec dark" id="wholesale">
     <div class="wrap">
       <div class="sec-head rv"><span class="num">03</span><span class="lbl">WHOLESALE &amp; B2B</span><span class="hr"></span></div>
-      <h2 class="sec-title rv">카페에 맞는 원두를,<br>같은 기준으로 계속.</h2>
-      <p class="lead rv">매장의 메뉴와 추출 방식에 맞춰 원두를 고르고, 납품 단가와 주기를 상담합니다. 먼저 소량으로 받아보고 결정하셔도 됩니다.</p>
+      <h2 class="sec-title rv" data-site-key="wholesale_title" data-site-lines="br">카페에 맞는 원두를,<br>같은 기준으로 계속.</h2>
+      <p class="lead rv" data-site-key="wholesale_lead">매장의 메뉴와 추출 방식에 맞춰 원두를 고르고, 납품 단가와 주기를 상담합니다. 먼저 소량으로 받아보고 결정하셔도 됩니다.</p>
 
       <div class="ws-grid">
         <div class="rv">
@@ -1528,8 +1546,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       <h2 class="sec-title rv">얼리 커피랩 원두가<br>닿아 있는 곳.</h2>
       <p class="lead rv">원두를 납품하는 파트너 매장과 로스터리 본점을 지도에서 확인하세요. 매장을 누르면 그 자리로 지도가 이동하고, 네이버지도·카카오맵으로 길 안내를 열 수 있습니다.</p>
 
-      <div class="pt-map-shell is-fallback rv" id="pt-map-shell">
+      <div class="pt-map-shell rv" id="pt-map-shell">
         <div id="pt-map" role="region" aria-label="파트너 매장 지도"></div>
+        <div class="pt-loading" id="pt-loading" aria-live="polite">지도를 불러오는 중입니다…</div>
         <div class="pt-fallback" id="pt-fallback"></div>
       </div>
 
@@ -1582,20 +1601,22 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   <section class="sec" id="contact" style="background:var(--cream3);padding-top:clamp(60px,9vw,110px)">
     <div class="wrap">
       <div class="sec-head rv"><span class="num">07</span><span class="lbl">CONTACT</span><span class="hr"></span></div>
-      <h2 class="sec-title rv">연락처</h2>
+      <h2 class="sec-title rv" data-site-key="contact_title">연락처</h2>
+      <p class="lead rv" data-site-key="contact_lead" data-site-empty hidden></p>
 
       <div class="contact-grid">
         <ul class="info rv">
           <li><span class="k">상호</span><span class="v">얼리 커피랩 (EARLY COFFEE LAB)</span></li>
           <li><span class="k">대표</span><span class="v">서현석</span></li>
-          <li><span class="k">업무폰</span><span class="v"><a href="tel:01084531330">010-8453-1330</a></span></li>
-          <li><span class="k">이메일</span><span class="v"><a href="mailto:early.aid@gmail.com">early.aid@gmail.com</a></span></li>
+          <li><span class="k">업무폰</span><span class="v"><a href="tel:01084531330" data-site-key="contact_phone" data-site-tel>010-8453-1330</a></span></li>
+          <li><span class="k">이메일</span><span class="v"><a href="mailto:early.aid@gmail.com" data-site-key="contact_email" data-site-mail>early.aid@gmail.com</a></span></li>
+          <li id="contact-hours-row" hidden><span class="k">운영시간</span><span class="v" data-site-key="contact_hours" data-site-empty></span></li>
           <li><span class="k">온라인 스토어</span><span class="v"><a href="https://smartstore.naver.com/early-" target="_blank" rel="noopener">smartstore.naver.com/early-</a></span></li>
-          <li><span class="k">지역</span><span class="v">경기도 김포시<span class="sub">방문·납품 상담 시 상세 주소를 안내드립니다.</span></span></li>
+          <li><span class="k">지역</span><span class="v"><span data-site-key="contact_address">경기도 김포시</span><span class="sub" data-site-key="contact_note">방문·납품 상담 시 상세 주소를 안내드립니다.</span></span></li>
         </ul>
         <div class="contact-close rv">
-          <p class="q">좋은 커피로<br>인사드리겠습니다.</p>
-          <p class="q2">원두 구매와 납품, 창업 상담, 머신 수리까지 편하게 연락 주세요. 통화가 어려우시면 문자나 메일로 남겨주셔도 됩니다.</p>
+          <p class="q" data-site-key="contact_greeting" data-site-lines="br">좋은 커피로<br>인사드리겠습니다.</p>
+          <p class="q2" data-site-key="contact_close">원두 구매와 납품, 창업 상담, 머신 수리까지 편하게 연락 주세요. 통화가 어려우시면 문자나 메일로 남겨주셔도 됩니다.</p>
           <a class="btn dark" href="tel:01084531330">전화 문의하기</a>
         </div>
       </div>
@@ -2242,6 +2263,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         <button type="button" role="tab" data-adm="members" aria-selected="false"><em>MEMBERS</em>회원</button>
         <button type="button" role="tab" data-adm="community" aria-selected="false"><em>COMMUNITY</em>게시판</button>
         <button type="button" role="tab" data-adm="partners" aria-selected="false"><em>PARTNERS</em>파트너 매장</button>
+        <button type="button" role="tab" data-adm="pages" aria-selected="false"><em>PAGES</em>페이지 문구·사진</button>
       </div>
       <div class="adm-pane" id="adm-pane"></div>
     </div>
@@ -2261,6 +2283,136 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   var KEY='ecl.session';
   var KEY_S='ecl.session.tab';   /* 자동 로그인을 끈 경우 이번 탭에만 두는 자리 */
   var CATS={notice:{label:'공지',cls:'notice'},roast:{label:'로스팅 노트',cls:'roast'},review:{label:'사업자 문의·후기',cls:'review'}};
+  /* 말머리·분류는 서버(board_cats · coffee_cats)가 준다. 처음 화면에 찍혀 있는 칩을 기본값으로 읽고,
+     관리자에서 바꾸면 그 목록으로 다시 그린다. */
+  function domCats(sel,attr){
+    var out=[];
+    $$(sel).forEach(function(b){
+      var id=b.getAttribute(attr); if(!id||id==='all') return;
+      out.push({id:id,label:(b.textContent||'').trim()});
+    });
+    return out;
+  }
+  function hasCat(list,id){
+    for(var i=0;i<(list||[]).length;i++){ if(list[i].id===id) return true; }
+    return false;
+  }
+  /* 게시글 말머리 — 목록에 있고, 지운 말머리의 옛 글은 예전 이름으로 보여 준다 */
+  function catOf(id){
+    var i;
+    for(i=0;i<S.boardCats.length;i++){
+      if(S.boardCats[i].id===id) return {id:id,label:S.boardCats[i].label,cls:(CATS[id]?CATS[id].cls:'')};
+    }
+    if(CATS[id]) return {id:id,label:CATS[id].label,cls:CATS[id].cls};
+    return {id:id,label:'글',cls:''};
+  }
+  function catOptions(){ return S.boardCats.map(function(c){ return [c.id,c.label]; }); }
+  function boardChip(id,label){
+    var b=el('button','bchip',label); b.type='button';
+    b.setAttribute('data-bcat',id);
+    b.setAttribute('aria-pressed', S.filter===id?'true':'false');
+    return b;
+  }
+  function renderBoardChips(){
+    var box=$('.cb-filters'); if(!box) return;
+    box.innerHTML='';
+    box.appendChild(boardChip('all','전체'));
+    S.boardCats.forEach(function(c){ box.appendChild(boardChip(c.id,c.label)); });
+  }
+  function syncPostCatSelect(){
+    var sel=$('#p-cat'); if(!sel) return;
+    var cur=sel.value||'';
+    sel.innerHTML='';
+    S.boardCats.forEach(function(c){
+      var o=document.createElement('option'); o.value=c.id; o.textContent=c.label; sel.appendChild(o);
+    });
+    sel.value=hasCat(S.boardCats,cur)?cur:S.boardCats[0].id;
+  }
+  function setBoardCats(list){
+    if(!Array.isArray(list)||!list.length) return;
+    var out=[];
+    list.forEach(function(c){ if(c&&c.id&&c.label) out.push({id:String(c.id),label:String(c.label)}); });
+    if(!out.length) return;
+    S.boardCats=out;
+    if(!hasCat(out,S.filter)) S.filter='all';
+    renderBoardChips();
+    syncPostCatSelect();
+    renderPosts();
+  }
+  /* ---------- 페이지 문구·사진 (관리자 PAGES) ----------
+     data-site-key 가 달린 자리에 서버의 site_content 를 적는다. 빈 값은 손대지 않아 기본 문구가 남는다. */
+  function siteLines(node,text){
+    node.textContent='';
+    String(text).split('\n').forEach(function(line,i){
+      if(i) node.appendChild(document.createElement('br'));
+      node.appendChild(document.createTextNode(line));
+    });
+  }
+  function applySiteContent(c){
+    if(!c||typeof c!=='object') return;
+    var base=siteBase();
+    function val(k){ var v=c[k]; return (typeof v==='string')?v:''; }
+    base.forEach(function(rec){
+      var node=rec.node;
+      if(node.hasAttribute('data-site-dup')) return;
+      var v=val(node.getAttribute('data-site-key'));
+      if(!v){ restoreSite(rec); return; }
+      if(rec.mode==='p'){
+        node.textContent='';
+        v.split('\n').forEach(function(line){
+          line=line.replace(/^\s+|\s+$/g,'');
+          if(!line) return;
+          var p=document.createElement('p'); p.textContent=line; node.appendChild(p);
+        });
+        return;
+      }
+      if(rec.mode==='br'){ siteLines(node,v); return; }
+      if(tagNameOf(node)==='img'){ node.setAttribute('src',v); return; }
+      if(node.hasAttribute('data-site-empty')) node.hidden=false;
+      node.textContent=v;
+      if(node.hasAttribute('data-site-tel')) node.setAttribute('href','tel:'+v.replace(/[^0-9+]/g,''));
+      if(node.hasAttribute('data-site-mail')) node.setAttribute('href','mailto:'+v);
+    });
+    /* 히어로 배경은 슬라이드 첫 장과 끝(무한 루프용 복제)을 같이 바꿔야 넘어갈 때 튀지 않는다 */
+    var hero=val('hero_img')||'assets/hero.jpg';
+    $$('[data-site-dup="hero_img"]').forEach(function(node){ node.setAttribute('src',hero); });
+    var hrs=$('#contact-hours-row');
+    if(hrs) hrs.hidden=!val('contact_hours');
+  }
+  /* 처음 화면에 찍혀 있던 문구를 기억해 둔다 — 관리자가 문구를 지우면 이 기본값으로 돌아간다 */
+  var SITE_BASE=null;
+  function tagNameOf(node){ return String((node&&(node.tagName||node.tag))||'').toLowerCase(); }
+  function siteBase(){
+    if(SITE_BASE) return SITE_BASE;
+    SITE_BASE=[];
+    $$('[data-site-key]').forEach(function(node){
+      var rec={node:node,mode:node.getAttribute('data-site-lines')||''};
+      if(tagNameOf(node)==='img'){
+        rec.src=node.getAttribute('src')||'';
+      } else if(rec.mode==='p'){
+        rec.paras=kidList(node).filter(function(c){
+          return c&&c.tagName&&String(c.tagName).toLowerCase()==='p';
+        }).map(function(c){ return c.textContent; });
+      } else {
+        rec.text=node.textContent;
+      }
+      SITE_BASE.push(rec);
+    });
+    return SITE_BASE;
+  }
+  function restoreSite(rec){
+    var node=rec.node;
+    if(tagNameOf(node)==='img'){ if(rec.src) node.setAttribute('src',rec.src); return; }
+    if(rec.mode==='p'){
+      node.textContent='';
+      (rec.paras||[]).forEach(function(t){
+        var p=document.createElement('p'); p.textContent=t; node.appendChild(p);
+      });
+      return;
+    }
+    node.textContent=rec.text||'';
+    if(node.hasAttribute('data-site-empty')) node.hidden=true;
+  }
   var SAMPLE_URL='https://smartstore.naver.com/early-/products/12629408630';
 
   /* 보기 전용(백엔드 없음)일 때 처음 그릴 샘플 글 — 서버의 초기 글과 같은 내용 */
@@ -2274,6 +2426,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   ];
 
   var S={member:null,token:null,posts:[],filter:'all',net:null,mtype:'general',editId:null,editPw:'',viewing:null,wholesale:null,pwWhat:null,
+         coffeeCats:domCats('#coffee .filters .chip','data-filter'),
+         boardCats:domCats('.cb-filters .bchip','data-bcat'),
          admin:null,admTab:'coffee',admData:null,admEditing:null,admPost:null,admPendingImg:null,admFeat:false,admPartner:null,
          mpTab:'info',mpProfile:null,mpPosts:null,mpNote:'',mpLoaded:false,
          sjType:'general',sjProfile:null,socToken:'',autoLogin:true,
@@ -2462,6 +2616,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(path==='api/admin/partners') return ['rpc_admin_partner_save',{p_token:A,p_id:'',p_partner:p}];
     if(path==='api/admin/partners/update') return ['rpc_admin_partner_save',{p_token:A,p_id:p.id||'',p_partner:p}];
     if(path==='api/admin/partners/delete') return ['rpc_admin_partner_delete',{p_token:A,p_id:p.id||''}];
+    if(path==='api/admin/products/reorder') return ['rpc_admin_reorder_products',{p_token:A,p_id:p.id||'',p_dir:p.dir||''}];
+    if(path==='api/admin/coffee-cats') return ['rpc_admin_coffee_cats_save',{p_token:A,p_cats:p.cats||[]}];
+    if(path==='api/admin/board-cats') return ['rpc_admin_board_cats_save',{p_token:A,p_cats:p.cats||[]}];
+    if(path==='api/admin/site-content') return ['rpc_admin_site_content_save',{p_token:A,p_content:p.content||{}}];
     if(path==='api/admin/password') return ['rpc_admin_password',{p_token:A,p_current:p.current||'',p_next:p.next||''}];
     return null;
   }
@@ -2504,6 +2662,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   function offline(err){ if(err && err.name==='TypeError') S.net=false; return S.net===false; }
   /* 파트너 페이지 스크립트가 같은 서버 호출 규칙을 쓰도록 내놓는다 */
   window.ECL_API=api; window.ECL_LIVE=LIVE;
+  /* 올린 파일의 Storage 키는 영문만 — 테스트와 다른 화면이 같은 규칙을 쓰도록 내놓는다 */
+  window.ECL_ATT={key:attKeyName,name:attSafeName,path:attKeyPath};
 
   /* 보기 전용 안내 */
   function viewOnly(what){
@@ -2872,9 +3032,24 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     return 'file';
   }
   function attSafeName(name){
+    /* 화면·DB 에 보이는 이름 — 쓰던 한글 이름을 그대로 살린다 */
     var base=String(name||'').split(/[\\/]/).pop()||'file';
     base=base.replace(/[^\w.\-가-힣]/g,'_').slice(-80);
     return base||'file';
+  }
+  function attExtOf(name){
+    var m=String(name||'').toLowerCase().match(/\.([a-z0-9]{1,8})$/);
+    return m?m[1]:'';
+  }
+  function attKeyName(name){
+    /* Storage object key 에 쓰는 이름 — 영문·숫자·점·하이픈·밑줄만 남긴다.
+       한글이나 공백이 key 에 들어가면 Storage 가 `Invalid key` 로 거절한다. */
+    var base=String(name||'').split(/[\\/]/).pop()||'';
+    var ext=attExtOf(base);
+    if(ext) base=base.slice(0, -(ext.length+1));
+    base=base.replace(/[^A-Za-z0-9._-]+/g,'-').replace(/^[-._]+|[-._]+$/g,'').slice(0,40);
+    if(!base) base='file';
+    return ext?base+'.'+ext:base;
   }
   function attStamp(){
     var d=new Date(), p=function(n){return n<10?'0'+n:''+n;};
@@ -2964,7 +3139,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       xhr.setRequestHeader('apikey',SB_KEY);
       xhr.setRequestHeader('Authorization','Bearer '+SB_KEY);
       xhr.setRequestHeader('x-upsert','false');
-      xhr.setRequestHeader('Content-Type', file.type||'application/octet-stream');
+      xhr.setRequestHeader('Content-Type', (file&&file.type)||'application/octet-stream');
       if(xhr.upload) xhr.upload.onprogress=function(e){ if(e&&e.lengthComputable&&onProgress) onProgress(Math.round(e.loaded*100/e.total)); };
       xhr.onload=function(){
         if(xhr.status>=200&&xhr.status<300){ res(attPublicUrl(path)); return; }
@@ -2976,9 +3151,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       xhr.send(file);
     });
   }
+  /* Storage 키 만들기 — 날짜/랜덤토큰/안전한 이름. 같은 이름을 두 번 올려도 겹치지 않는다. */
+  function attKeyPath(dir,name){
+    return dir+'/'+attStamp()+'/'+attToken()+'-'+attKeyName(name||'file');
+  }
   function attUploadLive(file,onProgress){
-    var path='posts/'+attStamp()+'/'+attToken()+'-'+attSafeName(file.name);
-    return attXhr(path,file,onProgress);
+    return attXhr(attKeyPath('posts',file.name),file,onProgress);
   }
   function attUploadMini(file,onProgress){
     var k=attKind(file.type,file.name);
@@ -3109,7 +3287,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     list.forEach(function(p){
       var li=el('li');
       var b=el('button','post-open'); b.type='button';
-      var c=CATS[p.cat]||{label:'글',cls:''};
+      var c=catOf(p.cat);
       b.appendChild(el('span','pcat '+c.cls,c.label));
       b.appendChild(el('span','ptitle',p.title||'(제목 없음)'));
       var meta=el('span','pmeta');
@@ -3128,7 +3306,22 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     api('api/load').then(function(j){
       if(j && Array.isArray(j.posts)){ S.net=true; setPosts(j.posts); syncNote(); }
       if(j && Array.isArray(j.products) && window.ECL) window.ECL.setProducts(j.products);
+      applyLoadExtra(j);
     }).catch(function(err){ offline(err); syncNote(); });
+  }
+  /* /api/load 에 함께 오는 페이지 문구·분류를 화면에 반영한다 */
+  function applyLoadExtra(j){
+    if(!j) return;
+    if(Array.isArray(j.board_cats)) setBoardCats(j.board_cats);
+    if(Array.isArray(j.coffee_cats) && j.coffee_cats.length){
+      var out=[];
+      j.coffee_cats.forEach(function(c){ if(c&&c.id&&c.label) out.push({id:String(c.id),label:String(c.label)}); });
+      if(out.length){
+        S.coffeeCats=out;
+        if(window.ECL_CATS) window.ECL_CATS(out);
+      }
+    }
+    if(j.site_content && typeof j.site_content==='object') applySiteContent(j.site_content);
   }
   function syncNote(){
     var n=$('#cb-note'); if(!n) return;
@@ -3142,7 +3335,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   /* ---------- 글 상세 ---------- */
   function openPost(p){
     S.viewing=p; S.pwWhat=null;
-    var c=CATS[p.cat]||{label:'글',cls:''};
+    var c=catOf(p.cat);
     var cat=$('#bv-cat'); cat.className='pcat '+c.cls; cat.textContent=c.label;
     $('#bv-title').textContent=p.title||'(제목 없음)';
     var meta=$('#bv-meta'); meta.textContent='';
@@ -3159,9 +3352,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     S.editId=post?post.id:null;
     $('#bw-title').textContent=post?'글 수정':'글쓰기';
     $('#bw-sub').textContent=post?'비밀번호로 확인되었습니다. 제목·분류·내용을 고쳐 주세요.':(S.member&&S.member.type==='business'?'사업자 회원으로 글을 씁니다. 공지·로스팅 노트·사업자 문의·후기를 남겨 주세요.':'공지·로스팅 노트·사업자 문의·후기를 남겨 주세요.');
-    $('#pf-pw').hidden=!!post; $('#pf-author').hidden=!!post;
+  $('#pf-pw').hidden=!!post; $('#pf-author').hidden=!!post;
     $('#p-submit').textContent=post?'수정 저장':'등록하기';
-    $('#p-cat').value=post?(post.cat||'review'):'review';
+    $('#p-cat').value=post?(post.cat||(S.boardCats[0]||{id:'review'}).id):(S.boardCats[0]||{id:'review'}).id;
     $('#p-title').value=post?(post.title||''):'';
     $('#p-body').value=post?(post.body||''):'';
     $('#p-author').value=post?(post.author||''):(S.member?S.member.display:'');
@@ -4034,12 +4227,17 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   wireAvatar('j-av-file','j-av',function(u){ S.joinAvatar=u; },function(){ return $('#j-name')?$('#j-name').value:''; });
   wireAvatar('sj-av-file','sj-av',function(u){ S.sjAvatar=u; },function(){ return $('#sj-name')?$('#sj-name').value:''; });
   wireAvatar('mp-av-file','mp-av',function(u){ S.mpAvatar=u; },function(){ return (S.mpProfile&&S.mpProfile.display)||(S.member&&S.member.display)||''; });
-  $$('.bchip').forEach(function(c){
-    c.addEventListener('click',function(){
+  /* 게시판 말머리 칩 — 목록을 다시 그려도 살아 있게 컨테이너 하나에서 받는다 */
+  (function(){
+    var box=$('.cb-filters'); if(!box) return;
+    box.addEventListener('click',function(e){
+      var t=e.target; if(!t||!t.closest) return;
+      var c=t.closest('[data-bcat]'); if(!c) return;
+      S.filter=c.getAttribute('data-bcat')||'all';
       $$('.bchip').forEach(function(o){ o.setAttribute('aria-pressed',o===c?'true':'false'); });
-      S.filter=c.getAttribute('data-bcat'); renderPosts();
+      renderPosts();
     });
-  });
+  })();
   $('#cb-write').addEventListener('click',function(){
     if(S.net===false){ viewOnly('post'); return; }
     openWrite(null);
@@ -4176,6 +4374,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   function loadAdmin(){
     apiAdmin('api/admin/overview').then(function(j){
       S.admData=j;
+      if(Array.isArray(j.coffee_cats)&&j.coffee_cats.length){
+        S.coffeeCats=j.coffee_cats.map(function(c){ return {id:String(c.id),label:String(c.label)}; });
+      }
+      if(Array.isArray(j.board_cats)&&j.board_cats.length){
+        S.boardCats=j.board_cats.map(function(c){ return {id:String(c.id),label:String(c.label)}; });
+      }
       renderAdmin();
     }).catch(function(err){
       var pane=$('#adm-pane'); if(!pane) return;
@@ -4207,6 +4411,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(S.admTab==='members') return paneMembers();
     if(S.admTab==='community') return paneCommunity();
     if(S.admTab==='partners') return panePartners();
+    if(S.admTab==='pages') return panePages();
     if(S.admTab==='pw') return panePassword();
     return paneCoffee();
   }
@@ -4217,7 +4422,280 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     return mn===mx? wonOf(mn) : wonOf(mn)+' ~ '+wonOf(mx);
   }
 
+  /* ---------- ⑥ 페이지 문구·사진 (PAGES) ---------- */
+  var SITE_FIELDS=['hero_title','hero_kr','hero_tag','hero_sub','hero_img',
+                   'brand_title','brand_lead','brand_body','brand_img',
+                   'wholesale_title','wholesale_lead',
+                   'contact_title','contact_lead','contact_phone','contact_email','contact_hours',
+                   'contact_address','contact_note','contact_greeting','contact_close'];
+  function siteVal(k){
+    var c=(S.admData&&S.admData.site_content)||{};
+    var v=c[k];
+    return (typeof v==='string')?v:'';
+  }
+  function siteTA(id,value,ph){
+    var t=document.createElement('textarea');
+    t.id=id; t.value=value==null?'':String(value);
+    if(ph) t.setAttribute('placeholder',ph);
+    t.rows=2;
+    return t;
+  }
+  function siteHead(text){
+    var h=el('div','adm-sec-h'); h.appendChild(el('span',null,text)); return h;
+  }
+  /* 사진을 Storage(LIVE) 또는 api/upload(앱)로 올리고 그 주소를 돌려준다 */
+  function sitePut(dataUrl){
+    var bin=atob(String(dataUrl).split(',')[1]||'');
+    var arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+    var blob=new Blob([arr],{type:'image/jpeg'});
+    return attXhr(attKeyPath('site','photo.jpg'),blob);
+  }
+  function sitePhotoUpload(file,cb){
+    attShrink(file,1600,0.8).then(function(dataUrl){
+      if(!dataUrl){ cb(null,'사진을 읽지 못했습니다.'); return; }
+      if(LIVE){
+        sitePut(dataUrl).then(function(u){ cb(u); },function(e){ cb(null,(e&&e.message)||'사진을 올리지 못했습니다.'); });
+        return;
+      }
+      api('api/upload',{name:attSafeName((file&&file.name)||'photo.jpg'),type:'image/jpeg',
+                        size:Math.round(String(dataUrl).length*0.75),data:dataUrl}).then(function(j){
+        if(!j||!j.url) throw new Error('사진을 올리지 못했습니다.');
+        cb(j.url);
+      }).catch(function(e){ cb(null,(e&&e.message)||'사진을 올리지 못했습니다.'); });
+    }).catch(function(){ cb(null,'사진을 읽지 못했습니다.'); });
+  }
+  function siteImgField(box,key,label,ph){
+    var sec=el('div','adm-sec');
+    sec.appendChild(siteHead(label));
+    var row=el('div','adm-pv');
+    var box2=el('div','box'); box2.id='sc-pv-'+key;
+    function paint(src){
+      box2.textContent='';
+      if(src){ var im=document.createElement('img'); im.src=src; im.alt=''; box2.appendChild(im); }
+      else box2.appendChild(el('span',null,'IMAGE'));
+    }
+    paint(siteVal(key));
+    row.appendChild(box2);
+    var side=el('div'); side.style.flex='1 1 200px';
+    var url=inp('sc-'+key,siteVal(key),ph||'https://… 주소를 넣거나 아래에서 올리세요');
+    side.appendChild(fld('이미지 주소(URL)',url,'sc-'+key));
+    var lab=el('label','adm-file','사진 올리기');
+    var file=document.createElement('input'); file.type='file'; file.accept='image/*';
+    file.id='sc-file-'+key;
+    lab.appendChild(file);
+    file.addEventListener('change',function(){
+      var f=file.files&&file.files[0]; if(!f) return;
+      sitePhotoUpload(f,function(u,err){
+        file.value='';
+        if(err){ showNote('sc-note',err); return; }
+        url.value=u; paint(u);
+        showNote('sc-note','사진을 올렸습니다. 저장을 누르면 페이지에 반영됩니다.');
+      });
+    });
+    side.appendChild(lab);
+    side.appendChild(abtn('지우기',null,function(){ url.value=''; paint(''); }));
+    row.appendChild(side);
+    sec.appendChild(row);
+    box.appendChild(sec);
+  }
+  function panePages(){
+    var pane=$('#adm-pane'); pane.innerHTML='';
+    var head=el('div','adm-head'); head.appendChild(el('h4',null,'페이지 문구·사진'));
+    head.appendChild(abtn('새로고침',null,function(){ loadAdmin(); }));
+    pane.appendChild(head);
+    pane.appendChild(paneNote('여기에 적은 문구가 홈·브랜드·납품·문의 페이지에 바로 반영됩니다. 빈 칸으로 두면 원래 문구가 그대로 남습니다. 제목·슬로건은 줄을 바꾸면 화면에서도 줄이 바뀝니다.'));
+
+    var home=el('div','adm-sec');
+    home.appendChild(siteHead('홈 (메인 히어로)'));
+    home.appendChild(fld('메인 타이틀',inp('sc-hero_title',siteVal('hero_title'),'EARLY COFFEE LAB'),'sc-hero_title'));
+    home.appendChild(fld('한글 이름',inp('sc-hero_kr',siteVal('hero_kr'),'얼리 커피랩'),'sc-hero_kr'));
+    home.appendChild(fld('슬로건 (줄바꿈 = 줄 나눔)',siteTA('sc-hero_tag',siteVal('hero_tag'),'좋은 커피는 서두르지 않습니다.\n매일 아침, 소량으로 볶아 보내드립니다.'),'sc-hero_tag'));
+    home.appendChild(fld('서브 문구',inp('sc-hero_sub',siteVal('hero_sub'),'SPECIALTY COFFEE ROASTERY · GIMPO'),'sc-hero_sub'));
+    pane.appendChild(home);
+    siteImgField(pane,'hero_img','히어로 배경 이미지','https://… 또는 assets/hero.jpg');
+
+    var brand=el('div','adm-sec');
+    brand.appendChild(siteHead('브랜드 소개 (BRAND)'));
+    brand.appendChild(fld('섹션 제목 (줄바꿈 = 줄 나눔)',siteTA('sc-brand_title',siteVal('brand_title'),'김포의 작은 로스터리,\n얼리 커피랩입니다.'),'sc-brand_title'));
+    brand.appendChild(fld('리드 문구',siteTA('sc-brand_lead',siteVal('brand_lead'),'얼리 커피랩은 경기도 김포에서 …'),'sc-brand_lead'));
+    brand.appendChild(fld('본문 단락 (한 줄에 한 단락)',siteTA('sc-brand_body',siteVal('brand_body'),'원두를 보내는 일에서 시작해 …\n\n새 단락은 줄을 바꿔 적으세요.'),'sc-brand_body'));
+    pane.appendChild(brand);
+    siteImgField(pane,'brand_img','소개 이미지','https://… 또는 assets/logo-wide.jpg');
+
+    var ws=el('div','adm-sec');
+    ws.appendChild(siteHead('납품·컨설팅 (WHOLESALE)'));
+    ws.appendChild(fld('섹션 제목 (줄바꿈 = 줄 나눔)',siteTA('sc-wholesale_title',siteVal('wholesale_title'),'카페에 맞는 원두를,\n같은 기준으로 계속.'),'sc-wholesale_title'));
+    ws.appendChild(fld('리드 문구',siteTA('sc-wholesale_lead',siteVal('wholesale_lead'),'매장의 메뉴와 추출 방식에 맞춰 …'),'sc-wholesale_lead'));
+    pane.appendChild(ws);
+
+    var ct=el('div','adm-sec');
+    ct.appendChild(siteHead('문의·안내 (CONTACT)'));
+    ct.appendChild(fld('섹션 제목',inp('sc-contact_title',siteVal('contact_title'),'연락처'),'sc-contact_title'));
+    ct.appendChild(fld('리드 문구',siteTA('sc-contact_lead',siteVal('contact_lead'),'비워 두면 나오지 않습니다.'),'sc-contact_lead'));
+    ct.appendChild(fld('업무폰',inp('sc-contact_phone',siteVal('contact_phone'),'010-8453-1330'),'sc-contact_phone'));
+    ct.appendChild(fld('이메일',inp('sc-contact_email',siteVal('contact_email'),'early.aid@gmail.com'),'sc-contact_email'));
+    ct.appendChild(fld('운영시간',inp('sc-contact_hours',siteVal('contact_hours'),'예) 평일 09:00–18:00 (주말·공휴일 휴무)'),'sc-contact_hours'));
+    ct.appendChild(fld('주소',inp('sc-contact_address',siteVal('contact_address'),'경기도 김포시'),'sc-contact_address'));
+    ct.appendChild(fld('주소 안내',inp('sc-contact_note',siteVal('contact_note'),'방문·납품 상담 시 상세 주소를 안내드립니다.'),'sc-contact_note'));
+    ct.appendChild(fld('인사말 (줄바꿈 = 줄 나눔)',siteTA('sc-contact_greeting',siteVal('contact_greeting'),'좋은 커피로\n인사드리겠습니다.'),'sc-contact_greeting'));
+    ct.appendChild(fld('안내 문구',siteTA('sc-contact_close',siteVal('contact_close'),'원두 구매와 납품, 창업 상담 …'),'sc-contact_close'));
+    pane.appendChild(ct);
+
+    var note=el('p','adm-hint'); note.id='sc-note'; pane.appendChild(note);
+    var foot=el('div','adm-foot');
+    foot.appendChild(abtn('저장','prim',saveSiteContent,'sc-save'));
+    foot.appendChild(abtn('되돌리기',null,function(){ renderAdmin(); }));
+    pane.appendChild(foot);
+  }
+  function saveSiteContent(){
+    var body={};
+    SITE_FIELDS.forEach(function(k){
+      var n=$('#sc-'+k);
+      if(n) body[k]=(n.value||'').replace(/^\s+|\s+$/g,'');
+    });
+    var btn=$('#sc-save'); setBusy(btn,true,'저장 중…');
+    apiAdmin('api/admin/site-content',{content:body}).then(function(j){
+      setBusy(btn,false);
+      var saved=(j&&j.site_content)||body;
+      if(S.admData) S.admData.site_content=saved;
+      applySiteContent(saved);
+      showNote('sc-note','');
+      toast('페이지 문구를 저장했습니다.');
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(!S.admin){ closeM('adminpanel'); openAdminLogin(); return; }
+      showNote('sc-note', err.message||'저장하지 못했습니다.');
+    });
+  }
+
   /* ---------- ① 커피 상품 ---------- */
+  function kidList(node){
+    var out=[];
+    if(!node||!node.children) return out;
+    for(var i=0;i<node.children.length;i++) out.push(node.children[i]);
+    return out;
+  }
+  function moveRow(row,dir){
+    var p=row.parentNode; if(!p) return;
+    var list=kidList(p);
+    var i=list.indexOf(row), j=i+dir;
+    if(i<0||j<0||j>=list.length) return;
+    if(dir<0) p.insertBefore(row,list[j]);
+    else p.insertBefore(row,list[j+1]||null);
+  }
+  function catRow(box,kind,id,label){
+    var r=el('div','adm-line cat');
+    var a=inp('',label||'','분류 이름'); a.className='in-catlabel';
+    a.setAttribute('maxlength','20');
+    r.appendChild(a);
+    var hid=document.createElement('input'); hid.type='hidden'; hid.className='in-catid';
+    hid.value=id||''; r.appendChild(hid);
+    var up=el('button','mv','▲'); up.type='button'; up.setAttribute('data-mv','up');
+    up.setAttribute('aria-label','위로');
+    up.addEventListener('click',function(){ moveRow(r,-1); });
+    var dn=el('button','mv','▼'); dn.type='button'; dn.setAttribute('data-mv','down');
+    dn.setAttribute('aria-label','아래로');
+    dn.addEventListener('click',function(){ moveRow(r,1); });
+    var x=el('button','x','×'); x.type='button'; x.setAttribute('aria-label','이 분류 지우기');
+    x.addEventListener('click',function(){
+      function cut(){ if(r.parentNode) r.parentNode.removeChild(r); }
+      if(kind==='coffee'){
+        var n=(S.admData&&S.admData.products||[]).filter(function(p){ return id&&p.cat===id; }).length;
+        if(n){
+          notice('분류를 지울까요?','이 분류에 상품 '+n+'종이 있습니다. 저장하면 첫 분류로 옮겨집니다.',[
+            {label:'지우기',prim:true,fn:cut},{label:'취소',fn:function(){}}]);
+          return;
+        }
+      }
+      cut();
+    });
+    r.appendChild(up); r.appendChild(dn); r.appendChild(x);
+    box.appendChild(r);
+    return r;
+  }
+  function catBox(kind){
+    var coffee=(kind==='coffee');
+    var cats=(coffee?S.coffeeCats:S.boardCats)||[];
+    var sec=el('div','adm-sec'); sec.id=coffee?'adm-cats':'adm-bcats';
+    var h=el('div','adm-sec-h');
+    h.appendChild(el('span',null,coffee?'커피 분류':'게시판 말머리'));
+    h.appendChild(abtn('+ 분류 추가',null,function(){
+      catRow(rows,kind,'','');
+      var last=kidList(rows)[kidList(rows).length-1];
+      var f=last&&last.querySelector('.in-catlabel');
+      if(f) f.value='';
+      if(f&&f.focus) f.focus();
+    },coffee?'adm-catsadd':'adm-bcatsadd'));
+    sec.appendChild(h);
+    sec.appendChild(paneNote(coffee
+      ? '칩 순서가 곧 COFFEE 페이지의 분류 순서입니다. 이름을 고치면 상품의 분류 표시도 함께 바뀝니다. 지운 분류의 상품은 첫 분류로 옮겨집니다.'
+      : '글쓰기·수정의 분류 목록과 게시판 칩이 이 순서대로 바뀝니다. 지운 말머리의 기존 글은 지워지지 않고 ‘전체’에서 그대로 보입니다.'));
+    var rows=el('div','adm-catrows'); rows.id=(coffee?'adm-cats':'adm-bcats')+'-rows';
+    cats.forEach(function(c){ catRow(rows,kind,c.id,c.label); });
+    sec.appendChild(rows);
+    var note=el('p','adm-hint'); note.id=coffee?'acat-note':'bcat-note'; sec.appendChild(note);
+    var foot=el('div','adm-foot');
+    foot.appendChild(abtn(coffee?'분류 저장':'말머리 저장','prim',function(){ saveCats(kind); },
+                          coffee?'adm-catssave':'adm-bcatssave'));
+    foot.appendChild(abtn('되돌리기',null,function(){ renderAdmin(); }));
+    sec.appendChild(foot);
+    return sec;
+  }
+  function collectCats(box){
+    var out=[];
+    kidList(box).forEach(function(r){
+      if(!r.querySelector) return;
+      var lab=r.querySelector('.in-catlabel'), id=r.querySelector('.in-catid');
+      var label=((lab&&lab.value)||'').replace(/^\s+|\s+$/g,'');
+      if(!label) return;
+      out.push({id:((id&&id.value)||'').replace(/^\s+|\s+$/g,''),label:label});
+    });
+    return out;
+  }
+  function saveCats(kind){
+    var coffee=(kind==='coffee');
+    var box=$('#'+(coffee?'adm-cats':'adm-bcats')+'-rows');
+    if(!box) return;
+    var cats=collectCats(box);
+    var noteId=coffee?'acat-note':'bcat-note';
+    if(!cats.length){ showNote(noteId,'분류 이름을 한 개 이상 적어 주세요.'); return; }
+    var btn=$('#'+(coffee?'adm-catssave':'adm-bcatssave')); setBusy(btn,true,'저장 중…');
+    apiAdmin(coffee?'api/admin/coffee-cats':'api/admin/board-cats',{cats:cats}).then(function(j){
+      setBusy(btn,false);
+      var saved=(j.cats||cats).map(function(c){ return {id:String(c.id),label:String(c.label)}; });
+      if(coffee){
+        S.coffeeCats=saved;
+        if(S.admData){ S.admData.coffee_cats=saved; S.admData.products=j.products||S.admData.products; }
+        if(window.ECL_CATS) window.ECL_CATS(saved);
+        if(window.ECL && S.admData) window.ECL.setProducts(S.admData.products||[]);
+        if(S.admEditing){ var ed=S.admEditing; if(!cats.some(function(c){ return c.id===ed.cat; })) S.admEditing=null; }
+        renderAdmin();
+        toast(j.moved?('분류를 저장했습니다. 상품 '+j.moved+'종을 첫 분류로 옮겼습니다.'):'커피 분류를 저장했습니다.');
+      } else {
+        S.boardCats=saved;
+        if(S.admData) S.admData.board_cats=saved;
+        setBoardCats(saved);
+        renderAdmin();
+        toast('게시판 말머리를 저장했습니다.');
+      }
+    }).catch(function(err){
+      setBusy(btn,false);
+      if(!S.admin){ closeM('adminpanel'); openAdminLogin(); return; }
+      showNote(noteId, err.message||'저장하지 못했습니다.');
+    });
+  }
+  function reorderProduct(p,dir){
+    apiAdmin('api/admin/products/reorder',{id:p.id,dir:dir}).then(function(j){
+      if(S.admData) S.admData.products=j.products||[];
+      renderAdmin();
+      if(window.ECL) window.ECL.setProducts(j.products||[]);
+      toast(dir==='up'?'한 칸 위로 옮겼습니다.':'한 칸 아래로 옮겼습니다.');
+    }).catch(function(err){
+      if(!S.admin){ closeM('adminpanel'); openAdminLogin(); return; }
+      toast(err.message||'순서를 바꾸지 못했습니다.');
+    });
+  }
   function paneCoffee(){
     var pane=$('#adm-pane'); pane.innerHTML='';
     if(S.admEditing) return paneProductForm();
@@ -4226,13 +4704,14 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var h=el('h4',null,'커피 상품'); h.appendChild(el('em',null,list.length+'종')); head.appendChild(h);
     head.appendChild(abtn('+ 새 상품','prim',function(){ S.admEditing={}; S.admPendingImg=null; renderAdmin(); },'adm-new'));
     pane.appendChild(head);
-    pane.appendChild(paneNote('저장하면 홈의 COFFEE 목록과 SELECTED BEANS(대표 3종)에 바로 반영됩니다.'));
+    pane.appendChild(paneNote('저장하면 홈의 COFFEE 목록과 SELECTED BEANS(대표 3종)에 바로 반영됩니다. ▲▼로 진열 순서를 바꿀 수 있습니다.'));
+    pane.appendChild(catBox('coffee'));
     var ul=el('ul','adm-list'); ul.id='adm-products';
     if(!list.length) ul.appendChild(el('li',null,'아직 상품이 없습니다. “+ 새 상품”으로 등록해 주세요.'));
-    list.forEach(function(p){ ul.appendChild(productRow(p)); });
+    list.forEach(function(p,i){ ul.appendChild(productRow(p,i,list.length)); });
     pane.appendChild(ul);
   }
-  function productRow(p){
+  function productRow(p,idx,total){
     var li=el('li');
     var th=el('div','adm-thumb');
     if(p.img){ var im=document.createElement('img'); im.src=p.img; im.alt=''; th.appendChild(im); }
@@ -4245,6 +4724,15 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     mid.appendChild(sub);
     li.appendChild(mid);
     var acts=el('div','adm-acts2');
+    var up=el('button','adm-mv','▲'); up.type='button';
+    up.setAttribute('data-mv','up'); up.setAttribute('aria-label',(p.name||'')+' 위로 옮기기');
+    if(!idx) up.disabled=true;
+    up.addEventListener('click',function(){ reorderProduct(p,'up'); });
+    var dn=el('button','adm-mv','▼'); dn.type='button';
+    dn.setAttribute('data-mv','down'); dn.setAttribute('aria-label',(p.name||'')+' 아래로 옮기기');
+    if(idx===total-1) dn.disabled=true;
+    dn.addEventListener('click',function(){ reorderProduct(p,'down'); });
+    acts.appendChild(up); acts.appendChild(dn);
     acts.appendChild(abtn('수정',null,function(){ S.admEditing=p; S.admPendingImg=null; renderAdmin(); }));
     acts.appendChild(abtn('삭제','del',function(){ confirmProductDelete(p); }));
     li.appendChild(acts);
@@ -4298,9 +4786,11 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     form.appendChild(head);
     form.appendChild(paneNote(isNew?'등록하면 홈의 COFFEE 목록 맨 아래에 붙습니다.':'고친 내용은 저장을 눌러야 반영됩니다.'));
 
-    form.appendChild(fld('분류',selEl('ap-cat',ADM_CATS,ed.cat||'blend'),'ap-cat',true));
+    form.appendChild(fld('분류',selEl('ap-cat',S.coffeeCats.map(function(c){ return [c.id,c.label]; }),ed.cat||(S.coffeeCats[0]||{id:'blend'}).id),'ap-cat',true));
     form.appendChild(fld('상품명',inp('ap-name',ed.name||'','예) 피넛버터 블렌드'),'ap-name',true));
     form.appendChild(fld('영문명',inp('ap-en',ed.en||'','Peanut Butter Blend'),'ap-en'));
+    form.appendChild(fld('배전도',inp('ap-roast',ed.roast||'','예) 미디엄 다크'),'ap-roast'));
+    form.appendChild(fld('산지·배합',inp('ap-origin',ed.origin||'','예) 브라질 세하도 · 과테말라 안티구아'),'ap-origin'));
     form.appendChild(fld('테이스팅 노트',inp('ap-notes',ed.notes||'','Peanut · Roasted Almond · Butter'),'ap-notes'));
     form.appendChild(fld('한 줄 요약',inp('ap-summary',ed.summary||'','고소한 · 산미 없음 · 진한 바디'),'ap-summary'));
     var desc=document.createElement('textarea'); desc.id='ap-desc'; desc.value=ed.desc||'';
@@ -4346,7 +4836,19 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(pvImg){ var pim=document.createElement('img'); pim.src=pvImg; pim.alt=''; box.appendChild(pim); }
     else box.appendChild(el('span',null,'EMBLEM'));
     pv.appendChild(box);
-    var side=el('div'); side.appendChild(imgSel);
+    var side=el('div'); side.style.flex='1 1 190px';
+    var isUrl=!!(ed.img&&/^https?:\/\//i.test(String(ed.img)));
+    var urlIn=inp('ap-imgurl',isUrl?ed.img:'','https://… 사진 주소를 넣거나 아래에서 고르세요');
+    side.appendChild(fld('사진 주소(URL)',urlIn,'ap-imgurl'));
+    urlIn.addEventListener('change',function(){
+      var v=(urlIn.value||'').replace(/^\s+|\s+$/g,'');
+      if(!v) return;
+      S.admPendingImg=null;
+      var b=$('#ap-pv');
+      if(b){ b.innerHTML=''; var im2=document.createElement('img'); im2.src=v; im2.alt=''; b.appendChild(im2); }
+      if(imgSel) imgSel.value='';
+    });
+    side.appendChild(imgSel);
     var lab=el('label','adm-file','내 기기 사진 올리기');
     var file=document.createElement('input'); file.type='file'; file.accept='image/*'; file.id='ap-file';
     lab.appendChild(file);
@@ -4359,6 +4861,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         var b=$('#ap-pv');
         if(b){ b.innerHTML=''; var im=document.createElement('img'); im.src=dataUrl; im.alt=''; b.appendChild(im); }
         if(imgSel){ if(!$$('#ap-img option[value="__upload__"]').length){ imgSel.appendChild(selOpt('__upload__','올린 사진 (새로 고름)')); } imgSel.value='__upload__'; }
+        var u0=$('#ap-imgurl'); if(u0) u0.value='';
         showNote('ap-note','1:1 정사각형(800×800)으로 준비했습니다. 저장을 누르면 상품 사진이 됩니다.');
       });
     });
@@ -4368,6 +4871,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     imgSec.appendChild(el('p','adm-hint','사진을 고르면 1:1 정사각형으로 자르는 화면이 열립니다. 어느 비율의 사진을 올려도 800×800으로 저장됩니다.'));
     imgSec.appendChild(fld('이미지 설명(선택)',inp('ap-caption',ed.imgCaption||'','EARLY COFFEE LAB'),'ap-caption'));
     form.appendChild(imgSec);
+
+    /* 구매 링크 */
+    form.appendChild(fld('구매 링크(선택)',inp('ap-buyurl',ed.buy_url||'','https://smartstore.naver.com/early-/products/…'),'ap-buyurl'));
 
     /* 대표 3종 */
     S.admFeat=!!ed.featured;
@@ -4412,10 +4918,14 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     });
     var imgSel=$('#ap-img');
     var imgVal=imgSel?imgSel.value:'';
+    var imgUrl=($('#ap-imgurl')&&$('#ap-imgurl').value||'').replace(/^\s+|\s+$/g,'');
     var payload={
       cat:$('#ap-cat').value,
       name:$('#ap-name').value.trim(),
       en:$('#ap-en').value.trim(),
+      roast:($('#ap-roast')?$('#ap-roast').value.trim():''),
+      origin:($('#ap-origin')?$('#ap-origin').value.trim():''),
+      buy_url:($('#ap-buyurl')?$('#ap-buyurl').value.trim():''),
       notes:$('#ap-notes').value.trim(),
       summary:$('#ap-summary').value.trim(),
       desc:$('#ap-desc').value.trim(),
@@ -4423,8 +4933,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       imgCaption:$('#ap-caption').value.trim(),
       featured:!!S.admFeat
     };
-    if(imgVal && imgVal!=='__upload__'){ payload.img=imgVal; }
-    else if(S.admPendingImg){ payload.imgData=S.admPendingImg; payload.img=''; }
+    if(S.admPendingImg){ payload.imgData=S.admPendingImg; payload.img=''; }
+    else if(imgUrl){ payload.img=imgUrl; }
+    else if(imgVal && imgVal!=='__upload__'){ payload.img=imgVal; }
     else if(imgVal==='__upload__'){ payload.img=''; }
     else { payload.img=''; payload.dropImg=true; }
     if(S.admEditing&&S.admEditing.id) payload.id=S.admEditing.id;
@@ -4804,7 +5315,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   function postRow(p){
     var li=el('li');
     var mid=el('div');
-    var c=CATS[p.cat]||{label:'글'};
+    var c=catOf(p.cat);
     mid.appendChild(el('div','adm-nm',p.title||'(제목 없음)'));
     mid.appendChild(el('div','adm-sub',c.label+' · '+(p.author||'익명')+(fmtDate(p.created_at)?' · '+fmtDate(p.created_at):'')));
     li.appendChild(el('div','adm-thumb'));
@@ -4823,6 +5334,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     head.appendChild(abtn('+ 공지 작성','prim',function(){ S.admPost='new'; renderAdmin(); },'adm-postnew'));
     pane.appendChild(head);
     pane.appendChild(paneNote('관리자로는 글의 비밀번호 없이 바로 고치고 지울 수 있습니다.'));
+    pane.appendChild(catBox('board'));
     var ul=el('ul','adm-list'); ul.id='adm-posts';
     var list=S.admData.posts||[];
     if(!list.length) ul.appendChild(el('li',null,'아직 글이 없습니다.'));
@@ -4834,7 +5346,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var form=el('div','adm-form');
     var head=el('div','adm-head'); head.appendChild(el('h4',null,post?'글 수정':'공지 작성')); form.appendChild(head);
     if(!post) form.appendChild(paneNote('공지·로스팅 노트는 작성자를 “얼리 커피랩”으로 두면 사업자 표시가 붙습니다.'));
-    form.appendChild(fld('분류',selEl('ac-cat',[['notice','공지'],['roast','로스팅 노트'],['review','사업자 문의·후기']],post?post.cat:'notice'),'ac-cat',true));
+    form.appendChild(fld('분류',selEl('ac-cat',catOptions(),post?post.cat:(S.boardCats[0]||{id:'notice'}).id),'ac-cat',true));
     form.appendChild(fld('제목',inp('ac-title',post?post.title:'','제목을 적어 주세요'),'ac-title',true));
     form.appendChild(fld('작성자',inp('ac-author',post?post.author:'얼리 커피랩','예) 얼리 커피랩'),'ac-author'));
     var body=document.createElement('textarea'); body.id='ac-body'; body.value=post?post.body:'';
@@ -5184,6 +5696,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(!j || !Array.isArray(j.posts)) throw new Error('nobackend');
     S.net=true; setPosts(j.posts); syncNote();
     if(Array.isArray(j.products) && window.ECL) window.ECL.setProducts(j.products);
+    applyLoadExtra(j);
     if(S.member) api('api/me',null).then(function(m){ if(m&&m.member){ S.member=m.member; persist(); renderAcc(); } }).catch(function(err){
       /* 이 기기에 남은 로그인이 서버에서 더는 유효하지 않으면(만료·삭제) 조용히 로그아웃한다 */
       if(LIVE && err && err.status===401){ S.token=null; S.member=null; persist(); renderAcc(); renderB2B(); }
@@ -5453,13 +5966,36 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       if(b) openModal(b.getAttribute('data-id'));
     });
   }
-  $$('.chip').forEach(function(c){
-    c.addEventListener('click',function(){
-      $$('.chip').forEach(function(o){ o.setAttribute('aria-pressed', o===c?'true':'false'); });
-      filter=c.getAttribute('data-filter');
+  var chipBox=$('#coffee .filters');
+  if(chipBox){
+    chipBox.addEventListener('click',function(e){
+      var t=e.target; if(!t||!t.closest) return;
+      var c=t.closest('.chip'); if(!c) return;
+      $$('.chip',chipBox).forEach(function(o){ o.setAttribute('aria-pressed', o===c?'true':'false'); });
+      filter=c.getAttribute('data-filter')||'all';
       applyFilter();
     });
-  });
+  }
+  /* 커피 분류(전체 + 동적) — 서버의 coffee_cats 로 칩을 다시 그린다 */
+  function coffeeChip(id,label){
+    var b=document.createElement('button'); b.className='chip'; b.type='button';
+    b.setAttribute('data-filter',id); b.setAttribute('aria-pressed', filter===id?'true':'false');
+    b.textContent=label; return b;
+  }
+  function setCoffeeCats(list){
+    var box=$('#coffee .filters'); if(!box) return;
+    var cats=[];
+    (list||[]).forEach(function(c){ if(c&&c.id&&c.label) cats.push({id:String(c.id),label:String(c.label)}); });
+    if(!cats.length) return;
+    var keep=false;
+    for(var i=0;i<cats.length;i++){ if(cats[i].id===filter) keep=true; }
+    if(!keep) filter='all';
+    box.innerHTML='';
+    box.appendChild(coffeeChip('all','전체'));
+    cats.forEach(function(c){ box.appendChild(coffeeChip(c.id,c.label)); });
+    applyFilter();
+  }
+  window.ECL_CATS=setCoffeeCats;
 
   /* 처음 그리기 — 서버가 준 products 가 있으면 그것으로, 없으면 내장 기본값으로 */
   if(window.initialData && Array.isArray(window.initialData.products) && window.initialData.products.length){
@@ -5495,12 +6031,16 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       img.style.display=''; img.src='assets/emblem.png'; img.alt=''; img.style.width='46%'; img.style.height='auto'; img.style.opacity='.9';
     }
     var spec=$('#m-spec'); spec.innerHTML='';
-    (p.details||[]).forEach(function(d){
+    function specRow(k,v){
+      if(!v) return;
       var tr=document.createElement('tr');
-      var th=document.createElement('th'); th.textContent=d[0];
-      var td=document.createElement('td'); td.textContent=d[1];
+      var th=document.createElement('th'); th.textContent=k;
+      var td=document.createElement('td'); td.textContent=v;
       tr.appendChild(th); tr.appendChild(td); spec.appendChild(tr);
-    });
+    }
+    specRow('배전도', p.roast||'');
+    specRow('산지·배합', p.origin||'');
+    (p.details||[]).forEach(function(d){ specRow(d[0], d[1]); });
     var buys=$('#m-buys'); buys.innerHTML='';
     p.sizes.forEach(function(s){
       if(s[2]){
@@ -5521,6 +6061,14 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         buys.appendChild(row);
       }
     });
+    /* 구매 링크(관리자에서 넣은 주소) — 용량별 스마트스토어 번호와 별개로 전체 상품 페이지를 연다 */
+    if(p.buy_url){
+      var ba=document.createElement('a');
+      ba.setAttribute('href',p.buy_url); ba.setAttribute('target','_blank');
+      ba.setAttribute('rel','noopener'); ba.className='buyall';
+      ba.appendChild(document.createTextNode('구매 페이지 열기'));
+      buys.appendChild(ba);
+    }
     modal.hidden=false;
     requestAnimationFrame(function(){modal.classList.add('open');});
     document.body.style.overflow='hidden';
@@ -5943,17 +6491,68 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     });
   }
 
+  /* ---------- 지도 준비 상태 ----------
+     카카오 SDK 는 파트너스 탭을 열었을 때(또는 화면이 놀 때 미리) 받는다.
+     받는 동안에는 폴백 목록 대신 "지도를 불러오는 중입니다…" 만 보여 주고,
+     폴백은 (1) 앱·보기 전용이거나 (2) SDK 를 정말 못 받았을 때만 쓴다. */
+  var sdkState='idle';                     /* idle | loading | ok | fail */
+
+  function partnersVisible(){
+    var p=$('#page-partners');
+    if(!p || p.hasAttribute('hidden') || !p.classList.contains('on')) return false;
+    var shell=$('#pt-map-shell');
+    return !!(shell && shell.offsetWidth);
+  }
+
+  function startSdk(){
+    var shell=$('#pt-map-shell');
+    if(sdkState==='ok') return true;
+    if(sdkState==='fail') return false;
+    if(sdkState==='idle'){
+      sdkState='loading';
+      if(shell && !map) shell.classList.add('is-loading');
+      loadKakaoMap(function(ok){
+        sdkState = ok ? 'ok' : 'fail';
+        if(shell) shell.classList.remove('is-loading');
+        if(ok){ if(partnersVisible() && !map && !initMap()) showFallback(); }
+        else showFallback();
+      });
+    }
+    return false;                          /* 아직 오는 중 */
+  }
+
+  function ensureMap(){
+    var shell=$('#pt-map-shell'); if(!shell) return;
+    if(!window.ECL_LIVE){                   /* 앱 안·보기 전용: 외부 지도를 부르지 않는다 */
+      shell.classList.remove('is-loading');
+      showFallback();
+      return;
+    }
+    if(map){ try{ map.relayout(); }catch(e){} if(!fitted) fitPins(pinPoints()); return; }
+    if(!startSdk()) return;                 /* 오는 중이거나, 실패해서 이미 폴백 */
+    if(!initMap()) showFallback();
+  }
+
   function boot(){
     if(!$('#page-partners')) return;
     wire();
     dataReady(function(){
-      if(!window.ECL_LIVE) return;            /* 앱 안·보기 전용: 외부 지도를 부르지 않는다 */
-      loadKakaoMap(function(ok){ if(ok) initMap(); else showFallback(); });
+      if(!window.ECL_LIVE){ showFallback(); return; }
+      if(partnersVisible()){ ensureMap(); return; }
+      /* 파트너스 탭을 열기 전에 SDK 를 미리 받아 둔다 — 화면에는 아무것도 띄우지 않는다 */
+      var pre=function(){ if(!map && sdkState==='idle') startSdk(); };
+      try{
+        if(window.requestIdleCallback) window.requestIdleCallback(pre,{timeout:4000});
+        else setTimeout(pre,1500);
+      }catch(e){ setTimeout(pre,1500); }
     });
   }
 
   window.addEventListener('hashchange',function(){
-    if(!map && window.ECL_LIVE && kakaoReady()){ mapTries=0; initMap(); return; }
+    if(window.ECL_LIVE && !map){
+      if(partnersVisible()){ mapTries=0; ensureMap(); }
+      return;
+    }
     if(map) setTimeout(function(){ try{ map.relayout(); }catch(e){} if(!fitted) fitPins(pinPoints()); },90);
   });
   window.addEventListener('resize',function(){ if(map){ try{ map.relayout(); }catch(e){} } },{passive:true});
