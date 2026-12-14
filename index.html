@@ -3491,9 +3491,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     $('#mpf-bizno').hidden=!biz; $('#mpf-manager').hidden=!biz;
     $('#mp-tobiz').hidden=biz;
     $('#mpf-cur').hidden=!p.has_password; $('#mpf-wpw').hidden=!p.has_password;
+    var pv=socName(p.auth_provider)?socName(p.auth_provider)+'로':'카카오·구글로';
     $('#mp-pwhint').textContent=p.has_password
       ? '비밀번호를 바꾸려면 지금 쓰는 비밀번호를 먼저 적어 주세요.'
-      : (socName(p.auth_provider)||'카카오·글로')+' 가입한 계정은 아직 비밀번호가 없습니다. 새 비밀번호를 정하면 같은 이메일로도 로그인할 수 있습니다.';
+      : pv+' 가입한 계정은 아직 비밀번호가 없습니다. 새 비밀번호를 정하면 같은 이메일로도 로그인할 수 있습니다.';
     noteIn('mp-note',S.mpNote||'');
   }
   function loadMypage(){
