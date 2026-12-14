@@ -98,6 +98,44 @@ section[id]{scroll-margin-top:var(--nav)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-3px) rotate(-45deg);width:22px}
 
+/* ---------- PC 메가메뉴 (모모스커피 스타일 — 상단 메뉴 아래로 내려오는 전체 폭 크림 패널) ----------
+   .menu 안에 있어 폰(드로어)에서는 함께 숨는다. 열고 닫는 일과 열 자리 계산은 아래 스크립트가 한다. */
+#mega{
+  position:absolute;left:0;right:0;top:100%;
+  background:var(--cream);color:var(--green);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 34px 60px -34px rgba(8,43,17,.42);
+  padding:clamp(24px,2.6vw,36px) 0 clamp(26px,2.9vw,40px);
+  opacity:0;visibility:hidden;transform:translateY(-12px);
+  transition:opacity .32s ease,transform .5s cubic-bezier(.16,1,.3,1),visibility .32s;
+}
+#mega.open{opacity:1;visibility:visible;transform:none}
+.topbar.mopen{background:var(--cream);color:var(--green);border-bottom-color:transparent}
+#mega .mega-in{position:relative;height:0}
+#mega .mega-col{position:absolute;top:0;left:0;width:120px;transition:opacity .3s ease}
+#mega .mh{margin:0 0 13px;padding:0 0 10px;border-bottom:1px solid var(--line-soft);transition:border-color .3s}
+#mega .mh .en{display:block;font-family:var(--latin);font-size:8.5px;font-weight:400;letter-spacing:.28em;line-height:1;color:rgba(13,68,26,.42);margin:0 0 8px;transition:color .3s}
+#mega .mh .ko{display:block;font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1.2;color:var(--green)}
+#mega ul{list-style:none;margin:0;padding:0}
+#mega li{margin:0;padding:0}
+#mega a{
+  position:relative;display:inline-block;max-width:100%;opacity:1;
+  padding:5px 0;font-family:var(--sans);font-size:12.5px;font-weight:400;letter-spacing:-.005em;
+  line-height:1.5;color:rgba(13,68,26,.72);white-space:normal;word-break:keep-all;
+  transition:color .25s;
+}
+#mega a::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+#mega a:hover{color:var(--brown);opacity:1}
+#mega a:hover::after{transform:scaleX(1)}
+#mega .mega-col.is-cur .mh{border-bottom-color:rgba(13,68,26,.55)}
+#mega .mega-col.is-cur .mh .en{color:var(--brown)}
+#mega[data-cur] .mega-col{opacity:.55}
+#mega[data-cur] .mega-col.is-cur{opacity:1}
+#mega .mega-col.is-cur a{color:rgba(13,68,26,.9)}
+.menu a.hot{opacity:1}
+.menu a.hot::after{transform:scaleX(1)}
+
 /* ---------- drawer (프릳츠 스타일 — 크림 바탕 · 딥그린 글씨 · 한글 | ENGLISH) ---------- */
 .drawer{
   position:fixed;inset:0;z-index:90;background:var(--cream);color:var(--green);
@@ -1138,6 +1176,69 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       <a href="#partners"><span class="kr">파트너 매장</span><span class="en">PARTNERS</span></a>
       <a href="#community"><span class="kr">커뮤니티</span><span class="en">COMMUNITY</span></a>
       <a href="#contact"><span class="kr">문의 · 안내</span><span class="en">CONTACT</span></a>
+      <!-- PC 메가메뉴 — 상단 메뉴에 마우스를 올리면 아래로 내려온다(폰은 #drawer 사용) -->
+      <div class="mega" id="mega" aria-label="하위 메뉴" aria-hidden="true">
+        <div class="mega-in">
+          <div class="mega-col" data-mi="0">
+            <p class="mh"><span class="en">MAIN</span><span class="ko">홈</span></p>
+            <ul>
+              <li><a href="#main">메인 화면</a></li>
+              <li><a href="https://smartstore.naver.com/early-" target="_blank" rel="noopener">스마트스토어</a></li>
+            </ul>
+          </div>
+          <div class="mega-col" data-mi="1">
+            <p class="mh"><span class="en">BRAND</span><span class="ko">브랜드 소개</span></p>
+            <ul>
+              <li><a href="#brand">브랜드 소개</a></li>
+              <li><a href="#process">로스팅 철학</a></li>
+              <li><a href="#contact">오시는 길</a></li>
+            </ul>
+          </div>
+          <div class="mega-col" data-mi="2">
+            <p class="mh"><span class="en">COFFEE</span><span class="ko">원두 · 상점</span></p>
+            <ul data-mcats="coffee">
+              <li><a href="#coffee" data-mfilter="coffee:all">전체 원두</a></li>
+              <li><a href="#coffee" data-mfilter="coffee:blend">블렌드</a></li>
+              <li><a href="#coffee" data-mfilter="coffee:single">싱글 오리진</a></li>
+              <li><a href="#coffee" data-mfilter="coffee:decaf">디카페인</a></li>
+              <li><a href="#coffee" data-mfilter="coffee:drip">드립백</a></li>
+            </ul>
+          </div>
+          <div class="mega-col" data-mi="3">
+            <p class="mh"><span class="en">WHOLESALE</span><span class="ko">납품 · 컨설팅</span></p>
+            <ul>
+              <li><a href="#wholesale">원두 납품 안내</a></li>
+              <li><a href="#b2b">도매 단가표</a></li>
+              <li><a href="#sample">10원 샘플 신청</a></li>
+              <li><a href="#consulting">상담 문의</a></li>
+            </ul>
+          </div>
+          <div class="mega-col" data-mi="4">
+            <p class="mh"><span class="en">PARTNERS</span><span class="ko">파트너 매장</span></p>
+            <ul>
+              <li><a href="#partners">파트너 지도</a></li>
+              <li><a href="#pt-cards">매장 목록</a></li>
+            </ul>
+          </div>
+          <div class="mega-col" data-mi="5">
+            <p class="mh"><span class="en">COMMUNITY</span><span class="ko">커뮤니티</span></p>
+            <ul data-mcats="board">
+              <li><a href="#community" data-mfilter="board:all">전체 글</a></li>
+              <li><a href="#community" data-mfilter="board:notice">공지</a></li>
+              <li><a href="#community" data-mfilter="board:roast">로스팅 노트</a></li>
+              <li><a href="#community" data-mfilter="board:review">사업자 문의·후기</a></li>
+            </ul>
+          </div>
+          <div class="mega-col" data-mi="6">
+            <p class="mh"><span class="en">CONTACT</span><span class="ko">문의 · 안내</span></p>
+            <ul>
+              <li><a href="#consulting">납품 · 컨설팅 문의</a></li>
+              <li><a href="#contact">연락처 · 오시는 길</a></li>
+              <li><a href="tel:01084531330">전화 상담</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </nav>
     <div class="acc" id="acc" aria-label="회원 메뉴">
       <button type="button" data-auth="login">LOGIN</button>
@@ -1355,7 +1456,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         </div>
       </div>
 
-      <div class="process rv">
+      <div class="process rv" id="process">
         <div class="step"><span class="n">01</span><h4>생두 선택</h4><p>샘플을 볶아 향과 밸런스를 확인합니다.</p></div>
         <div class="step"><span class="n">02</span><h4>프로파일 설계</h4><p>원두에 맞는 온도와 시간을 잡습니다.</p></div>
         <div class="step"><span class="n">03</span><h4>당일 로스팅</h4><p>주문이 들어온 날 볶습니다.</p></div>
@@ -1426,7 +1527,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
             <li><span class="dash"></span><span>매장 장비에 맞춘 분쇄도·레시피 상담</span></li>
           </ul>
         </div>
-        <div class="ws-card rv">
+        <div class="ws-card rv" id="sample">
           <p class="lbl">FOR CAFÉS</p>
           <h3>사업자 원두 샘플</h3>
           <p class="sub">Start with a small sample</p>
@@ -2351,6 +2452,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     renderBoardChips();
     syncPostCatSelect();
     renderPosts();
+    if(window.ECL_MEGA) window.ECL_MEGA.sync();
   }
   /* ---------- 페이지 문구·사진 (관리자 PAGES) ----------
      data-site-key 가 달린 자리에 서버의 site_content 를 적는다. 빈 값은 손대지 않아 기본 문구가 남는다. */
@@ -5864,8 +5966,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   /* topbar */
   var bar=$('#topbar'), hero=$('.hero'), dock=$('#dock');
   var PAGE_NAMES=['main','brand','coffee','wholesale','partners','community','contact'];
-  var PAGE_ALIAS={consulting:'wholesale', b2b:'wholesale'};
-  var pageEls={}, links=$$('.menu a');
+  var PAGE_ALIAS={consulting:'wholesale', b2b:'wholesale', process:'brand', sample:'wholesale', 'pt-cards':'partners'};
+  var pageEls={};
+  /* 상단 메뉴의 일곱 링크만 — 메가메뉴(#mega) 안의 하위 링크는 빼다 */
+  var links=$$('.menu a').filter(function(a){ return !a.closest('#mega'); });
   $$('main .page').forEach(function(p){
     var n=p.getAttribute('data-page'); if(n) pageEls[n]=p;
   });
@@ -5982,6 +6086,170 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   burger.addEventListener('click',function(){setDrawer(!drawer.classList.contains('open'));});
   $('#dclose').addEventListener('click',function(){setDrawer(false); burger.focus();});
   $$('#drawer nav a').forEach(function(a){a.addEventListener('click',function(){setDrawer(false);});});
+
+  /* ---------- PC 메가메뉴 (모모스커피 스타일) ----------
+     상단 메뉴에 마우스를 올리면 헤더 바로 아래로 전체 폭 크림 패널이 내려오고,
+     각 메뉴 항목 자리에 그 항목의 하위 링크 열이 나란히 선다. 열 자리는 지금 화면의
+     상단 메뉴 위치를 재서 잡고(창 크기가 바뀌면 다시 잡는다), 원두 분류·게시판 말머리 열은
+     관리자가 고친 분류(칩)를 그대로 다시 그리고 누르면 그 칩을 눌러 준다. */
+  (function(){
+    var top=$('#topbar'), mega=$('#mega'), menu=$('#topbar .menu');
+    if(!top||!mega||!menu) return;
+    var inner=mega.querySelector('.mega-in');
+    var cols=$$('#mega .mega-col');
+    var tops=$$('#topbar .menu a').filter(function(a){ return !a.closest('#mega'); });
+    if(!inner||!cols.length) return;
+    var cur=-1, closeTimer=null, scrollY0=0;
+
+    function isWide(){
+      if(document.documentElement.classList.contains('pc-view')) return true;
+      return (window.innerWidth||0)>=1024;
+    }
+    function cats(kind){
+      return kind==='coffee' ? {sel:'#coffee .filters .chip', attr:'data-filter', page:'coffee', all:'전체 원두'}
+                             : {sel:'.cb-filters .bchip', attr:'data-bcat', page:'community', all:'전체 글'};
+    }
+    /* 관리자가 고친 분류·말머리를 하위 링크로 다시 그린다 */
+    function sync(){
+      ['coffee','board'].forEach(function(kind){
+        var box=mega.querySelector('[data-mcats="'+kind+'"]');
+        if(!box) return;
+        var c=cats(kind);
+        box.innerHTML='';
+        function add(label,id){
+          var li=document.createElement('li'), a=document.createElement('a');
+          a.setAttribute('href','#'+c.page); a.textContent=label;
+          a.setAttribute('data-mfilter',kind+':'+id);
+          li.appendChild(a); box.appendChild(li);
+        }
+        add(c.all,'all');
+        $$(c.sel).forEach(function(b){
+          var id=b.getAttribute(c.attr)||'';
+          var label=(b.textContent||'').replace(/^\s+|\s+$/g,'');
+          if(!id||id==='all'||!label) return;
+          add(label,id);
+        });
+      });
+      place();
+    }
+    /* 열을 지금 화면의 상단 메뉴 항목들 아래로 나란히 놓는다 */
+    function place(){
+      if(!isWide()||!inner) return;
+      var html=document.documentElement;
+      var z=parseFloat(html.style.zoom)||1; if(!(z>0)) z=1;
+      var vw=html.clientWidth||window.innerWidth||1280;
+      var origin=inner.getBoundingClientRect().left;
+      var minW=vw>=1400?116:(vw>=1180?110:102);
+      var lefts=[], i, r, want, L;
+      for(i=0;i<cols.length;i++){
+        r=tops[i]?tops[i].getBoundingClientRect():null;
+        want=r?((r.left-origin)/z):(lefts.length?lefts[i-1]+minW:0);
+        L=(i===0)?want:Math.max(want,lefts[i-1]+minW);
+        lefts.push(L);
+      }
+      var last=lefts.length-1, maxRight=vw-40;
+      if(lefts[last]+minW>maxRight){
+        var shift=lefts[last]+minW-maxRight;
+        for(i=0;i<=last;i++) lefts[i]-=shift;
+        if(lefts[0]<20){ var back=20-lefts[0]; for(i=0;i<=last;i++) lefts[i]+=back; }
+      }
+      var h=0;
+      for(i=0;i<cols.length;i++){
+        var w=(i<last)?(lefts[i+1]-lefts[i]-10):minW;
+        cols[i].style.left=Math.round(lefts[i])+'px';
+        cols[i].style.width=Math.round(w)+'px';
+        cols[i].style.top='0px';
+        h=Math.max(h, cols[i].offsetHeight||0);
+      }
+      inner.style.height=(h||0)+'px';
+    }
+    function setCur(i){
+      cur=(typeof i==='number')?i:-1;
+      for(var k=0;k<cols.length;k++) cols[k].classList.toggle('is-cur',k===cur);
+      if(cur<0){ mega.removeAttribute('data-cur'); }
+      else { mega.setAttribute('data-cur',String(cur)); }
+      tops.forEach(function(a,k){ a.classList.toggle('hot',k===cur); });
+    }
+    function open(i){
+      if(!isWide()) return;
+      if(closeTimer){ clearTimeout(closeTimer); closeTimer=null; }
+      place();
+      setCur(i);
+      mega.classList.add('open');
+      mega.setAttribute('aria-hidden','false');
+      top.classList.add('mopen');
+      scrollY0=window.pageYOffset||0;
+    }
+    function close(){
+      if(closeTimer){ clearTimeout(closeTimer); closeTimer=null; }
+      if(!mega.classList.contains('open')) return;
+      mega.classList.remove('open');
+      mega.setAttribute('aria-hidden','true');
+      top.classList.remove('mopen');
+      setCur(-1);
+    }
+    function scheduleClose(){
+      if(closeTimer) clearTimeout(closeTimer);
+      closeTimer=setTimeout(function(){ closeTimer=null; close(); },210);
+    }
+
+    tops.forEach(function(a,i){
+      a.addEventListener('mouseenter',function(){ open(i); });
+      a.addEventListener('focus',function(){ open(i); });
+      a.addEventListener('click',function(){ close(); });
+    });
+    /* 패널 안으로 들어오면 닫지 않고 유지한다 */
+    mega.addEventListener('mouseenter',function(){
+      if(closeTimer){ clearTimeout(closeTimer); closeTimer=null; }
+      else if(isWide()&&!mega.classList.contains('open')){ open(cur); }
+    });
+    cols.forEach(function(c,i){
+      c.addEventListener('mouseenter',function(){ if(mega.classList.contains('open')) setCur(i); });
+    });
+    mega.addEventListener('mouseleave',scheduleClose);
+    menu.addEventListener('mouseleave',scheduleClose);
+    top.addEventListener('mouseleave',scheduleClose);
+    /* 패널의 하위 링크 — 원두 분류·게시판 말머리는 해당 칩을 눌러 고른다 */
+    mega.addEventListener('click',function(e){
+      var t=e.target, a=(t&&t.closest)?t.closest('a'):null;
+      if(!a) return;
+      var f=a.getAttribute('data-mfilter');
+      if(f){
+        var i=f.indexOf(':'), kind=f.slice(0,i), id=f.slice(i+1), c=cats(kind);
+        var chip=null, all=document.querySelectorAll(c.sel);
+        for(var k=0;k<all.length;k++){
+          if((all[k].getAttribute(c.attr)||'')===id){ chip=all[k]; break; }
+        }
+        if(chip&&chip.click) chip.click();
+      }
+      close();
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Escape'||!mega.classList.contains('open')) return;
+      var back=cur>=0&&tops[cur]?tops[cur]:null;
+      close();
+      if(back&&back.focus) back.focus({preventScroll:true});
+    });
+    document.addEventListener('focusin',function(e){
+      var t=e.target;
+      if(t&&t.closest&&t.closest('#topbar')) return;
+      if(mega.classList.contains('open')) close();
+    });
+    window.addEventListener('scroll',function(){
+      if(!mega.classList.contains('open')) return;
+      if(Math.abs((window.pageYOffset||0)-scrollY0)>28) close();
+    },{passive:true});
+    var rt=null;
+    window.addEventListener('resize',function(){
+      if(rt) clearTimeout(rt);
+      rt=setTimeout(function(){ rt=null; place(); },140);
+    },{passive:true});
+    if(document.fonts&&document.fonts.ready&&document.fonts.ready.then){
+      document.fonts.ready.then(function(){ place(); });
+    }
+    sync();
+    window.ECL_MEGA={sync:sync, open:open, close:close, isOpen:function(){ return mega.classList.contains('open'); }};
+  })();
 
   /* reveal */
   var io=null;
@@ -6141,6 +6409,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     box.appendChild(coffeeChip('all','전체'));
     cats.forEach(function(c){ box.appendChild(coffeeChip(c.id,c.label)); });
     applyFilter();
+    if(window.ECL_MEGA) window.ECL_MEGA.sync();
   }
   window.ECL_CATS=setCoffeeCats;
 
