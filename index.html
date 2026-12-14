@@ -1016,6 +1016,17 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
   .acc button{font-size:12px;padding:8px 12px}
   .acc .who{font-size:12px}
 }
+/* 회원 영역 — 커진 메뉴 자리를 지키려고 PC 헤더에서는 태그 · 이름 · 로그아웃만 남긴다.
+   MY PAGE 글자와 가운데점은 감추고, 이름 길이는 창 폭에 맞춰 줄인다. */
+@media (min-width:900px){
+  .acc .who .mp{display:none}
+  .acc .dot{display:none}
+  .acc .who{max-width:clamp(96px,11vw,190px)}
+}
+/* ADMIN 은 넓은 화면(1440px~ )에서만 헤더에 — 그 아래 폭에서는 푸터·드로어의 '관리자'로 연다 */
+@media (max-width:1439px){
+  .acc .adm{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
