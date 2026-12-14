@@ -76,7 +76,11 @@ section[id]{scroll-margin-top:var(--nav)}
 .brand{display:flex;align-items:center;flex:none}
 .brand-wide{display:block;height:clamp(34px,5vw,42px);width:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(13,68,26,.14);transition:box-shadow .45s}
 .topbar.solid .brand-wide{box-shadow:0 0 0 1px rgba(13,68,26,.14)}
-.menu{display:none;align-items:center;gap:clamp(20px,2.5vw,40px)}
+.menu{display:none;align-items:center;gap:clamp(22px,2.4vw,38px)}
+/* 아래 메가 열의 왼쪽 끝을 이 글자들의 왼쪽 끝에 맞추므로, 좁은 '홈' 과 '커뮤니티' 뒤는
+   그 열의 가장 긴 하위 링크('스마트스토어'·'사업자 문의·후기')가 다음 열과 겹치지 않을 만큼 넓게 둔다. */
+.menu > a:nth-child(1){margin-right:clamp(48px,3.4vw,58px)}
+.menu > a:nth-child(6){margin-right:clamp(24px,2.1vw,32px)}
 .menu a{
   position:relative;display:flex;align-items:center;
   padding:8px 0;opacity:.86;white-space:nowrap;
@@ -110,12 +114,10 @@ section[id]{scroll-margin-top:var(--nav)}
   transition:opacity .32s ease,transform .5s cubic-bezier(.16,1,.3,1),visibility .32s;
 }
 #mega.open{opacity:1;visibility:visible;transform:none}
-.topbar.mopen{background:var(--cream);color:var(--green);border-bottom-color:transparent}
+/* 패널을 열어도 상단 바 아래 얇은 구분선 하나는 그대로 둔다(모모스커피와 같은 결) */
+.topbar.mopen{background:var(--cream);color:var(--green);border-bottom-color:var(--line-soft)}
 #mega .mega-in{position:relative;height:0}
 #mega .mega-col{position:absolute;top:0;left:0;width:120px;transition:opacity .3s ease}
-#mega .mh{margin:0 0 13px;padding:0 0 10px;border-bottom:1px solid var(--line-soft);transition:border-color .3s}
-#mega .mh .en{display:block;font-family:var(--latin);font-size:8.5px;font-weight:400;letter-spacing:.28em;line-height:1;color:rgba(13,68,26,.42);margin:0 0 8px;transition:color .3s}
-#mega .mh .ko{display:block;font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1.2;color:var(--green)}
 #mega ul{list-style:none;margin:0;padding:0}
 #mega li{margin:0;padding:0}
 #mega a{
@@ -128,8 +130,6 @@ section[id]{scroll-margin-top:var(--nav)}
   transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1)}
 #mega a:hover{color:var(--brown);opacity:1}
 #mega a:hover::after{transform:scaleX(1)}
-#mega .mega-col.is-cur .mh{border-bottom-color:rgba(13,68,26,.55)}
-#mega .mega-col.is-cur .mh .en{color:var(--brown)}
 #mega[data-cur] .mega-col{opacity:.55}
 #mega[data-cur] .mega-col.is-cur{opacity:1}
 #mega .mega-col.is-cur a{color:rgba(13,68,26,.9)}
@@ -1071,10 +1071,12 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
   .burger{display:inline-flex}
   .drawer{display:flex}
 }
-/* 1024~1150px 는 간격·글자를 조금 줄여 한 줄을 지킨다(로그인 상태 포함) */
+/* 1024~1150px 는 간격·글자를 조금 줄여 한 줄을 지킨다(로그인 상태 포함).
+   메가 열의 가장 긴 하위 링크도 이 폭에서 한 줄에 들어가게 글자를 12px 로 낮춘다. */
 @media (min-width:1024px) and (max-width:1150px){
-  .menu{gap:clamp(12px,1.3vw,18px)}
-  .menu a .kr{font-size:13.5px}
+  .bar{padding:0 20px}
+  .menu a .kr{font-size:13px}
+  #mega a{font-size:12px}
   .acc button{font-size:12px;padding:8px 12px}
   .acc .who{font-size:12px}
 }
@@ -1180,14 +1182,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       <div class="mega" id="mega" aria-label="하위 메뉴" aria-hidden="true">
         <div class="mega-in">
           <div class="mega-col" data-mi="0">
-            <p class="mh"><span class="en">MAIN</span><span class="ko">홈</span></p>
             <ul>
               <li><a href="#main">메인 화면</a></li>
               <li><a href="https://smartstore.naver.com/early-" target="_blank" rel="noopener">스마트스토어</a></li>
             </ul>
           </div>
           <div class="mega-col" data-mi="1">
-            <p class="mh"><span class="en">BRAND</span><span class="ko">브랜드 소개</span></p>
             <ul>
               <li><a href="#brand">브랜드 소개</a></li>
               <li><a href="#process">로스팅 철학</a></li>
@@ -1195,7 +1195,6 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
             </ul>
           </div>
           <div class="mega-col" data-mi="2">
-            <p class="mh"><span class="en">COFFEE</span><span class="ko">원두 · 상점</span></p>
             <ul data-mcats="coffee">
               <li><a href="#coffee" data-mfilter="coffee:all">전체 원두</a></li>
               <li><a href="#coffee" data-mfilter="coffee:blend">블렌드</a></li>
@@ -1205,7 +1204,6 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
             </ul>
           </div>
           <div class="mega-col" data-mi="3">
-            <p class="mh"><span class="en">WHOLESALE</span><span class="ko">납품 · 컨설팅</span></p>
             <ul>
               <li><a href="#wholesale">원두 납품 안내</a></li>
               <li><a href="#b2b">도매 단가표</a></li>
@@ -1214,14 +1212,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
             </ul>
           </div>
           <div class="mega-col" data-mi="4">
-            <p class="mh"><span class="en">PARTNERS</span><span class="ko">파트너 매장</span></p>
             <ul>
               <li><a href="#partners">파트너 지도</a></li>
               <li><a href="#pt-cards">매장 목록</a></li>
             </ul>
           </div>
           <div class="mega-col" data-mi="5">
-            <p class="mh"><span class="en">COMMUNITY</span><span class="ko">커뮤니티</span></p>
             <ul data-mcats="board">
               <li><a href="#community" data-mfilter="board:all">전체 글</a></li>
               <li><a href="#community" data-mfilter="board:notice">공지</a></li>
@@ -1230,7 +1226,6 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
             </ul>
           </div>
           <div class="mega-col" data-mi="6">
-            <p class="mh"><span class="en">CONTACT</span><span class="ko">문의 · 안내</span></p>
             <ul>
               <li><a href="#consulting">납품 · 컨설팅 문의</a></li>
               <li><a href="#contact">연락처 · 오시는 길</a></li>
@@ -6131,31 +6126,27 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       });
       place();
     }
-    /* 열을 지금 화면의 상단 메뉴 항목들 아래로 나란히 놓는다 */
+    /* 열을 지금 화면의 상단 메뉴 항목들 아래로 나란히 놓는다.
+       열마다 위 메뉴 글자의 왼쪽 끝과 정확히 같은 x 에 두고(고정 간격으로 밀지 않는다),
+       열 폭은 다음 열의 왼쪽 끝까지로 잡아 서로 겹치지 않게 한다. */
     function place(){
       if(!isWide()||!inner) return;
       var html=document.documentElement;
       var z=parseFloat(html.style.zoom)||1; if(!(z>0)) z=1;
       var vw=html.clientWidth||window.innerWidth||1280;
       var origin=inner.getBoundingClientRect().left;
-      var minW=vw>=1400?116:(vw>=1180?110:102);
-      var lefts=[], i, r, want, L;
+      var lefts=[], i, r, L;
       for(i=0;i<cols.length;i++){
         r=tops[i]?tops[i].getBoundingClientRect():null;
-        want=r?((r.left-origin)/z):(lefts.length?lefts[i-1]+minW:0);
-        L=(i===0)?want:Math.max(want,lefts[i-1]+minW);
-        lefts.push(L);
+        L=r?((r.left-origin)/z):(lefts.length?lefts[i-1]+120:0);
+        lefts.push(Math.round(L*100)/100);
       }
-      var last=lefts.length-1, maxRight=vw-40;
-      if(lefts[last]+minW>maxRight){
-        var shift=lefts[last]+minW-maxRight;
-        for(i=0;i<=last;i++) lefts[i]-=shift;
-        if(lefts[0]<20){ var back=20-lefts[0]; for(i=0;i<=last;i++) lefts[i]+=back; }
-      }
-      var h=0;
+      var maxRight=vw-24, h=0;
       for(i=0;i<cols.length;i++){
-        var w=(i<last)?(lefts[i+1]-lefts[i]-10):minW;
-        cols[i].style.left=Math.round(lefts[i])+'px';
+        var w = (i<cols.length-1) ? (lefts[i+1]-lefts[i]-10)
+                                 : Math.min(132, Math.max(96, maxRight-lefts[i]));
+        if(!(w>40)) w=40;
+        cols[i].style.left=lefts[i]+'px';
         cols[i].style.width=Math.round(w)+'px';
         cols[i].style.top='0px';
         h=Math.max(h, cols[i].offsetHeight||0);
