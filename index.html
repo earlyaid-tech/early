@@ -447,8 +447,9 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .sheet-x{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:19px;line-height:1;color:var(--green);flex:none}
 .sheet-x:hover{background:rgba(13,68,26,.07)}
 .sheet-body{display:grid;grid-template-columns:1fr}
-.sheet-media{position:relative;background:var(--cream2);aspect-ratio:1/1;overflow:hidden}
-.sheet-media img{width:100%;height:100%;object-fit:cover}
+.sheet-media{position:relative;background:var(--cream2);aspect-ratio:1/1;overflow:hidden;min-width:0}
+.sheet-media img{width:100%;height:100%;object-fit:contain;display:block}
+.sheet-media.cover img{object-fit:cover}
 .sheet-media.contain img{object-fit:contain}
 .sheet-media .cap{position:absolute;left:12px;bottom:10px;font-size:8.5px;letter-spacing:.2em;color:rgba(250,247,237,.85);background:rgba(8,43,17,.55);padding:4px 8px}
 .sheet-media.mono{display:grid;place-items:center}
@@ -598,7 +599,7 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .social-btn.kakao .mk{background:#FEE500;color:#3C1E1E}
 .social-btn.google .mk{background:#fff;border:1px solid var(--line);color:#4285F4}
 .social-btn[hidden]{display:none}
-.social-row.gsi{grid-template-columns:1fr}
+.social-row.gsi{grid-template-columns:1fr 1fr}
 .gsi-slot{display:flex;justify-content:center;min-height:44px}
 .gsi-slot[hidden]{display:none}
 .social-note{font-size:9.5px;line-height:1.7;color:rgba(34,34,34,.4);margin:0 0 18px;word-break:keep-all}
@@ -648,12 +649,16 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .auth-links{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 0;font-size:11px;color:rgba(34,34,34,.5)}
 .auth-links button{padding:2px 0;border-bottom:1px solid rgba(34,34,34,.16);color:rgba(34,34,34,.62);transition:color .3s,border-color .3s}
 .auth-links button:hover{color:var(--green);border-bottom-color:rgba(13,68,26,.45)}
-.auth2 .social-row{display:flex;justify-content:center;position:relative;margin:0;min-height:48px}
-.round-google{position:relative;z-index:2;width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid rgba(34,34,34,.16);display:grid;place-items:center;transition:box-shadow .3s,border-color .3s}
-.round-google:hover{border-color:rgba(34,34,34,.32);box-shadow:0 4px 14px rgba(8,43,17,.12)}
-.round-google svg{width:20px;height:20px}
-.round-google.busy{opacity:.55}
-.gsi-slot{position:absolute;left:50%;top:0;margin-left:-24px;width:48px;height:48px;overflow:hidden;border-radius:50%;opacity:0;z-index:3;cursor:pointer}
+.auth2 .social-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;margin:0;min-height:44px}
+.soc-pill{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 8px;border-radius:8px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;background:#fff;border:1px solid rgba(34,34,34,.16);color:#222;transition:box-shadow .3s,border-color .3s,filter .25s}
+.soc-pill:hover{border-color:rgba(34,34,34,.32);box-shadow:0 4px 14px rgba(8,43,17,.12)}
+.soc-pill:active{transform:translateY(1px)}
+.soc-pill.google svg{width:17px;height:17px;flex:none;display:block}
+.soc-pill.naver{background:#03C75A;border-color:#03C75A;color:#fff}
+.soc-pill.naver:hover{filter:brightness(.97);border-color:#03C75A;box-shadow:0 6px 16px rgba(3,199,90,.28)}
+.soc-pill.naver .mk{width:17px;height:17px;border-radius:50%;background:#fff;color:#03C75A;display:grid;place-items:center;font-size:11px;font-weight:800;line-height:1;flex:none;font-family:var(--sans)}
+.soc-pill.busy{opacity:.55}
+.gsi-slot{position:absolute;left:0;top:0;width:calc(50% - 4px);height:44px;overflow:hidden;border-radius:8px;opacity:0;z-index:3;cursor:pointer}
 .gsi-slot[hidden]{display:none}
 .gsi-slot iframe{max-width:none}
 .auth2 .social-note{margin:14px 0 0;text-align:center;font-size:9.5px;line-height:1.75;color:rgba(34,34,34,.38)}
@@ -962,13 +967,15 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .pt-pop .hd{display:flex;align-items:center;gap:9px;margin-bottom:2px}
 .pt-pop .hd .pt-logo{width:34px;height:34px}
 .pt-pop .hd .tx{min-width:0;display:grid;gap:1px}
-.pt-pop{position:relative;display:grid;gap:4px;min-width:178px;max-width:262px;padding:13px 30px 13px 14px;background:var(--cream);border:1px solid var(--line-soft)}
+.pt-pop{position:relative;display:grid;gap:4px;min-width:178px;max-width:min(262px,82vw);box-sizing:border-box;white-space:normal;padding:13px 30px 13px 14px;background:var(--cream);border:1px solid var(--line-soft)}
+.pt-pop>*{min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+.pt-pop .nm,.pt-pop .ad,.pt-pop .bn{min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
 .pt-pop-x{position:absolute;top:5px;right:5px;width:22px;height:22px;padding:0;border:0;background:none;display:grid;place-items:center;font-size:15px;line-height:1;color:rgba(34,34,34,.42);cursor:pointer;transition:color .25s}
 .pt-pop-x:hover{color:var(--green)}
 .pt-pop .kd{font-size:8px;letter-spacing:.2em;color:var(--brown)}
-.pt-pop .nm{font-family:var(--serif);font-size:14px;color:var(--green);line-height:1.5;word-break:keep-all}
-.pt-pop .ad{font-size:10.5px;line-height:1.7;color:rgba(34,34,34,.6);margin:0;word-break:keep-all}
-.pt-pop .bn{font-size:11px;line-height:1.7;color:rgba(34,34,34,.78);margin:0;word-break:keep-all}
+.pt-pop .nm{font-family:var(--serif);font-size:14px;color:var(--green);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.pt-pop .ad{font-size:10.5px;line-height:1.7;color:rgba(34,34,34,.6);margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.pt-pop .bn{font-size:11px;line-height:1.7;color:rgba(34,34,34,.78);margin:0;word-break:keep-all;overflow-wrap:anywhere}
 .pt-pop .lk{display:flex;gap:5px;margin-top:4px}
 .pt-pin{background:none;border:0;padding:0;margin:0;display:grid;place-items:center;width:34px;height:34px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pt-pin span{display:block;width:20px;height:20px;border-radius:50%;background:var(--green);border:3px solid var(--cream);box-shadow:0 2px 10px rgba(8,43,17,.42);transition:transform .22s}
@@ -989,8 +996,9 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
   .dark .ws-grid,.ws-grid{grid-template-columns:1.1fr .9fr}
   .form-wrap{grid-template-columns:.9fr 1.1fr;align-items:start}
   .contact-grid{grid-template-columns:1fr 1fr}
-  .sheet-body{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
-  .sheet-media{aspect-ratio:auto;min-height:380px;align-self:stretch}
+  .sheet-body{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+  /* 사진은 어떤 비율이 와도 1:1 칸 안에 다 들어오게(잘리지 않게) 두고, 오른쪽 설명이 길면 가운데에 둔다 */
+  .sheet-media{aspect-ratio:1/1;min-height:0;height:auto;align-self:center;max-height:70svh}
   .sheet{border-radius:4px;max-height:88svh}
   .modal{align-items:center;padding:28px}
 }
@@ -1077,8 +1085,8 @@ html.pc-view .brand-top{grid-template-columns:1.15fr .85fr}
 html.pc-view .dark .ws-grid,html.pc-view .ws-grid{grid-template-columns:1.1fr .9fr}
 html.pc-view .form-wrap{grid-template-columns:.9fr 1.1fr;align-items:start}
 html.pc-view .contact-grid{grid-template-columns:1fr 1fr}
-html.pc-view .sheet-body{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
-html.pc-view .sheet-media{aspect-ratio:auto;min-height:380px;align-self:stretch}
+html.pc-view .sheet-body{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+html.pc-view .sheet-media{aspect-ratio:1/1;min-height:0;height:auto;align-self:center;max-height:70svh}
 html.pc-view .sheet{border-radius:4px;max-height:88vh}
 html.pc-view .modal{align-items:center;padding:28px}
 html.pc-view .area{grid-template-columns:70px 250px 1fr;gap:6px 22px;align-items:baseline}
@@ -1846,12 +1854,17 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
 
       <div class="auth-or"><span>또는</span></div>
       <div class="social-row" id="social-row">
-        <button class="round-google" type="button" id="soc-google" data-soc="google" aria-label="구글로 로그인 또는 회원가입">
+        <button class="soc-pill google" type="button" id="soc-google" data-soc="google" aria-label="구글로 로그인 또는 회원가입">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>구글로 계속하기</span>
+        </button>
+        <button class="soc-pill naver" type="button" id="soc-naver" data-soc="naver" aria-label="네이버로 로그인 또는 회원가입">
+          <span class="mk" aria-hidden="true">N</span>
+          <span>네이버로 계속하기</span>
         </button>
         <div class="gsi-slot" id="gsi-slot" hidden></div>
       </div>
-      <p class="social-note">구글 계정으로도 1초 만에 시작할 수 있습니다. 연락처와 사업자 정보는 MY PAGE에서 언제든 채울 수 있습니다.</p>
+      <p class="social-note">구글·네이버 계정으로도 1초 만에 시작할 수 있습니다. 연락처와 사업자 정보는 MY PAGE에서 언제든 채울 수 있습니다.</p>
     </div>
   </div>
 </div>
@@ -3280,8 +3293,11 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     ul.innerHTML='';
     var list=S.posts.filter(function(p){ return S.filter==='all'||p.cat===S.filter; });
     if(!list.length){
-      var empty=el('li','cb-empty', S.filter==='all'?'아직 글이 없습니다. 첫 글을 남겨 주세요.':'이 분류에는 아직 글이 없습니다.');
+      var empty=el('li','cb-empty', (S.net===false && !S.posts.length)
+        ? (LIVE ? '서버에 연결하지 못해 글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.' : '지금은 글을 불러오지 못했습니다.')
+        : (S.filter==='all'?'아직 글이 없습니다. 첫 글을 남겨 주세요.':'이 분류에는 아직 글이 없습니다.'));
       ul.appendChild(empty);
+      ul.classList.add('in');
       return;
     }
     list.forEach(function(p){
@@ -3300,11 +3316,14 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       b.addEventListener('click',function(){ openPost(p); });
       li.appendChild(b); ul.appendChild(li);
     });
+    /* 목록을 그렸으면 화면에 보이는 상태로 둔다 — 등장 애니메이션이 늦게 걸려도
+       글이 숨은 채로 남지 않게 한다 */
+    ul.classList.add('in');
   }
   function refreshPosts(){
     if(S.net===false) return;
     api('api/load').then(function(j){
-      if(j && Array.isArray(j.posts)){ S.net=true; setPosts(j.posts); syncNote(); }
+      if(j && Array.isArray(j.posts)){ S.net=true; applyLoadExtra(j); setPosts(j.posts); syncNote(); }
       if(j && Array.isArray(j.products) && window.ECL) window.ECL.setProducts(j.products);
       applyLoadExtra(j);
     }).catch(function(err){ offline(err); syncNote(); });
@@ -3422,6 +3441,13 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(d.length>3) return d.slice(0,3)+'-'+d.slice(3);
     return d;
   }
+  function phoneFmt(v){
+    var d=digits(v).slice(0,11);
+    if(d.length===11) return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+    if(d.length===10) return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+    if(d.length>7) return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+    return d;
+  }
   function mpLabel(t){ return t==='business'?'사업자회원':'일반회원'; }
   function openMypage(){
     if(!S.member){ closeM('auth'); openAuth('login'); return; }
@@ -3467,7 +3493,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     $('#mpf-cur').hidden=!p.has_password; $('#mpf-wpw').hidden=!p.has_password;
     $('#mp-pwhint').textContent=p.has_password
       ? '비밀번호를 바꾸려면 지금 쓰는 비밀번호를 먼저 적어 주세요.'
-      : '카카오·구글로 가입한 계정은 아직 비밀번호가 없습니다. 새 비밀번호를 정하면 같은 이메일로도 로그인할 수 있습니다.';
+      : (socName(p.auth_provider)||'카카오·글로')+' 가입한 계정은 아직 비밀번호가 없습니다. 새 비밀번호를 정하면 같은 이메일로도 로그인할 수 있습니다.';
     noteIn('mp-note',S.mpNote||'');
   }
   function loadMypage(){
@@ -3654,10 +3680,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   function socialCrypto(){
     return !!(window.crypto&&crypto.subtle&&crypto.getRandomValues&&window.TextEncoder);
   }
+  function socName(p){ return p==='naver'?'네이버':(p==='kakao'?'카카오':(p==='google'?'구글':'')); }
+  function socMark(p){ return p==='naver'?'N':(p==='kakao'?'K':'G'); }
   function socialStart(provider){
-    var label=provider==='kakao'?'카카오':'구글';
+    var label=socName(provider)||'소셜';
     if(!LIVE){
-      notice('소셜 로그인은 홈페이지에서','카카오·구글 로그인은 early-inc.com 홈페이지에서 쓸 수 있습니다. Pickle 앱 화면에서는 이메일로 로그인해 주세요.',[
+      notice('소셜 로그인은 홈페이지에서','카카오·구글·네이버 로그인은 early-inc.com 홈페이지에서 쓸 수 있습니다. Pickle 앱 화면에서는 이메일로 로그인해 주세요.',[
         {label:'이메일로 로그인',prim:true,fn:function(){ openAuth('login'); }},
         {label:'닫기',fn:function(){}}
       ]);
@@ -3671,6 +3699,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       googleStart();
       return;
     }
+    if(provider==='naver'){
+      naverStart();
+      return;
+    }
     fetch(SB_URL+'/auth/v1/settings',{headers:{'apikey':SB_KEY}}).then(function(r){ return r.json(); }).then(function(j){
       if(!(j&&j.external&&j.external[provider])){ socialNotReady(label); return; }
       socialRedirect(provider);
@@ -3679,7 +3711,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     });
   }
   function socialRedirect(provider){
-    var label=provider==='kakao'?'카카오':'구글';
+    var label=socName(provider)||'소셜';
     var verifier=b64url(crypto.getRandomValues(new Uint8Array(32)));
     var state=b64url(crypto.getRandomValues(new Uint8Array(12)));
     crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)).then(function(d){
@@ -3690,6 +3722,75 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         +'&code_challenge_method=s256&state='+encodeURIComponent(state);
       window.location.href=url;
     }).catch(function(){ socialNotReady(label); });
+  }
+  /* ---------- 네이버 로그인 (네이버 OAuth → Supabase Edge Function naver-auth) ----------
+     네이버는 Supabase Auth 기본 제공자가 아니라서, code 를 Edge Function 이 토큰·프로필로 바꾸고
+     DB 가 서명한 payload 를 돌려준다. 브라우저는 그 payload+sig 로 rpc_naver_login 을 부른다. */
+  var NAVER_CLIENT_ID='r3kvl4jXYwyzRiCE2D1p';
+  var NAVER_KEY='ecl.naver';
+  var NAVER_EDGE=SB_URL+'/functions/v1/naver-auth';
+  function naverSaved(){
+    try{ return JSON.parse(sessionStorage.getItem(NAVER_KEY)||'null'); }catch(e){ return null; }
+  }
+  function naverClear(){ try{ sessionStorage.removeItem(NAVER_KEY); }catch(e){} }
+  function naverStart(){
+    if(!LIVE) return;
+    if(!socialCrypto()){ noteIn('login-note','네이버 로그인을 시작할 수 없습니다. https 주소로 열어 주세요.'); return; }
+    var state=b64url(crypto.getRandomValues(new Uint8Array(16)));
+    try{ sessionStorage.setItem(NAVER_KEY,JSON.stringify({s:state,t:(new Date()).getTime()})); }catch(e){}
+    var url='https://nid.naver.com/oauth2.0/authorize?response_type=code'
+      +'&client_id='+encodeURIComponent(NAVER_CLIENT_ID)
+      +'&redirect_uri='+encodeURIComponent(siteUrl())
+      +'&state='+encodeURIComponent(state);
+    window.location.href=url;
+  }
+  function rpcNaver(fn,args){
+    return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',cache:'no-store',
+      headers:{'apikey':SB_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify(args||{})}).then(function(r){
+      return r.text().then(function(t){
+        var j={}; try{ j=JSON.parse(t); }catch(e){}
+        if(!r.ok){
+          var msg=String((j&&(j.message||j.error))||('네이버 로그인 확인에 실패했습니다 ('+r.status+')'));
+          if(/PT410/.test(msg)||/시간이 지났/.test(msg)) msg='네이버 로그인 확인 시간이 지났습니다. 다시 로그인해 주세요.';
+          else if(/PT403/.test(msg)||/맞지 않습니다/.test(msg)) msg='네이버 로그인 확인 값이 맞지 않습니다. 다시 시도해 주세요.';
+          else if(/PT503/.test(msg)) msg='네이버 로그인이 아직 준비되지 않았습니다. 얼리 커피랩으로 문의해 주세요.';
+          var err=new Error(msg); err.status=r.status; throw err;
+        }
+        return j;
+      });
+    });
+  }
+  function naverReturn(code,state){
+    notice('네이버 로그인 확인 중','네이버 계정 확인을 마치고 있습니다. 잠시만 기다려 주세요.',[{label:'닫기',fn:function(){}}]);
+    fetch(NAVER_EDGE,{method:'POST',cache:'no-store',
+      headers:{'Content-Type':'application/json','apikey':SB_KEY},
+      body:JSON.stringify({code:code,state:state||''})}).then(function(r){
+      return r.text().then(function(t){
+        var j={}; try{ j=JSON.parse(t); }catch(e){}
+        if(!r.ok||!j||!j.ok) throw new Error((j&&j.error)||('네이버 로그인 확인에 실패했습니다 ('+r.status+')'));
+        return j;
+      });
+    }).then(function(j){
+      if(!j.payload||!j.sig) throw new Error('네이버 로그인 확인 값을 받지 못했습니다. 다시 시도해 주세요.');
+      S.nv={payload:j.payload,sig:j.sig};
+      return rpcNaver('rpc_naver_login',{p_payload:j.payload,p_sig:j.sig});
+    }).then(function(j){
+      closeM('notice');
+      if(j&&j.exists&&j.token){
+        S.token=j.token; S.member=j.member; S.wholesale=null; S.mpProfile=null; S.mpLoaded=false; S.nv=null; persist();
+        afterAuth(j.member); toast('네이버 계정으로 로그인되었습니다.');
+      }else{
+        openSocialJoin(j&&j.profile);
+      }
+    }).catch(function(e){
+      closeM('notice'); S.nv=null;
+      notice('네이버 로그인을 마치지 못했습니다',(e&&e.message)||'잠시 뒤 다시 시도해 주세요.',[
+        {label:'다시 시도',prim:true,fn:function(){ openAuth('login'); }},
+        {label:'이메일로 로그인',fn:function(){ openAuth('login'); }},
+        {label:'닫기',fn:function(){}}
+      ]);
+    });
   }
   /* ---------- 구글 로그인 (Google Identity Services → Supabase id_token) ----------
      Supabase /auth/v1/authorize 경유 대신 GIS 에서 id_token 을 직접 받아
@@ -3880,6 +3981,27 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     try{ q=new URLSearchParams((window.location&&window.location.search)||''); }catch(e){ return; }
     var code=q.get('code'), err=q.get('error')||q.get('error_code');
     if(!code && !err) return;
+    /* 네이버에서 돌아온 주소(?code=&state=) — 시작할 때 저장한 state 와 같을 때만 처리한다 */
+    var nv=naverSaved();
+    if(nv && nv.s && q.get('state')===nv.s){
+      naverClear();
+      cleanQuery();
+      if(err || !code){
+        var ndesc=String(q.get('error_description')||'')+' '+String(err||'');
+        var ntext=/access_denied|cancel/i.test(ndesc)
+          ? '네이버 로그인을 취소하셨습니다. 다시 시도하거나 이메일로 로그인해 주세요.'
+          : '네이버 쪽에서 확인이 끝나지 않았습니다. 다시 시도하거나 이메일로 로그인해 주세요.';
+        notice('네이버 로그인을 마치지 못했습니다',ntext,[
+          {label:'다시 시도',prim:true,fn:function(){ openAuth('login'); }},
+          {label:'이메일로 로그인',fn:function(){ openAuth('login'); }},
+          {label:'닫기',fn:function(){}}
+        ]);
+        return;
+      }
+      S.nv=null;
+      naverReturn(code,q.get('state'));
+      return;
+    }
     var saved=null;
     try{ saved=JSON.parse(sessionStorage.getItem(OAUTH_KEY)||'null'); }catch(e){}
     try{ sessionStorage.removeItem(OAUTH_KEY); }catch(e){}
@@ -3939,15 +4061,17 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   }
   function openSocialJoin(p){
     p=p||{};
+    var prov=(p.provider==='naver')?'naver':(p.provider==='kakao'?'kakao':'google');
+    if(prov!=='naver') S.nv=null;
     S.sjProfile=p; S.sjType='general';
     noteIn('sj-note','');
     var box=$('#sj-account');
     if(box){
       box.innerHTML='';
-      box.appendChild(el('span','mk',p.provider==='kakao'?'K':'G'));
+      box.appendChild(el('span','mk',socMark(prov)));
       var d=el('div');
-      d.appendChild(el('b','',p.name||(p.provider==='kakao'?'카카오 계정':'구글 계정')));
-      d.appendChild(el('span','',(p.email||'이메일 미제공')+' · '+(p.provider==='kakao'?'카카오':'구글')+' 로그인'));
+      d.appendChild(el('b','',p.name||(socName(prov)||'소셜')+' 계정'));
+      d.appendChild(el('span','',(p.email||'이메일 미제공')+' · '+(socName(prov)||'소셜')+' 로그인'));
       box.appendChild(d);
     }
     /* 이메일 칸은 늘 보이고, 소셜에서 받은 값은 읽기 전용으로 채운다 */
@@ -3959,13 +4083,15 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       if(needEmail) ei.removeAttribute('readonly'); else ei.setAttribute('readonly','');
     }
     bad('sjf-email',false); bad('sjf-name',false); bad('sjf-phone',false);
-    if(needEmail) noteIn('sj-note','카카오 계정에서 이메일을 받지 못했습니다. 얼리 커피랩에 쓸 이메일을 적어 주세요(주문·문의 확인에 씁니다).');
+    if(needEmail) noteIn('sj-note',(socName(prov)||'소셜')+' 계정에서 이메일을 받지 못했습니다. 얼리 커피랩에 쓸 이메일을 적어 주세요(주문·문의 확인에 씁니다).');
     S.sjAvatar=p.avatarUrl||'';
     paintAvatar('sj-av',S.sjAvatar,p.name);
     $('#sj-name').value=p.name||'';
-    $('#sj-phone').value=''; $('#sj-bizname').value=''; $('#sj-bizno').value=''; $('#sj-manager').value='';
+    /* 네이버는 연락처·생년월일까지 확인해 주므로 미리 채워 둔다(고칠 수 있다) */
+    $('#sj-phone').value=phoneFmt(p.phone||'');
+    $('#sj-bizname').value=''; $('#sj-bizno').value=''; $('#sj-manager').value='';
     $('#sj-address').value=''; $('#sj-address2').value=''; $('#sj-referrer').value='';
-    setBirth('sj-birth-y','sj-birth-m','sj-birth-d','');
+    setBirth('sj-birth-y','sj-birth-m','sj-birth-d',p.birthDate||'');
     setGender('sj-gender','');
     paintSj();
     openM('socjoin');
@@ -4002,17 +4128,25 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(digits(body.phone).length<8){ bad('sjf-phone',true); ok=false; } else bad('sjf-phone',false);
     if(birthInvalid('sj-birth-y','sj-birth-m','sj-birth-d')){ noteIn('sj-note','생년월일을 다시 골라 주세요.'); ok=false; }
     if(!ok) return;
-    if(!S.socToken){ noteIn('sj-note','소셜 로그인 확인이 끝나지 않았습니다. 창을 닫고 다시 시도해 주세요.'); return; }
+    if(!S.socToken && !(S.nv&&S.nv.payload)){ noteIn('sj-note','소셜 로그인 확인이 끝나지 않았습니다. 창을 닫고 다시 시도해 주세요.'); return; }
     var btn=$('#sj-submit'); setBusy(btn,true,'가입 중…');
-    rpcSocial('rpc_social_complete',{p_type:body.memberType, p_name:body.name||'', p_phone:body.phone,
-      p_biz_name:body.bizName||'', p_biz_no:body.bizNo||'', p_manager:body.manager||'',
-      p_email:body.email||'', p_gender:body.gender||'', p_address:body.address||'',
-      p_address_detail:body.addressDetail||'', p_birth_date:body.birthDate||'',
-      p_referrer:body.referrer||'', p_avatar_url:body.avatarUrl||''}).then(function(j){
+    var done=(S.nv&&S.nv.payload)
+      ? rpcNaver('rpc_naver_complete',{p_payload:S.nv.payload, p_sig:S.nv.sig,
+          p_type:body.memberType, p_name:body.name||'', p_phone:body.phone,
+          p_biz_name:body.bizName||'', p_biz_no:body.bizNo||'', p_manager:body.manager||'',
+          p_email:body.email||'', p_avatar:body.avatarUrl||'', p_birth_date:body.birthDate||'',
+          p_gender:body.gender||'', p_address:body.address||'',
+          p_address_detail:body.addressDetail||'', p_referrer:body.referrer||''})
+      : rpcSocial('rpc_social_complete',{p_type:body.memberType, p_name:body.name||'', p_phone:body.phone,
+          p_biz_name:body.bizName||'', p_biz_no:body.bizNo||'', p_manager:body.manager||'',
+          p_email:body.email||'', p_gender:body.gender||'', p_address:body.address||'',
+          p_address_detail:body.addressDetail||'', p_birth_date:body.birthDate||'',
+          p_referrer:body.referrer||'', p_avatar_url:body.avatarUrl||''});
+    done.then(function(j){
       setBusy(btn,false);
       if(!(j&&j.token)) throw new Error('가입을 마치지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
       S.token=j.token; S.member=j.member; S.wholesale=null; S.mpProfile=null; S.mpLoaded=false; persist();
-      S.socToken='';
+      S.socToken=''; S.nv=null;
       closeM('socjoin'); afterAuth(j.member);
     }).catch(function(err){
       setBusy(btn,false);
@@ -5230,6 +5364,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(m.type==='business'){ pair('상호', m.bizName); pair('사업자번호', m.bizNo); pair('담당', m.manager); }
     else { pair('이름', m.name||m.display); }
     pair('연락처', m.phone); pair('이메일', m.email);
+    if(m.auth_provider) pair('로그인', socName(m.auth_provider)||m.auth_provider);
     if(m.gender) pair('성별', m.gender==='female'?'여자':'남자');
     if(m.birthDate) pair('생년월일', m.birthDate);
     var addr=[m.address||'', m.addressDetail||''].filter(Boolean).join(' ');
@@ -5694,9 +5829,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   /* 백엔드가 닿는지 확인 — 보기 전용 링크에서는 실패한다 */
   api('api/load').then(function(j){
     if(!j || !Array.isArray(j.posts)) throw new Error('nobackend');
-    S.net=true; setPosts(j.posts); syncNote();
+    S.net=true; applyLoadExtra(j); setPosts(j.posts); syncNote();
     if(Array.isArray(j.products) && window.ECL) window.ECL.setProducts(j.products);
-    applyLoadExtra(j);
     if(S.member) api('api/me',null).then(function(m){ if(m&&m.member){ S.member=m.member; persist(); renderAcc(); } }).catch(function(err){
       /* 이 기기에 남은 로그인이 서버에서 더는 유효하지 않으면(만료·삭제) 조용히 로그아웃한다 */
       if(LIVE && err && err.status===401){ S.token=null; S.member=null; persist(); renderAcc(); renderB2B(); }
@@ -5769,6 +5903,18 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       el.classList.toggle('on',on);
       if(on) el.removeAttribute('hidden'); else el.setAttribute('hidden','');
     });
+    /* 서브 페이지가 화면에 올라오면 지금 보이는 자리의 등장 요소는 바로 보이게 한다
+       (관찰자 콜백이 늦게 오는 기기에서도 글이 숨은 채로 남지 않게 하는 안전장치) */
+    var shown=pageEls[name];
+    if(shown && window.requestAnimationFrame){
+      window.requestAnimationFrame(function(){
+        var rvs=shown.querySelectorAll('.rv'), vh=window.innerHeight||800;
+        for(var ri=0;ri<rvs.length;ri++){
+          var r=rvs[ri].getBoundingClientRect();
+          if(r.top<vh*0.92 && r.bottom>-40) rvs[ri].classList.add('in');
+        }
+      });
+    }
     curPage=name; curAnchor=anchor||null;
     document.documentElement.setAttribute('data-page',name);
     links.forEach(function(l){
