@@ -489,7 +489,7 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .sheet-media img{width:100%;height:100%;object-fit:contain;display:block}
 .sheet-media.cover img{object-fit:cover}
 .sheet-media.contain img{object-fit:contain}
-.sheet-media .cap{position:absolute;left:12px;bottom:10px;font-size:8.5px;letter-spacing:.2em;color:rgba(250,247,237,.85);background:rgba(8,43,17,.55);padding:4px 8px}
+.sheet-media .cap{display:none}
 .sheet-media.mono{display:grid;place-items:center}
 .sheet-media.mono img{width:44%;height:auto;opacity:.9}
 .sheet-info{padding:clamp(20px,4vw,32px)}
@@ -1796,7 +1796,6 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     <div class="sheet-body">
       <div class="sheet-media" id="m-media">
         <img id="m-img" src="" alt="">
-        <span class="cap" id="m-cap"></span>
       </div>
       <div class="sheet-info">
         <p class="cat" id="m-cat"></p>
@@ -5106,7 +5105,6 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     pv.appendChild(side);
     imgSec.appendChild(pv);
     imgSec.appendChild(el('p','adm-hint','사진을 고르면 1:1 정사각형으로 자르는 화면이 열립니다. 어느 비율의 사진을 올려도 800×800으로 저장됩니다.'));
-    imgSec.appendChild(fld('이미지 설명(선택)',inp('ap-caption',ed.imgCaption||'','EARLY COFFEE LAB'),'ap-caption'));
     form.appendChild(imgSec);
 
     /* 구매 링크 */
@@ -5167,7 +5165,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       summary:$('#ap-summary').value.trim(),
       desc:$('#ap-desc').value.trim(),
       sizes:sizes, details:details,
-      imgCaption:$('#ap-caption').value.trim(),
+      /* 이미지 설명(캡션) 칸은 없앴다 — 상세 화면에 캡션 배지를 쓰지 않으므로 빈 값으로 저장한다 */
+      imgCaption:(function(){ var c=$('#ap-caption'); return (c&&c.value)?c.value.trim():''; })(),
       featured:!!S.admFeat
     };
     if(S.admPendingImg){ payload.imgData=S.admPendingImg; payload.img=''; }
@@ -6431,17 +6430,15 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     $('#m-en').textContent=p.en;
     $('#m-notes').textContent=p.notes;
     $('#m-dsc').textContent=p.desc;
-    var media=$('#m-media'), img=$('#m-img'), cap=$('#m-cap');
+    var media=$('#m-media'), img=$('#m-img');
     media.className='sheet-media';
     media.style.background='';
     img.style.width=''; img.style.height=''; img.style.opacity='';
     if(p.img){
       img.style.display=''; img.src=p.img; img.alt=p.name;
       img.onerror=function(){ img.onerror=null; img.src='assets/emblem.png'; media.classList.add('mono'); };
-      cap.textContent=p.imgCaption||''; cap.style.display='';
       if(p.id==='abaya'||p.id==='peanut'){media.classList.add('contain');}
     } else {
-      cap.style.display='none';
       media.classList.add('mono');
       media.style.background='var(--green)';
       img.style.display=''; img.src='assets/emblem.png'; img.alt=''; img.style.width='46%'; img.style.height='auto'; img.style.opacity='.9';
