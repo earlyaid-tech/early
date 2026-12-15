@@ -7,25 +7,25 @@
 <meta name="theme-color" content="#0D441A">
 <meta name="naver-site-verification" content="df48bc8c07732da43d60c46d9ca8ca106ea02053" />
 <meta name="google-site-verification" content="AcPbA_xOkZjqH1uQey36Ft80Gr6D27FLcu1T5FtZukA" />
-<meta name="description" content="얼리 커피랩(EARLY COFFEE LAB) — 경기도 김포의 스페셜티 커피 로스터리. 당일 로스팅 원두, 드립백, 카페 원두 납품, 카페 창업 컨설팅, 머신 수리. 얼리커피 원두 납품·도매 상담.">
-<meta name="keywords" content="얼리커피, 얼리 커피랩, EARLY COFFEE LAB, 스페셜티 원두, 원두납품, 원두도매, 카페창업컨설팅, 드립백, 김포 로스터리">
+<meta name="description" content="얼리 커피랩(EARLY COFFEE LAB)·얼리 커피로스터스 — 경기도 김포의 스페셜티 커피 로스터리. 주문 후 당일 로스팅한 원두와 드립백, 카페 원두 납품·도매, 카페 창업 컨설팅, 머신 수리.">
+<meta name="keywords" content="얼리커피, 얼리 커피랩, 얼리 커피로스터스, EARLY COFFEE LAB, 스페셜티 원두, 당일 로스팅, 원두납품, 원두도매, 카페창업컨설팅, 드립백, 김포 로스터리">
 <meta name="author" content="얼리 커피랩">
 <link rel="canonical" href="https://early-inc.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EARLY COFFEE LAB">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="얼리 커피랩 | 얼리커피 · 스페셜티 원두납품 · 카페창업컨설팅">
-<meta property="og:description" content="경기도 김포의 스페셜티 커피 로스터리 얼리 커피랩. 당일 로스팅 원두와 드립백, 카페 원두 납품, 카페 창업 컨설팅, 머신 수리까지.">
+<meta property="og:title" content="얼리 커피랩 · 얼리 커피로스터스 | 스페셜티 원두 당일 로스팅 · 원두납품">
+<meta property="og:description" content="경기도 김포의 스페셜티 커피 로스터리 얼리 커피랩·얼리 커피로스터스. 주문 후 당일 로스팅한 원두와 드립백, 카페 원두 납품, 카페 창업 컨설팅, 머신 수리까지.">
 <meta property="og:url" content="https://early-inc.com/">
 <meta property="og:image" content="https://early-inc.com/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="EARLY COFFEE LAB — 얼리 커피랩 스페셜티 커피 로스터리">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="얼리 커피랩 | 얼리커피 · 스페셜티 원두납품 · 카페창업컨설팅">
-<meta name="twitter:description" content="경기도 김포의 스페셜티 커피 로스터리 얼리 커피랩. 원두 납품·도매, 카페 창업 컨설팅, 머신 수리.">
+<meta name="twitter:title" content="얼리 커피랩 · 얼리 커피로스터스 | 스페셜티 원두 당일 로스팅 · 원두납품">
+<meta name="twitter:description" content="경기도 김포의 스페셜티 커피 로스터리 얼리 커피랩. 당일 로스팅 원두와 드립백, 원두 납품·도매, 카페 창업 컨설팅.">
 <meta name="twitter:image" content="https://early-inc.com/assets/og-cover.jpg">
-<title>얼리 커피랩 | 얼리커피 · 스페셜티 원두납품 · 카페창업컨설팅</title>
+<title>얼리 커피랩 · 얼리 커피로스터스 | 스페셜티 원두 당일 로스팅 · 원두납품</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="sitemap" type="application/xml" href="https://early-inc.com/sitemap.xml">
@@ -330,6 +330,14 @@ section[id]{scroll-margin-top:var(--nav)}
 .bean .more{font-size:9px;letter-spacing:.18em;color:rgba(34,34,34,.4)}
 .coffee-note{margin:clamp(20px,3.5vw,28px) 0 0;font-size:11.5px;line-height:1.95;color:rgba(34,34,34,.5);word-break:keep-all}
 .coffee-note a{border-bottom:1px solid rgba(184,107,43,.45);color:var(--brown)}
+/* 원두별 상세 페이지 링크 — 카드(버튼) 대신 크롤러가 따라가는 앵커 목록 */
+.bean-nav{margin:clamp(22px,3.6vw,30px) 0 0;padding-top:clamp(16px,2.4vw,20px);border-top:1px solid var(--line-soft)}
+.bean-nav .bn-lbl{display:block;font-size:8.5px;letter-spacing:.22em;color:var(--brown);margin-bottom:10px}
+.bean-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0}
+.bean-nav li{display:flex;align-items:center}
+.bean-nav li+li::before{content:'·';margin:0 8px;color:rgba(34,34,34,.25)}
+.bean-nav a{font-size:11.5px;letter-spacing:.02em;color:rgba(13,68,26,.82);border-bottom:1px solid rgba(13,68,26,.18)}
+.bean-nav a:hover{color:var(--brown);border-bottom-color:rgba(184,107,43,.45)}
 
 /* ---------- wholesale ---------- */
 section.dark{background:var(--deep);color:var(--cream)}
@@ -777,6 +785,9 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .bview h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,4.2vw,24px);line-height:1.5;margin:0 0 10px;word-break:keep-all}
 .bview .bmeta{font-size:10.5px;letter-spacing:.06em;color:rgba(34,34,34,.45);padding-bottom:18px;border-bottom:1px solid var(--line-soft);margin-bottom:20px;word-break:break-word}
 .bview .btext{margin:0;font-size:14px;line-height:2;color:rgba(34,34,34,.78);white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
+.sheet-info .m-detail{display:block;margin:14px 0 0;font-size:11.5px;letter-spacing:.04em;color:var(--brown);border-bottom:1px solid rgba(184,107,43,.35);padding-bottom:6px;width:fit-content}
+.sheet-info .m-detail[hidden]{display:none}
+.sheet-info .m-detail:hover{border-bottom-color:var(--brown)}
 .bacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line-soft)}
 .bacts button{border:1px solid var(--line);padding:10px 15px;font-size:10px;letter-spacing:.16em;color:rgba(34,34,34,.6);transition:background .3s,color .3s,border-color .3s}
 .bacts button:hover{background:var(--green);border-color:var(--green);color:var(--cream)}
@@ -1497,6 +1508,26 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         <button class="bean" type="button" data-id="sample" data-cat="biz" aria-haspopup="dialog"><span class="bthumb"><img src="assets/pack-zipper.jpg" alt="사업자 원두 샘플" loading="lazy"></span><span class="bbody"><span class="cat">FOR BUSINESS</span><span class="bname">사업자 원두 샘플</span><span class="notes">Peanut Butter · Citrus · Eclipse</span><span class="foot"><span class="p">10원</span><span class="more">자세히</span></span></span></button>
       </div>
 
+      <nav class="bean-nav" aria-label="원두 상세 페이지">
+        <span class="bn-lbl">원두별 상세 페이지</span>
+        <ul>
+          <li><a href="/coffee/peanut/">피넛버터 블렌드</a></li>
+          <li><a href="/coffee/citrus/">시트러스 블렌드</a></li>
+          <li><a href="/coffee/eclipse/">이클립스 디카페인</a></li>
+          <li><a href="/coffee/abaya/">에티오피아 아바야 게이샤</a></li>
+          <li><a href="/coffee/koket/">에티오피아 코케허니 예가체프</a></li>
+          <li><a href="/coffee/kenya/">케냐 라가티 PB TOP</a></li>
+          <li><a href="/coffee/jimma/">에티오피아 짐마게라 포레스트 74112</a></li>
+          <li><a href="/coffee/brazil/">브라질 세하도</a></li>
+          <li><a href="/coffee/acatenango/">과테말라 아카테낭고</a></li>
+          <li><a href="/coffee/tarrazu/">코스타리카 따라주 SHB EP</a></li>
+          <li><a href="/coffee/blend3/">블렌딩 원두 3종 택1</a></li>
+          <li><a href="/coffee/five/">스페셜티 원두 5종 택1</a></li>
+          <li><a href="/coffee/dripbag/">스페셜티 드립백 10g</a></li>
+          <li><a href="/coffee/sample/">사업자 원두 샘플</a></li>
+        </ul>
+      </nav>
+
       <p class="coffee-note">표시된 가격은 정가입니다. 스마트스토어의 할인·쿠폰에 따라 실제 결제가는 더 낮을 수 있습니다. 모든 원두는 주문 후 당일 로스팅해 발송합니다. <a href="https://smartstore.naver.com/early-" target="_blank" rel="noopener">스마트스토어 전체 상품 보기</a></p>
     </div>
   </section>
@@ -1756,7 +1787,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       <p><b>얼리 커피랩</b> <span class="en">EARLY COFFEE LAB</span><span class="sep">|</span>대표 서현석</p>
       <p>사업자등록번호 427-46-01051<span class="sep">|</span>통신판매업신고번호 2024-경기김포-8364</p>
       <p>경기도 김포시 양촌읍 양곡리 1313 양촌타워 101호</p>
-      <p>연락처 <a href="tel:01084531330">010-8453-1330</a><span class="sep">|</span>이메일 early-@naver.com</p>
+      <p>연락처 <a href="tel:01084531330">010-8453-1330</a><span class="sep">|</span>이메일 early.aid@gmail.com</p>
     </div>
     <div class="bottom">
       <span>Copyright © <span id="yr">2026</span> EARLY COFFEE LAB All rights reserved.</span>
@@ -1800,6 +1831,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         <p class="dsc" id="m-dsc"></p>
         <table class="spec" id="m-spec"></table>
         <div class="buys" id="m-buys"></div>
+        <a class="m-detail" id="m-detail" href="/coffee/" hidden>원두 상세 페이지에서 보기 →</a>
         <p class="fine">구매는 네이버 스마트스토어에서 진행됩니다. 표시 가격은 정가이며, 할인·쿠폰에 따라 실제 결제가는 달라질 수 있습니다.</p>
       </div>
     </div>
@@ -2888,7 +2920,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       '<p>회사는 이 약관을 고칠 때 사이트에 미리 알리고, 고지는 시행일 7일 전부터 합니다. 회원에게 불리한 변경은 30일 전에 알립니다.</p>',
       '<h4>제10조 (준거법과 관할)</h4>',
       '<p>이 약관은 대한민국 법을 따르며, 회사와 회원 사이의 분쟁은 관계 법령에 정한 관할 법원에서 다룹니다.</p>',
-      '<p style="margin-top:16px;color:rgba(34,34,34,.5)">문의: early-@naver.com · 010-8453-1330</p>'
+      '<p style="margin-top:16px;color:rgba(34,34,34,.5)">문의: early.aid@gmail.com · 010-8453-1330</p>'
     ].join('')},
     privacy:{title:'개인정보처리방침',eff:'시행일 2026년 12월 13일 · 얼리 커피랩 (early-inc.com)',html:[
       '<p>얼리 커피랩(이하 “회사”)은 early-inc.com을 운영하면서 이용자의 개인정보를 아래와 같이 수집·이용하고 안전하게 지키기 위해 노력합니다.</p>',
@@ -2917,7 +2949,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       '<h4>8. 아동의 개인정보</h4>',
       '<p>회사는 만 14세 미만 아동의 개인정보를 수집하지 않습니다.</p>',
       '<h4>9. 문의처</h4>',
-      '<p>개인정보 보호 담당: 서현석 · 이메일 early-@naver.com · 전화 010-8453-1330<br>주소: 경기도 김포시 양촌읍 양곡리 1313 양촌타워 101호</p>',
+      '<p>개인정보 보호 담당: 서현석 · 이메일 early.aid@gmail.com · 전화 010-8453-1330<br>주소: 경기도 김포시 양촌읍 양곡리 1313 양촌타워 101호</p>',
       '<p style="margin-top:14px;color:rgba(34,34,34,.5)">이 방침은 2026년 12월 13일부터 시행합니다.</p>'
     ].join('')}
   };
@@ -6252,6 +6284,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
 
   /* products — 서버(백엔드)가 준 최신 목록으로 그린다 */
   var DATA=JSON.parse(document.getElementById('pdata').textContent);
+  /* 원두 상세 페이지 기준 주소 — 빌드할 때 미니앱 사본은 early-inc.com 주소로 바뀐다 */
+  var PRODUCT_BASE='/coffee/';
   var byId={};
   var beansBox=$('#beans'), selBox=$('#sel-rows');
   var filter='all';
@@ -6472,6 +6506,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       ba.setAttribute('rel','noopener'); ba.className='buyall';
       ba.appendChild(document.createTextNode('구매 페이지 열기'));
       buys.appendChild(ba);
+    }
+    /* 이 원두의 상세 페이지(/coffee/{id}/) — 공유하거나 원산지·추출법까지 볼 때 */
+    var det=$('#m-detail');
+    if(det){
+      if(p.id){ det.setAttribute('href', PRODUCT_BASE+encodeURIComponent(p.id)+'/'); det.hidden=false; }
+      else { det.hidden=true; }
     }
     modal.hidden=false;
     requestAnimationFrame(function(){modal.classList.add('open');});
@@ -7022,7 +7062,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
 })();
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"얼리 커피랩","alternateName":"EARLY COFFEE LAB","description":"경기도 김포의 스페셜티 커피 로스터리. 당일 로스팅 원두와 드립백, 카페 원두 납품, 창업 컨설팅, 머신 수리.","url":"https://early-inc.com/","image":"https://early-inc.com/assets/og-cover.jpg","logo":"https://early-inc.com/assets/favicon.png","telephone":"+82-10-8453-1330","email":"early.aid@gmail.com","address":{"@type":"PostalAddress","streetAddress":"양촌읍 양곡2로30번길 51-16 양촌타워 101호","addressLocality":"김포시","addressRegion":"경기도","postalCode":"10062","addressCountry":"KR"},"geo":{"@type":"GeoCoordinates","latitude":37.6546426,"longitude":126.6302253},"priceRange":"₩","sameAs":["https://smartstore.naver.com/early-","https://map.naver.com/p/search/%EC%96%BC%EB%A6%AC%20%EC%BB%A4%ED%94%BC%EB%9E%A9"]}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"얼리 커피랩","alternateName":["EARLY COFFEE LAB","얼리 커피로스터스"],"description":"경기도 김포의 스페셜티 커피 로스터리. 당일 로스팅 원두와 드립백, 카페 원두 납품, 창업 컨설팅, 머신 수리.","url":"https://early-inc.com/","image":"https://early-inc.com/assets/og-cover.jpg","logo":"https://early-inc.com/assets/favicon.png","telephone":"+82-10-8453-1330","email":"early.aid@gmail.com","address":{"@type":"PostalAddress","streetAddress":"양촌읍 양곡2로30번길 51-16 양촌타워 101호","addressLocality":"김포시","addressRegion":"경기도","postalCode":"10062","addressCountry":"KR"},"geo":{"@type":"GeoCoordinates","latitude":37.6546426,"longitude":126.6302253},"priceRange":"₩","sameAs":["https://smartstore.naver.com/early-","https://map.naver.com/p/search/%EC%96%BC%EB%A6%AC%20%EC%BB%A4%ED%94%BC%EB%9E%A9"]}
 </script>
 </body>
 </html>
