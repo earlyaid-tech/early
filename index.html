@@ -3034,6 +3034,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       acc.appendChild(adm);
     }
     if(S.admin){
+      dutil('관리자 ADMIN',function(){ setDrawer(false); openAdmin(); },{cls:'adm'});
+    }
+    if(S.admin){
       dutil('관리자',function(){ setDrawer(false); openAdmin(); },{cls:'adm'});
     }
     if(S.member){
