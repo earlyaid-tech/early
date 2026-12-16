@@ -6010,24 +6010,57 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   MODALS.adminlogin=$('#adminlogin'); MODALS.adminpanel=$('#adminpanel');
   restore();
   renderAcc();
+  var LOAD_CACHE='ecl.load.v1';
+  function applyLoadPayload(j){
+    if(!j || !Array.isArray(j.posts)) return false;
+    applyLoadExtra(j); setPosts(j.posts);
+    if(Array.isArray(j.products) && window.ECL) window.ECL.setProducts(j.products);
+    return true;
+  }
+  function saveLoadCache(j){
+    if(!LIVE || !j) return;
+    try{ localStorage.setItem(LOAD_CACHE, JSON.stringify(j)); }
+    catch(e){
+      try{
+        localStorage.setItem(LOAD_CACHE, JSON.stringify({
+          posts:j.posts, board_cats:j.board_cats, coffee_cats:j.coffee_cats, site_content:j.site_content
+        }));
+      }catch(e2){}
+    }
+  }
   if(window.initialData && Array.isArray(window.initialData.posts)) setPosts(window.initialData.posts);
-  else setPosts(SEED);
+  else{
+    var hydrated=false;
+    if(LIVE){
+      try{
+        var rawCache=localStorage.getItem(LOAD_CACHE);
+        if(rawCache) hydrated=applyLoadPayload(JSON.parse(rawCache));
+      }catch(e){}
+    }
+    if(!hydrated) setPosts(SEED);
+  }
   renderB2B();
   syncNote();
 
-  /* 백엔드가 닿는지 확인 — 보기 전용 링크에서는 실패한다 */
-  api('api/load').then(function(j){
-    if(!j || !Array.isArray(j.posts)) throw new Error('nobackend');
-    S.net=true; applyLoadExtra(j); setPosts(j.posts); syncNote();
-    if(Array.isArray(j.products) && window.ECL) window.ECL.setProducts(j.products);
-    if(S.member) api('api/me',null).then(function(m){ if(m&&m.member){ S.member=m.member; persist(); renderAcc(); } }).catch(function(err){
-      /* 이 기기에 남은 로그인이 서버에서 더는 유효하지 않으면(만료·삭제) 조용히 로그아웃한다 */
-      if(LIVE && err && err.status===401){ S.token=null; S.member=null; persist(); renderAcc(); renderB2B(); }
+  /* 백엔드가 닿는지 확인 — 모바일 새로고침 중 일시적 네트워크 끊김은 최대 3회 자동 재시도한다 */
+  function loadWithRetry(left){
+    api('api/load').then(function(j){
+      if(!j || !Array.isArray(j.posts)) throw new Error('nobackend');
+      S.net=true; applyLoadPayload(j); saveLoadCache(j); syncNote();
+      if(S.member) api('api/me',null).then(function(m){ if(m&&m.member){ S.member=m.member; persist(); renderAcc(); } }).catch(function(err){
+        /* 이 기기에 남은 로그인이 서버에서 더는 유효하지 않으면(만료·삭제) 조용히 로그아웃한다 */
+        if(LIVE && err && err.status===401){ S.token=null; S.member=null; persist(); renderAcc(); renderB2B(); }
+      });
+    }).catch(function(err){
+      if(left>0){
+        setTimeout(function(){ loadWithRetry(left-1); }, left===2 ? 500 : 1500);
+        return;
+      }
+      offline(err); syncNote();
+      if(S.net!==true){ closeM('auth'); }
     });
-  }).catch(function(err){
-    offline(err); syncNote();
-    if(S.net!==true){ closeM('auth'); }
-  });
+  }
+  loadWithRetry(2);
 
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='visible' && S.net!==false && !anyOpen()) refreshPosts();
