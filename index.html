@@ -2792,7 +2792,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
           if(admin && (r.status===401||r.status===403)){
             S.admin=null; S.admData=null;
             try{ sessionStorage.removeItem('ecl.admin'); }catch(e){}
-            renderAcc();
+            renderAcc(); renderPosts();
           }
           var err=new Error((j&&(j.error||j.message))||('요청을 처리하지 못했습니다 ('+r.status+')'));
           err.status=r.status;
@@ -4639,7 +4639,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       setBusy(btn,false);
       S.admin=j.token; S.admData=null;
       try{ sessionStorage.setItem('ecl.admin', j.token); }catch(e){}
-      closeM('adminlogin'); renderAcc();
+      closeM('adminlogin'); renderAcc(); renderPosts();
       toast('관리자 모드로 들어왔습니다.');
       openAdmin();
     }).catch(function(err){
@@ -4663,7 +4663,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         if(r.status===401 || r.status===403){
           S.admin=null; S.admData=null;
           try{ sessionStorage.removeItem('ecl.admin'); }catch(e){}
-          renderAcc();
+          renderAcc(); renderPosts();
         }
         if(!r.ok) throw new Error((j&&j.error)||('요청을 처리하지 못했습니다 ('+r.status+')'));
         return j;
@@ -4674,7 +4674,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   function lockAdmin(){
     S.admin=null; S.admData=null; S.admEditing=null; S.admPost=null; S.admPendingImg=null; S.admPartner=null;
     try{ sessionStorage.removeItem('ecl.admin'); }catch(e){}
-    renderAcc(); closeM('adminpanel');
+    renderAcc(); renderPosts(); closeM('adminpanel');
     toast('관리자 모드를 잠갔습니다.');
   }
 
