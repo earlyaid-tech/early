@@ -77,10 +77,9 @@ section[id]{scroll-margin-top:var(--nav)}
 .brand-wide{display:block;height:clamp(34px,5vw,42px);width:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(13,68,26,.14);transition:box-shadow .45s}
 .topbar.solid .brand-wide{box-shadow:0 0 0 1px rgba(13,68,26,.14)}
 .menu{display:none;align-items:center;gap:clamp(22px,2.4vw,38px)}
-/* 아래 메가 열의 왼쪽 끝을 이 글자들의 왼쪽 끝에 맞추므로, 좁은 '홈' 과 '커뮤니티' 뒤는
-   그 열의 가장 긴 하위 링크('스마트스토어'·'사업자 문의·후기')가 다음 열과 겹치지 않을 만큼 넓게 둔다. */
-.menu > a:nth-child(1){margin-right:clamp(48px,3.4vw,58px)}
-.menu > a:nth-child(6){margin-right:clamp(24px,2.1vw,32px)}
+/* 일곱 메뉴 사이 간격은 위 gap 하나로만 정한다(항목마다 다른 여백을 두지 않는다).
+   메가 열은 아래 스크립트가 지금 화면의 메뉴 위치를 재서 놓기 때문에, 간격이 고르면
+   열도 차례로 고르게 내려온다. */
 .menu a{
   position:relative;display:flex;align-items:center;
   padding:8px 0;opacity:.86;white-space:nowrap;
@@ -6159,8 +6158,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       place();
     }
     /* 열을 지금 화면의 상단 메뉴 항목들 아래로 나란히 놓는다.
-       열마다 위 메뉴 글자의 왼쪽 끝과 정확히 같은 x 에 두고(고정 간격으로 밀지 않는다),
-       열 폭은 다음 열의 왼쪽 끝까지로 잡아 서로 겹치지 않게 한다. */
+       열마다 위 메뉴 글자의 왼쪽 끝과 같은 x 에 두되, 상단 메뉴 간격을 고르게 둔 만큼
+       좁은 항목('홈'·'커뮤니티') 아래 열이 옆 열과 부딪힐 수 있다. 그럴 때는 그 열만
+       필요한 만큼 왼쪽으로 당겨(앞 열 오른쪽 + 10px 보다는 오른쪽에) 글자가 겹치지 않게 한다. */
     function place(){
       if(!isWide()||!inner) return;
       var html=document.documentElement;
@@ -6173,14 +6173,30 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         L=r?((r.left-origin)/z):(lefts.length?lefts[i-1]+120:0);
         lefts.push(Math.round(L*100)/100);
       }
-      var maxRight=vw-24, h=0;
+      var maxRight=vw-24, h=0, prevRight=null;
       for(i=0;i<cols.length;i++){
-        var w = (i<cols.length-1) ? (lefts[i+1]-lefts[i]-10)
-                                 : Math.min(132, Math.max(96, maxRight-lefts[i]));
-        if(!(w>40)) w=40;
-        cols[i].style.left=lefts[i]+'px';
+        var last=(i===cols.length-1);
+        var limit=last ? maxRight : (lefts[i+1]-10);          /* 이 열의 오른쪽 끝이 넘으면 안 되는 x */
+        var avail=last ? Math.min(132, Math.max(96, maxRight-lefts[i])) : (lefts[i+1]-lefts[i]-10);
+        var w=Math.max(avail>40?avail:40, 40);
+        var left=lefts[i];
+        cols[i].style.left=Math.round(left)+'px';
         cols[i].style.width=Math.round(w)+'px';
         cols[i].style.top='0px';
+        /* 글이 열 폭을 넘치면(좁은 '홈' 아래 '스마트스토어' 처럼) 그 열만 왼쪽으로 당겨 넓힌다 */
+        var over=(cols[i].scrollWidth||0)-(cols[i].clientWidth||0);
+        if(over>1){
+          var need=cols[i].scrollWidth;
+          left=limit-need;
+          var minLeft=(prevRight===null) ? -Infinity : (prevRight+2);
+          if(left<minLeft) left=minLeft;
+          w=Math.max(40, Math.min(need, limit-left));
+          cols[i].style.left=Math.round(left)+'px';
+          cols[i].style.width=Math.round(w)+'px';
+        }
+        /* 반올림 전 값으로 기억해 두어야 다음 열의 기본 자리(위 메뉴 글자 왼쪽 끝)를
+           밀어내지 않는다 */
+        prevRight=left+w;
         h=Math.max(h, cols[i].offsetHeight||0);
       }
       inner.style.height=(h||0)+'px';
