@@ -3441,14 +3441,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var ul=$('#posts'); if(!ul) return;
     ul.innerHTML='';
     var list=S.posts.filter(function(p){
-      if(p.cat==='inquiry' && !S.admin) return false;
       return S.filter==='all'||p.cat===S.filter;
     });
     if(!list.length){
       var emptyMsg=(S.net===false && !S.posts.length)
         ? (LIVE ? '서버에 연결하지 못해 글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.' : '지금은 글을 불러오지 못했습니다.')
-        : (S.filter==='inquiry' && !S.admin ? '문의하기 글은 관리자만 확인할 수 있습니다.'
-          : (S.filter==='all'?'아직 글이 없습니다. 첫 글을 남겨 주세요.':'이 분류에는 아직 글이 없습니다.'));
+        : (S.filter==='all'?'아직 글이 없습니다. 첫 글을 남겨 주세요.':'이 분류에는 아직 글이 없습니다.');
       var empty=el('li','cb-empty', emptyMsg);
       ul.appendChild(empty);
       ul.classList.add('in');
@@ -3459,7 +3457,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       var b=el('button','post-open'); b.type='button';
       var c=catOf(p.cat);
       b.appendChild(el('span','pcat '+c.cls,c.label));
-      b.appendChild(el('span','ptitle',p.title||'(제목 없음)'));
+      b.appendChild(el('span','ptitle',(p.cat==='inquiry'?'🔒 ':'')+(p.title||'(제목 없음)')));
       var meta=el('span','pmeta');
       if(p.memberType==='business') meta.appendChild(el('span','biz','사업자'));
       meta.appendChild(el('span','',p.author||'익명'));
@@ -3507,6 +3505,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
 
   /* ---------- 글 상세 ---------- */
   function openPost(p){
+    if(p && p.cat==='inquiry' && !S.admin){
+      toast('비밀글입니다. 관리자 로그인 후 읽을 수 있습니다.');
+      return;
+    }
     S.viewing=p; S.pwWhat=null;
     var c=catOf(p.cat);
     var cat=$('#bv-cat'); cat.className='pcat '+c.cls; cat.textContent=c.label;
