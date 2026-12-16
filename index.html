@@ -6128,6 +6128,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     }
     curPage=name; curAnchor=anchor||null;
     document.documentElement.setAttribute('data-page',name);
+    if(name==='partners' && window.ECL_PARTNERS && window.ECL_PARTNERS.onShow){
+      try{ window.ECL_PARTNERS.onShow(); }catch(e){}
+    }
     links.forEach(function(l){
       var h=(l.getAttribute('href')||'').replace('#','');
       var on=(pageOf(h)===name);
@@ -7087,19 +7090,22 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     });
   }
 
-  window.addEventListener('hashchange',function(){
+  function onPartnersShow(){
     if(window.ECL_LIVE && !map){
       if(partnersVisible()){ mapTries=0; ensureMap(); }
       return;
     }
     if(map) setTimeout(function(){ try{ map.relayout(); }catch(e){} if(!fitted) fitPins(pinPoints()); },90);
-  });
+  }
+  window.addEventListener('hashchange', onPartnersShow);
+  window.addEventListener('popstate', onPartnersShow);
   window.addEventListener('resize',function(){ if(map){ try{ map.relayout(); }catch(e){} } },{passive:true});
 
   window.ECL_PARTNERS={
     set:function(arr){ setList(arr); },
     reload:function(){ dataReady(function(){}); },
-    select:select
+    select:select,
+    onShow:onPartnersShow
   };
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
