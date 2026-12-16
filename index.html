@@ -826,6 +826,12 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .topbar.solid .acc .adm{border-color:rgba(184,107,43,.5);color:var(--brown)}
 .topbar.solid .acc .adm:hover{background:var(--brown);border-color:var(--brown);color:var(--cream)}
 .drawer .dutil button.adm{color:var(--brown)}
+.mob-acts{display:flex;align-items:center;gap:6px}
+.mob-adm{font-family:var(--latin);font-size:10px;font-weight:500;letter-spacing:.14em;padding:5px 10px;border:1px solid rgba(184,107,43,.62);color:#B86B2B;background:transparent;white-space:nowrap}
+.topbar.solid .mob-adm{border-color:rgba(184,107,43,.5);color:var(--brown)}
+.mob-adm[hidden]{display:none}
+@media (min-width:1024px){.mob-acts{display:none}}
+html.pc-view .mob-acts{display:none}
 .admin-sheet{max-width:600px}
 .admin-sheet.wide{max-width:960px}
 .admin-bar .adm-bar-acts{display:flex;align-items:center;gap:5px;flex:none}
@@ -1257,9 +1263,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       <button type="button" data-auth="login">LOGIN</button>
       <button type="button" data-auth="join">JOIN</button>
     </div>
-    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="mob-acts">
+      <button class="mob-adm" type="button" id="mob-admin" data-admin-open hidden>ADMIN</button>
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -3033,11 +3042,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       adm.addEventListener('click',function(){ openAdmin(); });
       acc.appendChild(adm);
     }
+    var mobAdm=$('#mob-admin');
+    if(mobAdm) mobAdm.hidden=!S.admin;
     if(S.admin){
       dutil('관리자 ADMIN',function(){ setDrawer(false); openAdmin(); },{cls:'adm'});
-    }
-    if(S.admin){
-      dutil('관리자',function(){ setDrawer(false); openAdmin(); },{cls:'adm'});
     }
     if(S.member){
       if(acc){
