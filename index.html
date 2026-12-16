@@ -6176,8 +6176,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       var maxRight=vw-24, h=0, prevRight=null;
       for(i=0;i<cols.length;i++){
         var last=(i===cols.length-1);
-        var limit=last ? maxRight : (lefts[i+1]-10);          /* 이 열의 오른쪽 끝이 넘으면 안 되는 x */
-        var avail=last ? Math.min(132, Math.max(96, maxRight-lefts[i])) : (lefts[i+1]-lefts[i]-10);
+        var limit=last ? maxRight : (lefts[i+1]-6);          /* 이 열의 오른쪽 끝이 넘으면 안 되는 x */
+        var avail=last ? Math.min(132, Math.max(96, maxRight-lefts[i])) : (lefts[i+1]-lefts[i]-6);
         var w=Math.max(avail>40?avail:40, 40);
         var left=lefts[i];
         cols[i].style.left=Math.round(left)+'px';
