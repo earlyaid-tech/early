@@ -6052,7 +6052,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         if(LIVE && err && err.status===401){ S.token=null; S.member=null; persist(); renderAcc(); renderB2B(); }
       });
     }).catch(function(err){
-      if(left>0){
+      if(left>0 && LIVE){
         setTimeout(function(){ loadWithRetry(left-1); }, left===2 ? 500 : 1500);
         return;
       }
