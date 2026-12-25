@@ -792,6 +792,9 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .bview h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,4.2vw,24px);line-height:1.5;margin:0 0 10px;word-break:keep-all}
 .bview .bmeta{font-size:10.5px;letter-spacing:.06em;color:rgba(34,34,34,.45);padding-bottom:18px;border-bottom:1px solid var(--line-soft);margin-bottom:20px;word-break:break-word}
 .bview .btext{margin:0;font-size:14px;line-height:2;color:rgba(34,34,34,.78);white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
+.bv-inline-img{margin:16px 0;text-align:center}
+.bv-inline-img a{display:inline-block;max-width:100%}
+.bv-inline-img img{display:block;max-width:100%;height:auto;border:1px solid var(--line-soft);background:var(--cream2)}
 .sheet-info .m-detail{display:block;margin:14px 0 0;font-size:11.5px;letter-spacing:.04em;color:var(--brown);border-bottom:1px solid rgba(184,107,43,.35);padding-bottom:6px;width:fit-content}
 .sheet-info .m-detail[hidden]{display:none}
 .sheet-info .m-detail:hover{border-bottom-color:var(--brown)}
@@ -2098,6 +2101,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       <div class="btext" id="bv-text"></div>
       <div class="batt" id="bv-files" hidden></div>
       <div class="bacts">
+        <button type="button" id="bv-copy">본문 복사</button>
         <button type="button" id="bv-edit">수정</button>
         <button type="button" id="bv-del" class="del">삭제</button>
         <button type="button" data-close="bview">닫기</button>
@@ -3447,6 +3451,90 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       box.appendChild(link);
     });
   }
+  /* ---------- 본문 안 [사진 N] 자리에 실제 첨부 사진을 인라인으로 ---------- */
+  var BODY_PHOTO_RE=/\[사진\s*(\d+)(?:\s*:\s*[^\]]*)?\]/g;
+  function bvInlineFig(a){
+    var fig=el('figure','bv-inline-img');
+    var link=document.createElement('a');
+    link.href=a.url; link.target='_blank'; link.rel='noopener';
+    var im=document.createElement('img');
+    im.src=a.url; im.alt=a.name||'첨부 사진'; im.loading='lazy';
+    link.appendChild(im); fig.appendChild(link);
+    return fig;
+  }
+  function bvBody(box, body, imgs){
+    /* 본문의 [사진 N] / [사진 N: 이름] 마커를 imgs[N-1] 사진으로 바꿔 끼운다.
+       텍스트는 createTextNode 로만 넣어 HTML 주입을 막는다. 쓰인 사진 번호(0부터)를 돌려준다. */
+    var used=[];
+    if(!box) return used;
+    box.textContent='';
+    var text=String(body||'');
+    imgs=imgs||[];
+    var toks=[], last=0, m, hit=false;
+    if(imgs.length){
+      var re=new RegExp(BODY_PHOTO_RE.source,'g');
+      while((m=re.exec(text))){
+        var n=parseInt(m[1],10);
+        if(n>=1 && imgs[n-1]){
+          if(m.index>last) toks.push({t:'text', v:text.slice(last,m.index)});
+          toks.push({t:'img', i:n-1});
+          used.push(n-1);
+          last=m.index+m[0].length; hit=true;
+        }
+      }
+    }
+    if(!hit){ box.textContent=text; return used; }
+    if(last<text.length) toks.push({t:'text', v:text.slice(last)});
+    for(var k=0;k<toks.length;k++){
+      var tk=toks[k];
+      if(tk.t!=='text') continue;
+      var v=tk.v;
+      if(k>0 && toks[k-1].t==='img') v=v.replace(/^\n+/,'');
+      if(k<toks.length-1 && toks[k+1].t==='img') v=v.replace(/\n+$/,'');
+      tk.v=v.replace(/\n{3,}/g,'\n\n');
+    }
+    toks.forEach(function(tk){
+      if(tk.t==='img'){ box.appendChild(bvInlineFig(imgs[tk.i])); return; }
+      if(tk.v) box.appendChild(document.createTextNode(tk.v));
+    });
+    return used;
+  }
+  function copyPostBody(){
+    var box=$('#bv-text'); if(!box) return;
+    var html=box.innerHTML||'';
+    var text=(typeof box.innerText==='string' ? box.innerText : box.textContent)||'';
+    function ok(){ toast('본문과 이미지를 복사했어요.'); }
+    function no(){ toast('복사하지 못했어요. 본문을 길게 눌러 직접 복사해 주세요.'); }
+    function legacy(){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=text; ta.setAttribute('readonly','');
+        ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        var done=false;
+        try{ done=document.execCommand('copy'); }catch(e){}
+        document.body.removeChild(ta);
+        if(done) ok(); else no();
+      }catch(e){ no(); }
+    }
+    try{
+      if(typeof navigator!=='undefined' && navigator.clipboard && typeof ClipboardItem==='function' && navigator.clipboard.write){
+        var item=new ClipboardItem({
+          'text/html': new Blob([html],{type:'text/html'}),
+          'text/plain': new Blob([text],{type:'text/plain'})
+        });
+        navigator.clipboard.write([item]).then(ok, function(){
+          if(navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, legacy); else legacy();
+        });
+        return;
+      }
+      if(typeof navigator!=='undefined' && navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(ok, legacy);
+        return;
+      }
+    }catch(e){}
+    legacy();
+  }
   window.ECL_ATTACH={
     add:function(key,items){ attFill(key,items); return attPayload(key); },
     files:function(key){ return attPayload(key); },
@@ -3533,8 +3621,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var meta=$('#bv-meta'); meta.textContent='';
     if(p.memberType==='business'){ var tg=el('span','biz','사업자 · '); tg.style.color='rgba(184,107,43,.9)'; meta.appendChild(tg); }
     meta.appendChild(document.createTextNode((p.author||'익명')+(fmtDate(p.created_at)?' · '+fmtDate(p.created_at):'')));
-    $('#bv-text').textContent=p.body||'';
-    attShow($('#bv-files'), p.attachments||[]);
+    var atts=p.attachments||[];
+    var imgs=atts.filter(function(a){ return a&&a.url&&attKind(a.type,a.name)==='image'; });
+    var usedIdx=bvBody($('#bv-text'), p.body||'', imgs);
+    var shown=[];
+    usedIdx.forEach(function(i){ if(imgs[i] && shown.indexOf(imgs[i])<0) shown.push(imgs[i]); });
+    attShow($('#bv-files'), atts.filter(function(a){ return shown.indexOf(a)<0; }));
     $('#bv-pwrow').classList.remove('on'); $('#bv-pw').value='';
     openM('bview');
   }
@@ -4482,6 +4574,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     setTimeout(function(){ $('#bv-pw').focus({preventScroll:true}); },60);
   }
   function cancelPw(){ S.pwWhat=null; $('#bv-pwrow').classList.remove('on'); $('#bv-pw').value=''; }
+  $('#bv-copy').addEventListener('click',copyPostBody);
   $('#bv-edit').addEventListener('click',function(){ askPw('edit'); });
   $('#bv-del').addEventListener('click',function(){ askPw('delete'); });
   $('#bv-pwcancel').addEventListener('click',cancelPw);
