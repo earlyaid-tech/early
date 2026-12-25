@@ -576,6 +576,13 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .posts li{border-bottom:1px solid var(--line-soft)}
 .post-open{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 13px;padding:17px 2px 18px;width:100%;align-items:baseline}
 .post-open:hover .ptitle{color:var(--green)}
+.post-open.has-thumb{position:relative;grid-template-columns:auto minmax(0,1fr);padding-right:88px;min-height:107px;align-content:center}
+.post-open.has-thumb .ptitle,.post-open.has-thumb .pmeta{min-width:0}
+.b-thumb{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:72px;height:72px;display:block;border-radius:6px;border:1px solid var(--line);background:var(--cream2);object-fit:cover;flex-shrink:0;pointer-events:none}
+@media (max-width:640px){
+  .post-open.has-thumb{padding-right:70px;min-height:91px}
+  .b-thumb{width:56px;height:56px;border-radius:5px}
+}
 .pcat{font-size:8px;letter-spacing:.16em;padding:3px 6px;border:1px solid var(--line);color:rgba(34,34,34,.6);white-space:nowrap}
 .pcat.notice{background:var(--green);border-color:var(--green);color:var(--cream)}
 .pcat.roast{color:var(--brown);border-color:rgba(184,107,43,.42)}
@@ -584,6 +591,11 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .ptitle{font-family:var(--serif);font-size:clamp(14.5px,3.4vw,16px);line-height:1.55;word-break:keep-all;transition:color .3s}
 .pmeta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;letter-spacing:.05em;color:rgba(34,34,34,.45)}
 .pmeta .biz{color:rgba(184,107,43,.9)}
+.posts li.pinned{background:linear-gradient(90deg,rgba(184,107,43,.10),rgba(184,107,43,.02) 55%,rgba(184,107,43,0) 85%)}
+.ppin{font-size:8.5px;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:var(--green);color:var(--cream);white-space:nowrap}
+.bacts button#bv-pin{border-color:rgba(184,107,43,.5);color:var(--brown)}
+.bacts button#bv-pin.on{background:var(--brown);border-color:var(--brown);color:var(--cream)}
+.bacts button#bv-pin.on:hover{background:#9A5A22;border-color:#9A5A22}
 .cb-empty{padding:34px 4px;text-align:center;font-size:12.5px;color:rgba(34,34,34,.45)}
 .cb-note{margin:clamp(16px,3vw,22px) 0 0;font-size:11px;line-height:1.9;color:rgba(34,34,34,.45);word-break:keep-all}
 
@@ -623,6 +635,30 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .batt-file .ic{font-size:13px;opacity:.7}
 .batt-file .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .batt-file .sz{font-size:10px;letter-spacing:.04em;color:rgba(34,34,34,.42)}
+
+/* ---------- 글쓰기 에디터 (네이버 블로그식) ---------- */
+.ed-tabs{display:flex;margin:0 0 8px;border:1px solid var(--line);width:fit-content}
+.ed-tabs[hidden]{display:none}
+.ed-tab{padding:8px 18px;font-size:10.5px;letter-spacing:.12em;color:rgba(34,34,34,.55);background:var(--cream);transition:background .3s,color .3s}
+.ed-tab+.ed-tab{border-left:1px solid var(--line)}
+.ed-tab[aria-selected="true"]{background:var(--green);color:var(--cream)}
+.ed-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.ed-toolbar[hidden]{display:none}
+.ed-tool{border:1px solid var(--line);background:var(--cream3);padding:8px 12px;font-size:11px;letter-spacing:.02em;color:var(--green);white-space:nowrap;transition:background .3s,border-color .3s}
+.ed-tool:hover{background:var(--cream2);border-color:rgba(13,68,26,.34)}
+.ed-hint{margin:0 0 8px;font-size:10.5px;line-height:1.7;color:rgba(34,34,34,.5);word-break:keep-all}
+.ed-hint[hidden]{display:none}
+.ed-preview[hidden]{display:none}
+.ed-preview{border:1px solid var(--line-soft);background:var(--cream3)}
+.ed-preview .post-page{padding:20px 16px 24px;min-height:0}
+.ed-preview .post-head h1{font-size:clamp(18px,3vw,24px)}
+.ed-pinfield[hidden]{display:none}
+.ed-pinfield label{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.01em;color:var(--green);cursor:pointer}
+.ed-pinfield label span{display:inline}
+.ed-pinfield input[type="checkbox"]{width:16px;height:16px;margin:0;accent-color:var(--green);flex-shrink:0}
+@media (max-width:640px){
+  .ed-tool{padding:7px 10px;font-size:10.5px}
+}
 
 /* ---------- auth / board sheets ---------- */
 .auth-sheet,.board-sheet{max-width:600px}
@@ -1827,6 +1863,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
           <button type="button" id="bv-link">링크 복사</button>
           <button type="button" id="bv-edit">수정</button>
           <button type="button" id="bv-del" class="del">삭제</button>
+          <button type="button" id="bv-pin" hidden aria-pressed="false">📌 상단 고정</button>
           <button type="button" class="back" id="bv-back2">목록으로</button>
         </div>
         <nav class="post-prevnext" id="bv-prevnext" aria-label="이전 글과 다음 글"></nav>
@@ -2144,8 +2181,36 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         </div>
         <div class="field" id="pf-body">
           <label for="p-body">내용 <span class="req">*</span></label>
-          <textarea id="p-body" placeholder="매장 규모나 궁금한 점을 편하게 적어주세요."></textarea>
+          <div class="ed-tabs" role="tablist" aria-label="작성·미리보기">
+            <button type="button" role="tab" class="ed-tab" id="ed-tab-write" data-edtab="write" aria-selected="true">작성</button>
+            <button type="button" role="tab" class="ed-tab" id="ed-tab-preview" data-edtab="preview" aria-selected="false">미리보기</button>
+          </div>
+          <div class="ed-toolbar" id="ed-toolbar" role="toolbar" aria-label="본문 서식 도구">
+            <button type="button" class="ed-tool" id="ed-photo">📷 사진 넣기</button>
+            <button type="button" class="ed-tool" id="ed-sub">소제목</button>
+            <button type="button" class="ed-tool" id="ed-rule">구분선</button>
+            <button type="button" class="ed-tool" id="ed-cta">CTA</button>
+            <button type="button" class="ed-tool" id="ed-tag">#태그</button>
+            <input id="p-img-input" type="file" multiple hidden accept="image/jpeg,image/png,image/webp,image/gif">
+          </div>
+          <p class="ed-hint" id="ed-mag-hint" hidden>매거진 글은 저장 시 가운데 정렬·세리프 소제목·해시태그 칩으로 자동 표시됩니다.</p>
+          <textarea id="p-body" placeholder="매장 규모나 궁금한 점을 편하게 적어주세요. '📷 사진 넣기'로 사진을 넣으면 커서 자리에 [사진 1] 처럼 들어갑니다."></textarea>
+          <div class="ed-preview" id="ed-preview" hidden>
+            <div class="post-page" id="ed-preview-page">
+              <article class="post-art">
+                <header class="post-head">
+                  <span class="pcat" id="ed-preview-cat"></span>
+                  <h1 id="ed-preview-title"></h1>
+                </header>
+                <div class="btext" id="ed-preview-text"></div>
+              </article>
+            </div>
+          </div>
           <span class="err">내용을 적어주세요.</span>
+        </div>
+        <div class="ed-pinfield" id="pf-pin" hidden>
+          <label><input type="checkbox" id="p-pin"> <span>📌 전체 게시판 최상단 공지로 고정</span></label>
+          <span class="ed-hint">체크하면 ‘전체’ 목록 맨 위에 고정됩니다. 관리자로 로그인하면 글을 보는 화면에서도 바꿀 수 있습니다.</span>
         </div>
         <div class="field" id="pf-files">
           <label for="p-files">사진 · 영상 · 파일 <em class="opt">선택</em></label>
@@ -2663,7 +2728,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
          admin:null,admTab:'coffee',admData:null,admEditing:null,admPost:null,admPendingImg:null,admFeat:false,admPartner:null,
          mpTab:'info',mpProfile:null,mpPosts:null,mpNote:'',mpLoaded:false,
          sjType:'general',sjProfile:null,socToken:'',autoLogin:true,
-         joinAvatar:'',sjAvatar:'',mpAvatar:''};
+         joinAvatar:'',sjAvatar:'',mpAvatar:'',
+         pins:null,pinsLoaded:false};
 
   /* ---------- 작은 도우미 ---------- */
   function el(tag,cls,text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
@@ -3640,6 +3706,13 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     files:function(key){ return attPayload(key); },
     clear:attClear
   };
+  window.ECL_PINS={
+    get:function(){ return S.pins; },
+    isPinned:isPinned,
+    reload:loadPins,
+    save:savePins,
+    set:setPinned
+  };
 
   function setPosts(list){
     S.posts=(list||[]).slice();
@@ -3652,12 +3725,101 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     }
     flushWantPost();
   }
+  /* 목록 행 오른쪽 대표 썸네일 — 첨부 중 첫 번째 이미지 파일 */
+  function postThumb(p){
+    var atts=(p&&p.attachments)||[];
+    for(var i=0;i<atts.length;i++){
+      var a=atts[i];
+      if(a&&a.url&&attKind(a.type,a.name)==='image') return a;
+    }
+    return null;
+  }
+  /* ---------- 공지 상단 고정 ----------
+     고정 목록은 Supabase Storage ecl-attachments/board/pins-v1-<ms>-<rand>.json 스냅샷으로 둔다.
+     (DB 마이그레이션 없이 지금 쓰는 공개 읽기·업로드 정책을 그대로 쓰고, 저장할 때마다 새 이름이라 캐시도 끼지 않는다)
+     저장된 스냅샷이 아직 없으면 공지(notice) 말머리 글을 맨 위에 둔다. */
+  var PIN_PREFIX='board/', PIN_RE=/^pins-v1-\d+-[a-z0-9]+\.json$/;
+  function isPinned(p){
+    if(!p) return false;
+    var id=String(p.id);
+    if(!Array.isArray(S.pins)) return p.cat==='notice';
+    return S.pins.indexOf(id)>=0;
+  }
+  function pinnedIds(){ return S.posts.filter(isPinned).map(function(p){ return String(p.id); }); }
+  function sortPinnedFirst(list){
+    var on=[], off=[];
+    (list||[]).forEach(function(p){ (isPinned(p)?on:off).push(p); });
+    return on.concat(off);
+  }
+  function pinsPublicUrl(name){ return SB_URL+'/storage/v1/object/public/ecl-attachments/'+PIN_PREFIX+name; }
+  function loadPins(force){
+    if((!force && S.pinsLoaded) || !SB_URL || !SB_KEY || typeof fetch!=='function') return;
+    S.pinsLoaded=true;
+    fetch(SB_URL+'/storage/v1/object/list/ecl-attachments',{method:'POST',cache:'no-store',
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({prefix:PIN_PREFIX,limit:100,sortBy:{column:'created_at',order:'desc'}})
+    }).then(function(r){
+      return (r&&r.ok&&typeof r.text==='function')?r.text():'';
+    }).then(function(t){
+      var arr=[]; try{ arr=JSON.parse(t||'[]'); }catch(e){}
+      var files=(Array.isArray(arr)?arr:[]).filter(function(o){ return o&&PIN_RE.test(String(o.name||'')); });
+      files.sort(function(a,b){ return String(b.created_at||'').localeCompare(String(a.created_at||'')); });
+      if(!files.length) return '';
+      return fetch(pinsPublicUrl(files[0].name),{cache:'no-store'}).then(function(r){
+        return (r&&r.ok&&typeof r.text==='function')?r.text():'';
+      });
+    }).then(function(t){
+      if(!t) return;
+      var j=null; try{ j=JSON.parse(t); }catch(e){}
+      if(j&&Array.isArray(j.pinned_posts)){
+        S.pins=j.pinned_posts.map(String);
+        renderPosts(); syncPinButton();
+      }
+    }).catch(function(){ S.pinsLoaded=false; });
+  }
+  function savePins(ids){
+    var uniq=[];
+    (ids||[]).forEach(function(x){ x=String(x); if(x&&uniq.indexOf(x)<0) uniq.push(x); });
+    if(!SB_URL || !SB_KEY || typeof fetch!=='function'){
+      return Promise.reject(new Error('상단 고정을 저장할 수 없는 환경입니다.'));
+    }
+    var ts=Date.now(), rnd=Math.random().toString(36).slice(2,6)||'0';
+    var name=PIN_PREFIX+'pins-v1-'+ts+'-'+rnd+'.json';
+    var body=JSON.stringify({pinned_posts:uniq,updated_at:new Date(ts).toISOString()});
+    return fetch(SB_URL+'/storage/v1/object/ecl-attachments/'+name,{method:'POST',cache:'no-store',
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'text/plain'},
+      body:body
+    }).then(function(r){
+      if(!r || !r.ok) throw new Error('상단 고정을 저장하지 못했습니다.');
+      S.pins=uniq; S.pinsLoaded=true;
+      renderPosts(); syncPinButton();
+      return uniq;
+    });
+  }
+  function setPinned(postId,on){
+    postId=String(postId);
+    var ids=pinnedIds();
+    var at=ids.indexOf(postId);
+    if(on && at>=0) return Promise.resolve(ids);
+    if(!on && at<0) return Promise.resolve(ids);
+    if(on) ids.unshift(postId); else ids.splice(at,1);
+    return savePins(ids);
+  }
+  function syncPinButton(){
+    var b=$('#bv-pin'); if(!b) return;
+    var p=S.viewing;
+    var on=p?isPinned(p):false;
+    b.hidden=!S.admin;
+    b.textContent=on?'📌 고정 해제':'📌 상단 고정';
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.classList.toggle('on',!!on);
+  }
   function renderPosts(){
     var ul=$('#posts'); if(!ul) return;
     ul.innerHTML='';
-    var list=S.posts.filter(function(p){
+    var list=sortPinnedFirst(S.posts.filter(function(p){
       return S.filter==='all'||p.cat===S.filter;
-    });
+    }));
     if(!list.length){
       var emptyMsg=(S.net===false && !S.posts.length)
         ? (LIVE ? '서버에 연결하지 못해 글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.' : '지금은 글을 불러오지 못했습니다.')
@@ -3669,17 +3831,29 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     }
     list.forEach(function(p){
       var li=el('li');
+      var pin=isPinned(p);
+      if(pin) li.className='pinned';
       var b=el('button','post-open'); b.type='button';
       var c=catOf(p.cat);
       b.appendChild(el('span','pcat '+c.cls,c.label));
       b.appendChild(el('span','ptitle',(p.cat==='inquiry'?'🔒 ':'')+(p.title||'(제목 없음)')));
       var meta=el('span','pmeta');
+      if(pin) meta.appendChild(el('span','ppin','📌 고정'));
       if(p.memberType==='business') meta.appendChild(el('span','biz','사업자'));
       meta.appendChild(el('span','',p.author||'익명'));
       var dt=fmtDate(p.created_at); if(dt) meta.appendChild(el('span','',dt));
       var atc=(p.attachments||[]).length;
       if(atc) meta.appendChild(el('span','patt','📎 '+atc));
       b.appendChild(meta);
+      var th=postThumb(p);
+      if(th){
+        b.classList.add('has-thumb');
+        var im=document.createElement('img');
+        im.className='b-thumb'; im.src=th.url;
+        im.setAttribute('loading','lazy'); im.setAttribute('alt',''); im.setAttribute('decoding','async');
+        im.onerror=function(){ this.style.display='none'; if(this.parentNode) this.parentNode.classList.remove('has-thumb'); };
+        b.appendChild(im);
+      }
       b.addEventListener('click',function(){ openPost(p); });
       li.appendChild(b); ul.appendChild(li);
     });
@@ -3708,6 +3882,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       }
     }
     if(j.site_content && typeof j.site_content==='object') applySiteContent(j.site_content);
+    loadPins();
   }
   function syncNote(){
     var n=$('#cb-note'); if(!n) return;
@@ -3751,6 +3926,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var list=$('#community'); if(list) list.hidden=true;
     if(pv) pv.hidden=false;
     renderPrevNext(p);
+    syncPinButton();
   }
   /* 글 페이지를 닫고 목록으로 돌린다(주소는 건드리지 않는다) */
   function closePostView(){
@@ -3858,6 +4034,112 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     current:function(){ return (S.viewing && isPostViewOpen()) ? String(S.viewing.id) : ''; }
   };
 
+  /* ---------- 글쓰기 에디터 — 네이버 블로그식 서식 도구 · 미리보기 ---------- */
+  var ED_MODE='write';
+  function edTa(){ return $('#p-body'); }
+  function edRange(ta){
+    var v=ta.value||'';
+    var s=(typeof ta.selectionStart==='number')?ta.selectionStart:v.length;
+    var e=(typeof ta.selectionEnd==='number')?ta.selectionEnd:s;
+    if(s<0) s=0; if(e<s) e=s; if(s>v.length) s=v.length; if(e>v.length) e=v.length;
+    return {s:s,e:e};
+  }
+  function edCaret(ta,pos){
+    try{ if(ta.setSelectionRange) ta.setSelectionRange(pos,pos); }catch(err){}
+    try{ ta.selectionStart=pos; ta.selectionEnd=pos; }catch(err){}
+  }
+  function edInsert(text,opt){
+    var ta=edTa(); if(!ta) return '';
+    var v=ta.value||'', r=edRange(ta), ins=String(text||'');
+    if(opt&&opt.block){
+      if(r.s>0 && v.charAt(r.s-1)!=='\n') ins='\n'+ins;
+      if(r.e<v.length && v.charAt(r.e)!=='\n') ins=ins+'\n';
+    }
+    ta.value=v.slice(0,r.s)+ins+v.slice(r.e);
+    edCaret(ta,r.s+ins.length);
+    if(ED_MODE==='preview') buildPreview();
+    return ta.value;
+  }
+  function edSubNumber(v){
+    var n=0, m, re=/^\s*(\d+)\.\s/gm;
+    while((m=re.exec(v||''))){ var x=parseInt(m[1],10); if(x>n) n=x; }
+    return n+1;
+  }
+  function edSubhead(){
+    var ta=edTa(); if(!ta) return '';
+    var v=ta.value||'', r=edRange(ta);
+    if(r.e>r.s){
+      var chunk=v.slice(r.s,r.e), lines=chunk.split('\n'), n=edSubNumber(v);
+      for(var i=0;i<lines.length;i++){
+        var t=lines[i].replace(/^\s+/,'');
+        if(t && !/^\d+\.\s/.test(t)){ lines[i]=n+'. '+t; n++; }
+      }
+      var out=lines.join('\n');
+      ta.value=v.slice(0,r.s)+out+v.slice(r.e);
+      edCaret(ta,r.s+out.length);
+      return out;
+    }
+    var ls=v.lastIndexOf('\n',r.s-1)+1;
+    var le=v.indexOf('\n',r.s); if(le<0) le=v.length;
+    var cur=v.slice(ls,le);
+    if(cur.trim()){
+      if(/^\s*\d+\.\s/.test(cur)) return cur;
+      var num=edSubNumber(v), rep=num+'. '+cur.replace(/^\s+/,'');
+      ta.value=v.slice(0,ls)+rep+v.slice(le);
+      edCaret(ta,ls+rep.length);
+      return rep;
+    }
+    edInsert(num+'. ');
+    return ta.value;
+  }
+  function edPreviewImgs(){ return attReady('post').filter(function(a){ return attKind(a.type,a.name)==='image'; }); }
+  function buildPreview(){
+    var ta=edTa();
+    var body=(ta&&ta.value)||'';
+    var cat=$('#p-cat')?$('#p-cat').value:'';
+    var mag=(cat==='magazine');
+    var pg=$('#ed-preview-page'); if(pg) pg.classList.toggle('is-magazine',mag);
+    var c=catOf(cat);
+    var pc=$('#ed-preview-cat'); if(pc){ pc.className='pcat '+c.cls; pc.textContent=c.label; }
+    var pt=$('#ed-preview-title'); if(pt){ var tt=$('#p-title'); pt.textContent=((tt&&tt.value)||'').trim()||'(제목 없음)'; }
+    var box=$('#ed-preview-text'); if(!box) return;
+    var imgs=edPreviewImgs();
+    var used=bvBody(box, body, imgs, mag);
+    for(var i=0;i<imgs.length;i++){ if(used.indexOf(i)<0) box.appendChild(bvInlineFig(imgs[i])); }
+  }
+  function setEdMode(mode){
+    ED_MODE=(mode==='preview')?'preview':'write';
+    $$('#pf-body .ed-tab').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-edtab')===ED_MODE?'true':'false'); });
+    var ta=edTa(); if(ta) ta.hidden=(ED_MODE==='preview');
+    var tb=$('#ed-toolbar'); if(tb) tb.hidden=(ED_MODE==='preview');
+    var pv=$('#ed-preview'); if(pv) pv.hidden=(ED_MODE!=='preview');
+    if(ED_MODE==='preview') buildPreview();
+  }
+  function syncEdHints(){
+    var cat=$('#p-cat')?$('#p-cat').value:'';
+    var mh=$('#ed-mag-hint'); if(mh) mh.hidden=(cat!=='magazine');
+    var pf=$('#pf-pin'); if(pf) pf.hidden=!(cat==='notice' || !!S.admin);
+  }
+  function edPhotoChange(e){
+    var inp=(e&&e.target)||$('#p-img-input');
+    var files=inp&&inp.files; if(!files||!files.length) return;
+    var ta=edTa(); var pos=ta?edRange(ta).s:0;
+    var st=ATTACH.post, before=st.items.length;
+    attAdd('post', files);
+    var added=st.items.slice(before);
+    added.forEach(function(it){
+      if(attKind(it.type,it.name)!=='image' || !ta) return;
+      var n=0;
+      for(var i=0;i<st.items.length;i++){
+        if(attKind(st.items[i].type,st.items[i].name)==='image'){ n++; if(st.items[i]===it) break; }
+      }
+      var ins='[사진 '+n+']', v=ta.value||'';
+      ta.value=v.slice(0,pos)+ins+v.slice(pos); pos+=ins.length;
+      edCaret(ta,pos);
+    });
+    try{ inp.value=''; }catch(err){}
+  }
+
   /* ---------- 글쓰기 / 수정 ---------- */
   function openWrite(post){
     S.editId=post?post.id:null;
@@ -3875,6 +4157,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     attFill('post', post?(post.attachments||[]):[]);
     var note=$('#bw-note'); note.classList.remove('on'); note.textContent='';
     $$('#post-form .field').forEach(function(f){ f.classList.remove('bad'); });
+    var catNow=$('#p-cat').value;
+    syncEdHints();
+    var pinCb=$('#p-pin'); if(pinCb) pinCb.checked=post?isPinned(post):(catNow==='notice');
+    setEdMode('write');
     openM('bwrite');
     setTimeout(function(){ $('#p-title').focus({preventScroll:true}); },260);
   }
@@ -4754,6 +5040,33 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     });
   });
 
+  $$('#pf-body .ed-tab').forEach(function(b){
+    b.addEventListener('click',function(){ setEdMode(b.getAttribute('data-edtab')); });
+  });
+  $('#ed-photo').addEventListener('click',function(){ var f=$('#p-img-input'); if(f) f.click(); });
+  $('#p-img-input').addEventListener('change',edPhotoChange);
+  $('#ed-sub').addEventListener('click',edSubhead);
+  $('#ed-rule').addEventListener('click',function(){ edInsert('━━━━━━━━━━',{block:true}); });
+  $('#ed-cta').addEventListener('click',function(){ edInsert('▼ 얼리 커피 랩 원두 보러 가기 ▼\nhttps://smartstore.naver.com/early-',{block:true}); });
+  $('#ed-tag').addEventListener('click',function(){ edInsert('#얼리커피랩 '); });
+  $('#p-cat').addEventListener('change',function(){
+    syncEdHints();
+    var cat=$('#p-cat').value, cb=$('#p-pin');
+    if(cb && !S.editId && cat==='notice') cb.checked=true;   /* 새 공지는 기본으로 상단 고정 */
+    if(ED_MODE==='preview') buildPreview();
+  });
+  $('#bv-pin').addEventListener('click',function(){
+    var p=S.viewing; if(!p||!S.admin) return;
+    var btn=this, on=!isPinned(p);
+    btn.disabled=true;
+    setPinned(p.id,on).then(function(){
+      btn.disabled=false; syncPinButton(); renderPosts();
+      toast(on?'전체 게시판 최상단에 고정했습니다.':'상단 고정을 해제했습니다.');
+    }).catch(function(err){
+      btn.disabled=false; toast((err&&err.message)||'상단 고정을 바꾸지 못했습니다.');
+    });
+  });
+
   $('#post-form').addEventListener('submit',function(e){
     e.preventDefault();
     var editing=!!S.editId, ok=true;
@@ -4782,6 +5095,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         var i=S.posts.findIndex(function(x){ return x.id===p.id; });
         if(i>=0) S.posts[i]=p; else S.posts.unshift(p);
         renderPosts();
+        /* 공지 상단 고정 체크 — 저장한 글의 고정 상태가 바뀌었으면 반영한다 */
+        var pinField=$('#pf-pin');
+        if(pinField && !pinField.hidden){
+          var wantPin=!!$('#p-pin').checked;
+          if(isPinned(p)!==wantPin) setPinned(p.id,wantPin).catch(function(){});
+        }
       }
       toast(editing?'글이 수정되었습니다.':'글이 등록되었습니다.');
       setTimeout(function(){ goTo('#community'); },200);
