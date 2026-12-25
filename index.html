@@ -795,6 +795,37 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .bv-inline-img{margin:16px 0;text-align:center}
 .bv-inline-img a{display:inline-block;max-width:100%}
 .bv-inline-img img{display:block;max-width:100%;height:auto;border:1px solid var(--line-soft);background:var(--cream2)}
+/* ---------- 게시글 단독 페이지 (네이버 블로그처럼 시원한 읽기 화면) ---------- */
+.post-page{padding:clamp(28px,4.6vw,52px) 0 clamp(64px,9vw,112px);background:var(--cream3);min-height:70vh}
+.post-page[hidden]{display:none}
+.post-wrap{max-width:760px;margin:0 auto;padding:0 clamp(20px,5vw,32px)}
+.post-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(16px,3vw,28px)}
+.post-back{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;color:rgba(34,34,34,.58);padding:8px 2px;transition:color .3s}
+.post-back:hover{color:var(--green)}
+.post-head{padding-bottom:clamp(18px,3vw,26px);border-bottom:1px solid var(--line-soft);margin-bottom:clamp(24px,4vw,38px)}
+.post-head .pcat{display:inline-block;margin-bottom:14px;font-size:8.5px;letter-spacing:.16em;padding:4px 8px}
+.post-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3.2vw,32px);line-height:1.42;letter-spacing:-.012em;margin:0 0 14px;word-break:keep-all;color:var(--char)}
+.post-head .bmeta{font-size:11px;letter-spacing:.06em;color:rgba(34,34,34,.45);margin:0;word-break:break-word}
+.post-art .btext{margin:0;font-size:clamp(15px,1.5vw,16px);line-height:1.9;color:rgba(34,34,34,.82);white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
+.post-art .bv-inline-img{margin:clamp(22px,3.4vw,32px) 0}
+.post-art .bv-inline-img a{display:block}
+.post-art .bv-inline-img img{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--line-soft);background:var(--cream2)}
+.post-art .batt{margin-top:clamp(26px,4vw,38px);padding-top:22px;border-top:1px solid var(--line-soft)}
+.post-art .bacts{margin-top:clamp(28px,4.4vw,42px)}
+.post-art .bacts .back{margin-left:auto}
+.post-prevnext{display:flex;flex-direction:column;margin-top:clamp(28px,4.4vw,40px);border-top:1px solid var(--line)}
+.post-prevnext:empty{display:none}
+.post-prevnext a,.post-prevnext span.pn-row{display:flex;align-items:baseline;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line-soft);color:rgba(34,34,34,.72);transition:color .3s}
+.post-prevnext a:hover{color:var(--green)}
+.post-prevnext .pn-l{flex:none;width:52px;font-size:9.5px;letter-spacing:.18em;color:var(--brown)}
+.post-prevnext .pn-t{flex:1;min-width:0;font-family:var(--serif);font-size:13.5px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-prevnext .pn-row.empty .pn-t{color:rgba(34,34,34,.32)}
+@media (max-width:599px){
+  .post-wrap{padding:0 18px}
+  .post-head h1{font-size:22px}
+  .post-art .bacts button{flex:1 1 auto;text-align:center}
+  .post-art .bacts .back{margin-left:0}
+}
 .sheet-info .m-detail{display:block;margin:14px 0 0;font-size:11.5px;letter-spacing:.04em;color:var(--brown);border-bottom:1px solid rgba(184,107,43,.35);padding-bottom:6px;width:fit-content}
 .sheet-info .m-detail[hidden]{display:none}
 .sheet-info .m-detail:hover{border-bottom-color:var(--brown)}
@@ -1738,7 +1769,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     <div class="wrap">
       <div class="sec-head rv"><span class="num">06</span><span class="lbl">COMMUNITY</span><span class="hr"></span></div>
       <h2 class="sec-title rv">납품 소식과 로스팅 노트</h2>
-      <p class="lead rv">공지와 로스팅 노트, 사업자 문의·후기를 한곳에 모았습니다. 글을 누르면 본문이 열리고, 누구나 글을 쓸 수 있습니다.</p>
+      <p class="lead rv">공지와 로스팅 노트, 사업자 문의·후기를 한곳에 모았습니다. 글을 누르면 페이지에서 본문이 열리고, 누구나 글을 쓸 수 있습니다.</p>
 
       <div class="cb-bar rv">
         <div class="cb-filters" role="group" aria-label="게시판 분류">
@@ -1753,6 +1784,37 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
 
       <ul class="posts rv" id="posts"></ul>
       <p class="cb-note" id="cb-note">글은 이 사이트에 저장됩니다. 수정·삭제할 때는 등록할 때 정한 비밀번호가 필요합니다.</p>
+    </div>
+  </section>
+
+  <!-- 게시글 단독 페이지 (팝업 대신 블로그처럼 페이지 전체로 열린다) -->
+  <section class="post-page" id="bview" hidden aria-labelledby="bv-title">
+    <div class="post-wrap">
+      <div class="post-top">
+        <button type="button" class="post-back" id="bv-back">← 목록으로</button>
+      </div>
+      <article class="post-art">
+        <header class="post-head">
+          <span class="pcat" id="bv-cat"></span>
+          <h1 id="bv-title"></h1>
+          <p class="bmeta" id="bv-meta"></p>
+        </header>
+        <div class="btext" id="bv-text"></div>
+        <div class="batt" id="bv-files" hidden></div>
+        <div class="pw-row" id="bv-pwrow">
+          <input type="password" id="bv-pw" placeholder="등록할 때 정한 비밀번호" autocomplete="off">
+          <button type="button" id="bv-pwok">확인</button>
+          <button type="button" class="cancel" id="bv-pwcancel">취소</button>
+        </div>
+        <div class="bacts">
+          <button type="button" id="bv-copy">본문 복사</button>
+          <button type="button" id="bv-link">링크 복사</button>
+          <button type="button" id="bv-edit">수정</button>
+          <button type="button" id="bv-del" class="del">삭제</button>
+          <button type="button" class="back" id="bv-back2">목록으로</button>
+        </div>
+        <nav class="post-prevnext" id="bv-prevnext" aria-label="이전 글과 다음 글"></nav>
+      </article>
     </div>
   </section>
 
@@ -2086,34 +2148,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   </div>
 </div>
 
-<!-- post detail modal -->
-<div class="modal" id="bview" hidden role="dialog" aria-modal="true" aria-labelledby="bv-title">
-  <div class="bd" data-close="bview"></div>
-  <div class="sheet board-sheet" role="document">
-    <div class="sheet-bar">
-      <span>COMMUNITY</span>
-      <button class="sheet-x" type="button" data-close="bview" aria-label="닫기">×</button>
-    </div>
-    <div class="board-body bview">
-      <span class="pcat" id="bv-cat"></span>
-      <h3 id="bv-title"></h3>
-      <p class="bmeta" id="bv-meta"></p>
-      <div class="btext" id="bv-text"></div>
-      <div class="batt" id="bv-files" hidden></div>
-      <div class="bacts">
-        <button type="button" id="bv-copy">본문 복사</button>
-        <button type="button" id="bv-edit">수정</button>
-        <button type="button" id="bv-del" class="del">삭제</button>
-        <button type="button" data-close="bview">닫기</button>
-      </div>
-      <div class="pw-row" id="bv-pwrow">
-        <input type="password" id="bv-pw" placeholder="등록할 때 정한 비밀번호" autocomplete="off">
-        <button type="button" id="bv-pwok">확인</button>
-        <button type="button" class="cancel" id="bv-pwcancel">취소</button>
-      </div>
-    </div>
-  </div>
-</div>
+<!-- post detail modal removed: 게시글은 이제 #page-community 안 #bview 단독 페이지로 열린다 -->
 
 <!-- MY PAGE (내 정보 관리) -->
 <div class="modal" id="mypage" hidden role="dialog" aria-modal="true" aria-labelledby="mp-h">
@@ -2606,7 +2641,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
      body:'김포에서 카페를 하면서 9월부터 세 달째 납품받고 있습니다.\n\n처음엔 200g씩 소량으로 받아 커핑부터 했는데, 매장 라떼에 맞춰 블렌드 로스팅 포인트를 조정해 주셔서 손님 반응이 확실히 달라졌습니다. 주문한 날 볶아서 보내주시는 것도 좋고, 급할 때 전화하면 바로 챙겨 주십니다.\n\n1kg로 올리고 나서는 단가도 맞춰 주셔서 원가 부담이 줄었습니다. 다른 카페 하시는 분들께도 추천합니다.'}
   ];
 
-  var S={member:null,token:null,posts:[],filter:'all',net:null,mtype:'general',editId:null,editPw:'',viewing:null,wholesale:null,pwWhat:null,
+  var S={member:null,token:null,posts:[],filter:'all',net:null,mtype:'general',editId:null,editPw:'',viewing:null,wholesale:null,pwWhat:null,wantPost:null,
          coffeeCats:domCats('#coffee .filters .chip','data-filter'),
          boardCats:domCats('.cb-filters .bchip','data-bcat'),
          admin:null,admTab:'coffee',admData:null,admEditing:null,admPost:null,admPendingImg:null,admFeat:false,admPartner:null,
@@ -3541,7 +3576,17 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     clear:attClear
   };
 
-  function setPosts(list){ S.posts=(list||[]).slice(); renderPosts(); }
+  function setPosts(list){
+    S.posts=(list||[]).slice();
+    renderPosts();
+    /* 글 페이지를 보고 있는 중에 목록이 새로 들어오면 그 글도 최신 내용으로 다시 그린다 */
+    var pv=$('#bview');
+    if(S.viewing && pv && !pv.hidden){
+      var cur=findPostById(S.viewing.id);
+      if(cur) showPostView(cur);
+    }
+    flushWantPost();
+  }
   function renderPosts(){
     var ul=$('#posts'); if(!ul) return;
     ul.innerHTML='';
@@ -3608,12 +3653,19 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       : '글은 이 사이트에 저장됩니다. 수정·삭제할 때는 등록할 때 정한 비밀번호가 필요합니다.';
   }
 
-  /* ---------- 글 상세 ---------- */
-  function openPost(p){
-    if(p && p.cat==='inquiry' && !S.admin){
-      toast('비밀글입니다. 관리자 로그인 후 읽을 수 있습니다.');
-      return;
-    }
+  /* ---------- 글 상세 — 팝업 모달 대신 커뮤니티 페이지 안 단독 글 페이지 ---------- */
+  function findPostById(id){
+    id=String(id==null?'':id);
+    for(var i=0;i<S.posts.length;i++){ if(String(S.posts[i].id)===id) return S.posts[i]; }
+    return null;
+  }
+  function postUrl(p){ return '#community/post/'+encodeURIComponent(String(p&&p.id||'')); }
+  function isPostViewOpen(){
+    var pv=$('#bview');
+    return !!(pv && !pv.hidden);
+  }
+  /* 글 페이지를 띄우고 목록 영역을 숨긴다 */
+  function showPostView(p){
     S.viewing=p; S.pwWhat=null;
     var c=catOf(p.cat);
     var cat=$('#bv-cat'); cat.className='pcat '+c.cls; cat.textContent=c.label;
@@ -3628,8 +3680,115 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     usedIdx.forEach(function(i){ if(imgs[i] && shown.indexOf(imgs[i])<0) shown.push(imgs[i]); });
     attShow($('#bv-files'), atts.filter(function(a){ return shown.indexOf(a)<0; }));
     $('#bv-pwrow').classList.remove('on'); $('#bv-pw').value='';
-    openM('bview');
+    var list=$('#community'); if(list) list.hidden=true;
+    var pv=$('#bview'); if(pv) pv.hidden=false;
+    renderPrevNext(p);
   }
+  /* 글 페이지를 닫고 목록으로 돌린다(주소는 건드리지 않는다) */
+  function closePostView(){
+    S.viewing=null; S.pwWhat=null;
+    var pv=$('#bview'); if(pv) pv.hidden=true;
+    var list=$('#community'); if(list) list.hidden=false;
+    var r=$('#bv-pwrow'); if(r) r.classList.remove('on');
+    var pw=$('#bv-pw'); if(pw) pw.value='';
+  }
+  /* 이전 글(더 오래된 글) · 다음 글(더 새로운 글) */
+  function renderPrevNext(p){
+    var box=$('#bv-prevnext'); if(!box) return;
+    box.innerHTML='';
+    var list=S.posts.filter(function(x){ return S.filter==='all'||x.cat===S.filter; });
+    var i=-1, k;
+    for(k=0;k<list.length;k++){ if(String(list[k].id)===String(p.id)){ i=k; break; } }
+    if(i<0) return;
+    function row(label, item){
+      if(!item){
+        var sp=el('span','pn-row empty');
+        sp.appendChild(el('span','pn-l',label)); sp.appendChild(el('span','pn-t','없음'));
+        return sp;
+      }
+      var a=document.createElement('a'); a.setAttribute('href',postUrl(item)); a.setAttribute('data-post-id',String(item.id));
+      a.appendChild(el('span','pn-l',label));
+      a.appendChild(el('span','pn-t',(item.cat==='inquiry'?'🔒 ':'')+(item.title||'(제목 없음)')));
+      return a;
+    }
+    box.appendChild(row('이전 글', list[i+1]));
+    box.appendChild(row('다음 글', list[i-1]));
+  }
+  /* 목록에서 누르든, 주소(#community/post/{id})로 바로 들어오든 글 페이지를 연다 */
+  function openPost(p, fromRoute){
+    if(!p) return;
+    if(p.cat==='inquiry' && !S.admin){
+      toast('비밀글입니다. 관리자 로그인 후 읽을 수 있습니다.');
+      return;
+    }
+    if(!fromRoute && window.ECL_NAV && window.ECL_NAV.go){
+      window.ECL_NAV.go('community/post/'+encodeURIComponent(String(p.id)));
+      return;
+    }
+    showPostView(p);
+  }
+  function openPostById(id){
+    id=String(id==null?'':id);
+    if(!id) return false;
+    var p=findPostById(id);
+    if(!p){ S.wantPost=id; return false; }   /* 목록이 아직 안 왔으면 도착하면 이어서 연다 */
+    S.wantPost=null;
+    if(p.cat==='inquiry' && !S.admin){
+      toast('비밀글입니다. 관리자 로그인 후 읽을 수 있습니다.');
+      if(window.ECL_NAV && window.ECL_NAV.go) window.ECL_NAV.go('community');
+      return false;
+    }
+    if(S.viewing && String(S.viewing.id)===id && isPostViewOpen()) return true;
+    showPostView(p);
+    return true;
+  }
+  /* 주소로 요청한 글을 목록이 도착한 뒤 이어서 연다. 끝내 없으면 목록으로 돌린다 */
+  function flushWantPost(){
+    if(!S.wantPost) return;
+    var id=S.wantPost;
+    if(findPostById(id)){ openPostById(id); return; }
+    if(S.net===true){
+      S.wantPost=null;
+      toast('글을 찾을 수 없습니다. 삭제되었거나 주소가 바뀌었어요.');
+      if(window.ECL_NAV && window.ECL_NAV.go) window.ECL_NAV.go('community');
+    }
+  }
+  /* 글 주소(해시 URL) 복사 */
+  function copyPostLink(){
+    var p=S.viewing; if(!p) return;
+    var base='';
+    try{ base=String(window.location.href||'').split('#')[0]; }catch(e){}
+    if(!base) base='https://early-inc.com/';
+    var url=base+postUrl(p);
+    function ok(){ toast('글 주소(링크)를 복사했어요.'); }
+    function no(){ toast('링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.'); }
+    function legacy(){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=url; ta.setAttribute('readonly','');
+        ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        var done=false;
+        try{ done=document.execCommand('copy'); }catch(e){}
+        document.body.removeChild(ta);
+        if(done) ok(); else no();
+      }catch(e){ no(); }
+    }
+    try{
+      if(typeof navigator!=='undefined' && navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(ok, legacy);
+        return;
+      }
+    }catch(e){}
+    legacy();
+  }
+  window.ECL_POST_VIEW={
+    openById:openPostById,
+    open:function(p){ openPost(p); },
+    close:closePostView,
+    isOpen:isPostViewOpen,
+    current:function(){ return (S.viewing && isPostViewOpen()) ? String(S.viewing.id) : ''; }
+  };
 
   /* ---------- 글쓰기 / 수정 ---------- */
   function openWrite(post){
@@ -4575,6 +4734,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   }
   function cancelPw(){ S.pwWhat=null; $('#bv-pwrow').classList.remove('on'); $('#bv-pw').value=''; }
   $('#bv-copy').addEventListener('click',copyPostBody);
+  $('#bv-link').addEventListener('click',copyPostLink);
+  $('#bv-back').addEventListener('click',function(){ goTo('#community'); });
+  $('#bv-back2').addEventListener('click',function(){ goTo('#community'); });
   $('#bv-edit').addEventListener('click',function(){ askPw('edit'); });
   $('#bv-del').addEventListener('click',function(){ askPw('delete'); });
   $('#bv-pwcancel').addEventListener('click',cancelPw);
@@ -4585,10 +4747,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(S.pwWhat==='edit'){
       var eb=$('#bv-pwok'); setBusy(eb,true,'확인 중…');
       api('api/posts/check',{id:p.id,password:pw}).then(function(){
-        setBusy(eb,false); S.editPw=pw; closeM('bview'); setTimeout(function(){ openWrite(p); },180);
+        setBusy(eb,false); S.editPw=pw; cancelPw(); setTimeout(function(){ openWrite(p); },180);
       }).catch(function(err){
         setBusy(eb,false);
-        if(offline(err)){ closeM('bview'); viewOnly('post'); return; }
+        if(offline(err)){ closePostView(); viewOnly('post'); return; }
         toast(err.message||'비밀번호가 맞지 않습니다.');
       });
       return;
@@ -4596,13 +4758,14 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(S.pwWhat==='delete'){
       var btn=$('#bv-pwok'); setBusy(btn,true,'삭제 중…');
       api('api/posts/delete',{id:p.id,password:pw}).then(function(){
-        setBusy(btn,false); closeM('bview'); cancelPw();
+        setBusy(btn,false); cancelPw(); closePostView();
         S.posts=S.posts.filter(function(x){ return x.id!==p.id; });
         renderPosts(); toast('글이 삭제되었습니다.');
+        goTo('#community');
         refreshPosts();
       }).catch(function(err){
         setBusy(btn,false);
-        if(offline(err)){ closeM('bview'); viewOnly('post'); return; }
+        if(offline(err)){ closePostView(); viewOnly('post'); return; }
         toast(err.message||'삭제하지 못했습니다.');
       });
     }
@@ -4683,7 +4846,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   });
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape') return;
-    ['notice','legal','bview','bwrite','auth','mypage','socjoin','adminlogin','adminpanel'].forEach(function(id){ if(MODALS[id]&&MODALS[id].classList.contains('open')) closeM(id); });
+    ['notice','legal','bwrite','auth','mypage','socjoin','adminlogin','adminpanel'].forEach(function(id){ if(MODALS[id]&&MODALS[id].classList.contains('open')) closeM(id); });
   });
 
   /* ================= ADMIN MODE ================= */
@@ -6115,7 +6278,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   $('#adm-lock').addEventListener('click',lockAdmin);
 
   /* ---------- 시작 ---------- */
-  MODALS.auth=$('#auth'); MODALS.bwrite=$('#bwrite'); MODALS.bview=$('#bview'); MODALS.notice=$('#notice');
+  MODALS.auth=$('#auth'); MODALS.bwrite=$('#bwrite'); MODALS.notice=$('#notice');
   MODALS.legal=$('#legal'); MODALS.mypage=$('#mypage'); MODALS.socjoin=$('#socjoin');
   MODALS.adminlogin=$('#adminlogin'); MODALS.adminpanel=$('#adminpanel');
   restore();
@@ -6296,6 +6459,13 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       scrollToY(0, smooth!==false);
     }
   }
+  /* 게시글 주소(#community/post/{id})인지 읽는다 */
+  function postIdOf(name){
+    var raw=String(name||'').replace(/^#/,'');
+    var m=raw.match(/^community\/post\/([^\/?#]+)\/?$/);
+    if(!m) return '';
+    try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; }
+  }
   /* 주소에는 페이지 이름만 남긴다. pushState 를 먼저 쓰고(화면 이동 없음),
      막히면 해시로 되돌아간다. 둘 다 안 되면 화면 전환만 하고 주소는 그대로 둔다. */
   function pushHash(name){
@@ -6307,16 +6477,34 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   }
   function go(name){
     name=String(name||'').replace(/^#/,'')||'main';
+    var pid=postIdOf(name);
+    /* 커뮤니티 글 페이지(#community/post/{id}) */
+    if(pid){
+      var ph='community/post/'+encodeURIComponent(pid);
+      if((window.location.hash||'').replace(/^#/,'')!==ph) pushHash(ph);
+      setPage('community',null,true);
+      if(window.ECL_POST_VIEW) window.ECL_POST_VIEW.openById(pid);
+      return;
+    }
     var target=pageOf(name)||'main';
     var anchor=(name===target||!document.getElementById(name))?null:name;
     if((window.location.hash||'')!=='#'+target){ pushHash(target); }
+    if(window.ECL_POST_VIEW && window.ECL_POST_VIEW.isOpen()) window.ECL_POST_VIEW.close();
     setPage(target,anchor,true);
   }
   function route(){
     var raw=(window.location.hash||'').replace(/^#/,'');
+    var pid=postIdOf(raw);
+    if(pid){
+      if(curPage!=='community') setPage('community',null,true);
+      if(window.ECL_POST_VIEW) window.ECL_POST_VIEW.openById(pid);
+      return;
+    }
+    var closed=false;
+    if(window.ECL_POST_VIEW && window.ECL_POST_VIEW.isOpen()){ window.ECL_POST_VIEW.close(); closed=true; }
     var target=pageOf(raw||'main')||'main';
     var anchor=(raw&&raw!==target&&document.getElementById(raw))?raw:null;
-    if(target===curPage&&!anchor) return;
+    if(target===curPage&&!anchor&&!closed) return;
     setPage(target,anchor,true);
   }
   window.ECL_NAV={go:go, route:route, page:function(){return curPage;}, pages:PAGE_NAMES.slice()};
