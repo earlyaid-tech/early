@@ -3160,7 +3160,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       if(!dacc) return null;
       if(dacc.children.length) dacc.appendChild(el('i','dsepv','|'));
       opt=opt||{};
-      var b=el('button'+(opt.cls?' '+opt.cls:''),'',label); b.type='button';
+      var b=el('button',(opt.cls||''),label); b.type='button';
       if(opt.auth) b.setAttribute('data-auth',opt.auth);
       else if(fn) b.addEventListener('click',fn);
       dacc.appendChild(b);
