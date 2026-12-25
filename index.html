@@ -646,6 +646,10 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .ed-toolbar[hidden]{display:none}
 .ed-tool{border:1px solid var(--line);background:var(--cream3);padding:8px 12px;font-size:11px;letter-spacing:.02em;color:var(--green);white-space:nowrap;transition:background .3s,border-color .3s}
 .ed-tool:hover{background:var(--cream2);border-color:rgba(13,68,26,.34)}
+.ed-tsep{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
+.ed-align-group{display:inline-flex;gap:4px}
+.ed-align[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--cream)}
+.ed-align[aria-pressed="true"]:hover{background:var(--deep);border-color:var(--deep)}
 .ed-hint{margin:0 0 8px;font-size:10.5px;line-height:1.7;color:rgba(34,34,34,.5);word-break:keep-all}
 .ed-hint[hidden]{display:none}
 .ed-preview[hidden]{display:none}
@@ -862,6 +866,15 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .post-page.is-magazine .post-art .btext .bv-tag{display:inline-block;margin:2px 1px;padding:1px 9px;border:1px solid rgba(13,68,26,.22);border-radius:999px;color:var(--green);letter-spacing:.01em}
 .post-page.is-magazine .post-art .bv-inline-img{max-width:680px;margin:clamp(26px,3.6vw,38px) auto}
 .post-page.is-magazine .post-art .bv-inline-img a{display:block;margin-inline:auto}
+/* ---------- 글 정렬 — 왼쪽 / 가운데 / 오른쪽 (본문·인라인 사진) ---------- */
+.post-page .post-art .btext.align-left{text-align:left}
+.post-page .post-art .btext.align-center{text-align:center}
+.post-page .post-art .btext.align-right{text-align:right}
+.post-page .post-art .btext.align-left .bv-inline-img{text-align:left;margin-left:0;margin-right:auto}
+.post-page .post-art .btext.align-center .bv-inline-img{text-align:center}
+.post-page .post-art .btext.align-right .bv-inline-img{text-align:right;margin-left:auto;margin-right:0}
+.post-page .post-art .btext.align-left .bv-inline-img a{margin-inline:0}
+.post-page .post-art .btext.align-right .bv-inline-img a{margin-inline:auto 0}
 .post-art .batt{margin-top:clamp(26px,4vw,38px);padding-top:22px;border-top:1px solid var(--line-soft)}
 .post-art .bacts{margin-top:clamp(28px,4.4vw,42px)}
 .post-art .bacts .back{margin-left:auto}
@@ -2191,6 +2204,12 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
             <button type="button" class="ed-tool" id="ed-rule">구분선</button>
             <button type="button" class="ed-tool" id="ed-cta">CTA</button>
             <button type="button" class="ed-tool" id="ed-tag">#태그</button>
+            <span class="ed-tsep" aria-hidden="true"></span>
+            <span class="ed-align-group" role="group" aria-label="글 정렬">
+              <button type="button" class="ed-tool ed-align" id="ed-align-left" data-align="left" aria-pressed="false">왼쪽</button>
+              <button type="button" class="ed-tool ed-align" id="ed-align-center" data-align="center" aria-pressed="false">가운데</button>
+              <button type="button" class="ed-tool ed-align" id="ed-align-right" data-align="right" aria-pressed="false">오른쪽</button>
+            </span>
             <input id="p-img-input" type="file" multiple hidden accept="image/jpeg,image/png,image/webp,image/gif">
           </div>
           <p class="ed-hint" id="ed-mag-hint" hidden>매거진 글은 저장 시 가운데 정렬·세리프 소제목·해시태그 칩으로 자동 표시됩니다.</p>
@@ -3618,14 +3637,40 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
       box.appendChild(el('p',cls,raw));
     }
   }
-  function bvBody(box, body, imgs, mag){
+  /* ---------- 글 정렬 — 본문 최상단의 [align:left|center|right] 메타 마커로 저장한다 ----------
+     마커는 저장할 때만 본문 맨 앞에 들어가고, 화면(상세·미리보기·수정창)에는 절대 보이지 않는다.
+     마커가 없는 기존 글은 얼리매거진(magazine)이면 가운데, 나머지 말머리는 왼쪽으로 그린다. */
+  var BODY_ALIGN_RE=/^\[align:(left|center|right)\][ \t]*\r?\n?/;
+  function bvAlignDefault(cat){ return cat==='magazine'?'center':'left'; }
+  function bvAlignOf(a){ return (a==='center'||a==='right')?a:'left'; }
+  function bvParseAlign(body){
+    var s=String(body||''), m=s.match(BODY_ALIGN_RE);
+    if(m) return {align:m[1], text:s.slice(m[0].length), has:true};
+    return {align:'', text:s, has:false};
+  }
+  function bvSetAlignClass(box, align){
+    if(!box || !box.classList) return;
+    align=bvAlignOf(align);
+    box.classList.remove('align-left','align-center','align-right');
+    box.classList.add('align-'+align);
+  }
+  function bvAlignClassOf(box){
+    if(!box || !box.classList) return 'left';
+    if(box.classList.contains('align-center')) return 'center';
+    if(box.classList.contains('align-right')) return 'right';
+    return 'left';
+  }
+  function bvBody(box, body, imgs, mag, align){
     /* 본문의 [사진 N] / [사진 N: 이름] 마커를 imgs[N-1] 사진으로 바꿔 끼운다.
        텍스트는 createTextNode 로만 넣어 HTML 주입을 막는다. 쓰인 사진 번호(0부터)를 돌려준다.
-       매거진 글(mag)은 줄 단위 가운데 정렬 블록으로 그린다. */
+       매거진 글(mag)은 줄 단위 가운데 정렬 블록으로 그린다.
+       정렬은 [align:...] 마커 → 없으면 말머리 기본값(매거진 가운데·나머지 왼쪽) → 편집 중이면 넘겨준 align. */
     var used=[];
     if(!box) return used;
     box.textContent='';
-    var text=String(body||'');
+    var parsed=bvParseAlign(body);
+    var text=parsed.text;
+    bvSetAlignClass(box, align || parsed.align || (mag?'center':'left'));
     imgs=imgs||[];
     var toks=[], last=0, m, hit=false;
     if(imgs.length){
@@ -3663,11 +3708,8 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   function copyPostBody(){
     var box=$('#bv-text'); if(!box) return;
     var html=box.innerHTML||'';
-    /* 매거진 글은 복사한 HTML 에도 가운데 정렬을 담아 저장해, 네이버 블로그 등에 다시 붙여 넣어도 그대로 보이게 한다 */
-    var pv=$('#bview');
-    if(pv && pv.classList.contains('is-magazine')){
-      html='<div style="text-align:center;line-height:1.95;">'+html+'</div>';
-    }
+    /* 보고 있는 글의 정렬을 복사한 HTML 에도 담아, 네이버 블로그 등에 다시 붙여 넣어도 그대로 보이게 한다 */
+    html='<div style="text-align:'+bvAlignClassOf(box)+';line-height:1.95;">'+html+'</div>';
     var text=(typeof box.innerText==='string' ? box.innerText : box.textContent)||'';
     function ok(){ toast('본문과 이미지를 복사했어요.'); }
     function no(){ toast('복사하지 못했어요. 본문을 길게 눌러 직접 복사해 주세요.'); }
@@ -4036,6 +4078,24 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
 
   /* ---------- 글쓰기 에디터 — 네이버 블로그식 서식 도구 · 미리보기 ---------- */
   var ED_MODE='write';
+  var ED_ALIGN='left', ED_ALIGN_TOUCHED=false;
+  function edSyncAlign(){
+    var ta=edTa(); if(ta) ta.style.textAlign=ED_ALIGN;
+    $$('.ed-align').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-align')===ED_ALIGN?'true':'false');
+    });
+  }
+  function edSetAlign(a, touched){
+    ED_ALIGN=bvAlignOf(a);
+    if(touched!==undefined) ED_ALIGN_TOUCHED=!!touched;
+    edSyncAlign();
+    if(ED_MODE==='preview') buildPreview();
+  }
+  function edBodyForSave(text, cat){
+    /* 정렬을 직접 골랐거나 말머리 기본값과 다를 때만 마커를 붙인다(기본값 글은 예전 본문 그대로). */
+    if(ED_ALIGN_TOUCHED || ED_ALIGN!==bvAlignDefault(cat)) return '[align:'+ED_ALIGN+']\n'+text;
+    return text;
+  }
   function edTa(){ return $('#p-body'); }
   function edRange(ta){
     var v=ta.value||'';
@@ -4105,7 +4165,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var pt=$('#ed-preview-title'); if(pt){ var tt=$('#p-title'); pt.textContent=((tt&&tt.value)||'').trim()||'(제목 없음)'; }
     var box=$('#ed-preview-text'); if(!box) return;
     var imgs=edPreviewImgs();
-    var used=bvBody(box, body, imgs, mag);
+    var used=bvBody(box, body, imgs, mag, ED_ALIGN);
     for(var i=0;i<imgs.length;i++){ if(used.indexOf(i)<0) box.appendChild(bvInlineFig(imgs[i])); }
   }
   function setEdMode(mode){
@@ -4150,7 +4210,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     $('#p-submit').textContent=post?'수정 저장':'등록하기';
     $('#p-cat').value=post?(post.cat||(S.boardCats[0]||{id:'review'}).id):(S.boardCats[0]||{id:'review'}).id;
     $('#p-title').value=post?(post.title||''):'';
-    $('#p-body').value=post?(post.body||''):'';
+    /* 수정할 때는 [align:...] 마커를 본문에서 떼어 내고 정렬 상태로만 되살린다 */
+    var ab=post?bvParseAlign(post.body||''):{align:'',text:'',has:false};
+    $('#p-body').value=ab.text;
     $('#p-author').value=post?(post.author||''):(S.member?S.member.display:'');
     $('#p-pw').value='';
     attBind('post');
@@ -4162,6 +4224,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     syncEdHints();
     var pinCb=$('#p-pin'); if(pinCb) pinCb.checked=post?isPinned(post):(catNow==='notice');
     setEdMode('write');
+    edSetAlign(ab.align||bvAlignDefault($('#p-cat').value), !!ab.has);
     openM('bwrite');
     setTimeout(function(){ $('#p-title').focus({preventScroll:true}); },260);
   }
@@ -5050,10 +5113,14 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   $('#ed-rule').addEventListener('click',function(){ edInsert('━━━━━━━━━━',{block:true}); });
   $('#ed-cta').addEventListener('click',function(){ edInsert('▼ 얼리 커피 랩 원두 보러 가기 ▼\nhttps://smartstore.naver.com/early-',{block:true}); });
   $('#ed-tag').addEventListener('click',function(){ edInsert('#얼리커피랩 '); });
+  $$('.ed-align').forEach(function(b){
+    b.addEventListener('click',function(){ edSetAlign(b.getAttribute('data-align'), true); });
+  });
   $('#p-cat').addEventListener('change',function(){
     syncEdHints();
     var cat=$('#p-cat').value, cb=$('#p-pin');
     if(cb && !S.editId && cat==='notice') cb.checked=true;   /* 새 공지는 기본으로 상단 고정 */
+    edSetAlign(bvAlignDefault(cat), false);   /* 얼리매거진은 가운데, 다른 말머리는 왼쪽이 기본값 */
     if(ED_MODE==='preview') buildPreview();
   });
   $('#bv-pin').addEventListener('click',function(){
@@ -5084,9 +5151,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     if(attBusy('post')){ toast('파일을 올리는 중입니다. 잠시만 기다려 주세요.'); return; }
     var btn=$('#p-submit'); setBusy(btn,true,editing?'저장 중…':'등록 중…');
     var atts=attPayload('post');
+    var bodyOut=edBodyForSave(text, cat);
     var req = editing
-      ? api('api/posts/update',{id:S.editId,password:S.editPw,title:title,cat:cat,body:text,attachments:atts})
-      : api('api/posts',{title:title,cat:cat,body:text,author:author,password:pw,attachments:atts});
+      ? api('api/posts/update',{id:S.editId,password:S.editPw,title:title,cat:cat,body:bodyOut,attachments:atts})
+      : api('api/posts',{title:title,cat:cat,body:bodyOut,author:author,password:pw,attachments:atts});
     req.then(function(j){
       setBusy(btn,false);
       closeM('bwrite');
@@ -6334,7 +6402,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     form.appendChild(fld('분류',selEl('ac-cat',catOptions(),post?post.cat:(S.boardCats[0]||{id:'notice'}).id),'ac-cat',true));
     form.appendChild(fld('제목',inp('ac-title',post?post.title:'','제목을 적어 주세요'),'ac-title',true));
     form.appendChild(fld('작성자',inp('ac-author',post?post.author:'얼리 커피랩','예) 얼리 커피랩'),'ac-author'));
-    var body=document.createElement('textarea'); body.id='ac-body'; body.value=post?post.body:'';
+    var body=document.createElement('textarea'); body.id='ac-body';
+    var ab=post?bvParseAlign(post.body||''):{align:'',text:'',has:false};
+    body.value=ab.text;
+    if(ab.has) body.setAttribute('data-align',ab.align);
     body.setAttribute('placeholder','내용을 적어 주세요.');
     form.appendChild(fld('내용',body,'ac-body',true));
     var pick=el('div','att-pick');
@@ -6361,8 +6432,11 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     attFill('admin', post?(post.attachments||[]):[]);
   }
   function savePost(post){
+    var acEl=$('#ac-body'), acAlign=acEl?acEl.getAttribute('data-align'):'';
+    var acBody=$('#ac-body').value.trim();
+    if(acAlign) acBody='[align:'+acAlign+']\n'+acBody;
     var payload={cat:$('#ac-cat').value,title:$('#ac-title').value.trim(),
-                 author:$('#ac-author').value.trim(),body:$('#ac-body').value.trim(),
+                 author:$('#ac-author').value.trim(),body:acBody,
                  attachments:attPayload('admin')};
     if(payload.title.length<2){ showNote('ac-note','제목을 2자 이상 적어 주세요.'); return; }
     if(payload.body.length<2){ showNote('ac-note','내용을 적어 주세요.'); return; }
