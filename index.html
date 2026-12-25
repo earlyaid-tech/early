@@ -4068,8 +4068,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   function edSubhead(){
     var ta=edTa(); if(!ta) return '';
     var v=ta.value||'', r=edRange(ta);
+    var num=edSubNumber(v);
     if(r.e>r.s){
-      var chunk=v.slice(r.s,r.e), lines=chunk.split('\n'), n=edSubNumber(v);
+      var chunk=v.slice(r.s,r.e), lines=chunk.split('\n'), n=num;
       for(var i=0;i<lines.length;i++){
         var t=lines[i].replace(/^\s+/,'');
         if(t && !/^\d+\.\s/.test(t)){ lines[i]=n+'. '+t; n++; }
@@ -4084,7 +4085,7 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     var cur=v.slice(ls,le);
     if(cur.trim()){
       if(/^\s*\d+\.\s/.test(cur)) return cur;
-      var num=edSubNumber(v), rep=num+'. '+cur.replace(/^\s+/,'');
+      var rep=num+'. '+cur.replace(/^\s+/,'');
       ta.value=v.slice(0,ls)+rep+v.slice(le);
       edCaret(ta,ls+rep.length);
       return rep;
