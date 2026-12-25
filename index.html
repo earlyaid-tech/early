@@ -810,6 +810,22 @@ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
 .post-art .bv-inline-img{margin:clamp(22px,3.4vw,32px) 0}
 .post-art .bv-inline-img a{display:block}
 .post-art .bv-inline-img img{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--line-soft);background:var(--cream2)}
+/* ---------- 얼리매거진 — 네이버 블로그처럼 가운데 정렬로 읽는 글 ---------- */
+.post-page.is-magazine .post-head{text-align:center}
+.post-page.is-magazine .post-head h1{text-align:center}
+.post-page.is-magazine .post-head .bmeta{text-align:center}
+.post-page.is-magazine .post-art .btext{text-align:center;line-height:1.95;letter-spacing:.005em;white-space:normal}
+.post-page.is-magazine .post-art .btext .bv-line{margin:0;white-space:pre-wrap;word-break:keep-all;line-height:1.95}
+.post-page.is-magazine .post-art .btext .bv-gap{height:.95em}
+.post-page.is-magazine .post-art .btext .bv-rule{margin:.85em 0;font-size:.86em;line-height:1.15;letter-spacing:.06em;color:rgba(34,34,34,.55);white-space:nowrap}
+.post-page.is-magazine .post-art .btext .bv-mag-h{font-family:var(--serif);font-size:clamp(16px,1.8vw,19px);letter-spacing:.015em;color:var(--char);margin:.35em 0;line-height:1.7}
+.post-page.is-magazine .post-art .btext .bv-mag-cta{font-family:var(--serif);font-size:clamp(15px,1.7vw,17px);color:var(--green);letter-spacing:.04em;margin-top:.2em}
+.post-page.is-magazine .post-art .btext .bv-mag-link{display:inline-block;color:var(--green);border-bottom:1px solid rgba(13,68,26,.4);padding:0 2px 3px;word-break:break-all;letter-spacing:.01em}
+.post-page.is-magazine .post-art .btext .bv-mag-link:hover{border-bottom-color:var(--green)}
+.post-page.is-magazine .post-art .btext .bv-tags{margin:1.6em 0 0;line-height:1.9;font-size:.84em}
+.post-page.is-magazine .post-art .btext .bv-tag{display:inline-block;margin:2px 1px;padding:1px 9px;border:1px solid rgba(13,68,26,.22);border-radius:999px;color:var(--green);letter-spacing:.01em}
+.post-page.is-magazine .post-art .bv-inline-img{max-width:680px;margin:clamp(26px,3.6vw,38px) auto}
+.post-page.is-magazine .post-art .bv-inline-img a{display:block;margin-inline:auto}
 .post-art .batt{margin-top:clamp(26px,4vw,38px);padding-top:22px;border-top:1px solid var(--line-soft)}
 .post-art .bacts{margin-top:clamp(28px,4.4vw,42px)}
 .post-art .bacts .back{margin-left:auto}
@@ -3497,9 +3513,49 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     link.appendChild(im); fig.appendChild(link);
     return fig;
   }
-  function bvBody(box, body, imgs){
+  /* ---------- 얼리매거진 — 네이버 블로그처럼 한 줄 한 줄 가운데 정렬로 읽는 본문 ---------- */
+  function bvRuleLine(s){ return /^[━─]{3,}$/.test(s); }
+  function bvTagLine(s){ return /^#[^\s#]+(?:\s+#[^\s#]+)*$/.test(s); }
+  function bvMagText(box, text){
+    /* 문구는 그대로 두고 줄 단위 블록으로만 나눠 가운데 정렬·구분선·제목·태그·링크를 다듬는다.
+       텍스트는 textContent 로만 넣어 HTML 주입을 막는다. */
+    var lines=String(text||'').split('\n');
+    function nonEmpty(from,step){
+      for(var j=from;j>=0&&j<lines.length;j+=step){ var t=lines[j].trim(); if(t) return t; }
+      return '';
+    }
+    var lastGap=false;
+    for(var i=0;i<lines.length;i++){
+      var raw=lines[i].replace(/\s+$/,''); var t=raw.trim();
+      if(!t){
+        if(!lastGap){ var g=el('div','bv-gap'); g.setAttribute('aria-hidden','true'); box.appendChild(g); lastGap=true; }
+        continue;
+      }
+      lastGap=false;
+      if(bvRuleLine(t)){ box.appendChild(el('p','bv-rule',t)); continue; }
+      if(bvTagLine(t)){
+        var tg=el('p','bv-tags');
+        t.split(/\s+/).forEach(function(tag,idx){
+          if(idx) tg.appendChild(document.createTextNode(' '));
+          tg.appendChild(el('span','bv-tag',tag));
+        });
+        box.appendChild(tg); continue;
+      }
+      if(/^https?:\/\/\S+$/.test(t)){
+        var p=el('p','bv-line bv-mag-url');
+        var a=document.createElement('a'); a.className='bv-mag-link'; a.href=t; a.target='_blank'; a.rel='noopener'; a.textContent=t;
+        p.appendChild(a); box.appendChild(p); continue;
+      }
+      var cls='bv-line';
+      if(t.indexOf('▼')>=0) cls+=' bv-mag-cta';
+      else if(/^\d+\.\s/.test(t) || (bvRuleLine(nonEmpty(i-1,-1)) && bvRuleLine(nonEmpty(i+1,1)))) cls+=' bv-mag-h';
+      box.appendChild(el('p',cls,raw));
+    }
+  }
+  function bvBody(box, body, imgs, mag){
     /* 본문의 [사진 N] / [사진 N: 이름] 마커를 imgs[N-1] 사진으로 바꿔 끼운다.
-       텍스트는 createTextNode 로만 넣어 HTML 주입을 막는다. 쓰인 사진 번호(0부터)를 돌려준다. */
+       텍스트는 createTextNode 로만 넣어 HTML 주입을 막는다. 쓰인 사진 번호(0부터)를 돌려준다.
+       매거진 글(mag)은 줄 단위 가운데 정렬 블록으로 그린다. */
     var used=[];
     if(!box) return used;
     box.textContent='';
@@ -3518,8 +3574,10 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
         }
       }
     }
-    if(!hit){ box.textContent=text; return used; }
-    if(last<text.length) toks.push({t:'text', v:text.slice(last)});
+    if(!hit){
+      if(!mag){ box.textContent=text; return used; }
+      toks.push({t:'text', v:text});
+    } else if(last<text.length) toks.push({t:'text', v:text.slice(last)});
     for(var k=0;k<toks.length;k++){
       var tk=toks[k];
       if(tk.t!=='text') continue;
@@ -3530,13 +3588,20 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     }
     toks.forEach(function(tk){
       if(tk.t==='img'){ box.appendChild(bvInlineFig(imgs[tk.i])); return; }
-      if(tk.v) box.appendChild(document.createTextNode(tk.v));
+      if(!tk.v) return;
+      if(mag) bvMagText(box, tk.v);
+      else box.appendChild(document.createTextNode(tk.v));
     });
     return used;
   }
   function copyPostBody(){
     var box=$('#bv-text'); if(!box) return;
     var html=box.innerHTML||'';
+    /* 매거진 글은 복사한 HTML 에도 가운데 정렬을 담아 저장해, 네이버 블로그 등에 다시 붙여 넣어도 그대로 보이게 한다 */
+    var pv=$('#bview');
+    if(pv && pv.classList.contains('is-magazine')){
+      html='<div style="text-align:center;line-height:1.95;">'+html+'</div>';
+    }
     var text=(typeof box.innerText==='string' ? box.innerText : box.textContent)||'';
     function ok(){ toast('본문과 이미지를 복사했어요.'); }
     function no(){ toast('복사하지 못했어요. 본문을 길게 눌러 직접 복사해 주세요.'); }
@@ -3667,6 +3732,9 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
   /* 글 페이지를 띄우고 목록 영역을 숨긴다 */
   function showPostView(p){
     S.viewing=p; S.pwWhat=null;
+    var isMag=(p.cat==='magazine');
+    var pv=$('#bview');
+    if(pv){ pv.classList.toggle('is-magazine', isMag); if(isMag) pv.setAttribute('data-cat','magazine'); else pv.removeAttribute('data-cat'); }
     var c=catOf(p.cat);
     var cat=$('#bv-cat'); cat.className='pcat '+c.cls; cat.textContent=c.label;
     $('#bv-title').textContent=p.title||'(제목 없음)';
@@ -3675,19 +3743,19 @@ html.pc-view .foot{padding-bottom:clamp(40px,7vw,64px)}
     meta.appendChild(document.createTextNode((p.author||'익명')+(fmtDate(p.created_at)?' · '+fmtDate(p.created_at):'')));
     var atts=p.attachments||[];
     var imgs=atts.filter(function(a){ return a&&a.url&&attKind(a.type,a.name)==='image'; });
-    var usedIdx=bvBody($('#bv-text'), p.body||'', imgs);
+    var usedIdx=bvBody($('#bv-text'), p.body||'', imgs, isMag);
     var shown=[];
     usedIdx.forEach(function(i){ if(imgs[i] && shown.indexOf(imgs[i])<0) shown.push(imgs[i]); });
     attShow($('#bv-files'), atts.filter(function(a){ return shown.indexOf(a)<0; }));
     $('#bv-pwrow').classList.remove('on'); $('#bv-pw').value='';
     var list=$('#community'); if(list) list.hidden=true;
-    var pv=$('#bview'); if(pv) pv.hidden=false;
+    if(pv) pv.hidden=false;
     renderPrevNext(p);
   }
   /* 글 페이지를 닫고 목록으로 돌린다(주소는 건드리지 않는다) */
   function closePostView(){
     S.viewing=null; S.pwWhat=null;
-    var pv=$('#bview'); if(pv) pv.hidden=true;
+    var pv=$('#bview'); if(pv){ pv.hidden=true; pv.classList.remove('is-magazine'); pv.removeAttribute('data-cat'); }
     var list=$('#community'); if(list) list.hidden=false;
     var r=$('#bv-pwrow'); if(r) r.classList.remove('on');
     var pw=$('#bv-pw'); if(pw) pw.value='';
