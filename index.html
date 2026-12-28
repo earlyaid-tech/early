@@ -4160,7 +4160,7 @@ body.paytest-on #m-cartbox{display:block}
     var pv=$('#bview');
     if(S.viewing && pv && !pv.hidden){
       var cur=findPostById(S.viewing.id);
-      if(cur) showPostView(cur);
+      if(cur) showPostView(cur, true);
     }
     flushWantPost();
     flushWantEdit();
@@ -4344,9 +4344,10 @@ body.paytest-on #m-cartbox{display:block}
     var pv=$('#bview');
     return !!(pv && !pv.hidden);
   }
-  /* 글 페이지를 띄우고 목록 영역을 숨긴다 */
-  function showPostView(p){
-    S.viewing=p; S.pwWhat=null;
+  /* 글 페이지를 띄우고 목록 영역을 숨긴다.
+     keepPw=true 면 목록 새로고침으로 본문만 다시 그릴 때 비밀번호 입력줄을 그대로 둔다 */
+  function showPostView(p, keepPw){
+    S.viewing=p; if(!keepPw) S.pwWhat=null;
     var isMag=(p.cat==='magazine');
     var pv=$('#bview');
     if(pv){ pv.classList.toggle('is-magazine', isMag); if(isMag) pv.setAttribute('data-cat','magazine'); else pv.removeAttribute('data-cat'); }
@@ -4362,7 +4363,7 @@ body.paytest-on #m-cartbox{display:block}
     var shown=[];
     usedIdx.forEach(function(i){ if(imgs[i] && shown.indexOf(imgs[i])<0) shown.push(imgs[i]); });
     attShow($('#bv-files'), atts.filter(function(a){ return shown.indexOf(a)<0; }));
-    $('#bv-pwrow').classList.remove('on'); $('#bv-pw').value='';
+    if(!keepPw){ $('#bv-pwrow').classList.remove('on'); $('#bv-pw').value=''; }
     var list=$('#community'); if(list) list.hidden=true;
     if(pv) pv.hidden=false;
     renderPrevNext(p);
