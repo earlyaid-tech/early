@@ -29,13 +29,18 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="sitemap" type="application/xml" href="https://early-inc.com/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap">
 <style>
 :root{
   --cream:#FAF7ED; --cream2:#F2EBD9; --cream3:#FCFAF3;
   --green:#0D441A; --deep:#082B11; --char:#222222; --brown:#B86B2B;
   --line:rgba(13,68,26,.18); --line-soft:rgba(13,68,26,.10);
   --serif:'Hahmlet','Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',Georgia,'Times New Roman',serif;
-  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+  --sans:'Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
   --latin:'Bodoni Moda','Hahmlet',Georgia,'Times New Roman',serif;
   color-scheme:light;
 }
@@ -59,35 +64,35 @@ a{color:inherit;text-decoration:none}
 .top .bar{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;flex-direction:column;line-height:1.1}
 .brand b{font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.16em;color:var(--green)}
-.brand span{font-size:9px;letter-spacing:.22em;color:rgba(34,34,34,.45);margin-top:4px}
-.tnav{display:flex;align-items:center;gap:clamp(12px,2.4vw,24px);font-size:11.5px;letter-spacing:.06em;color:rgba(13,68,26,.82)}
+.brand span{font-size:12px;letter-spacing:.22em;color:#4F554C;margin-top:4px}
+.tnav{display:flex;align-items:center;gap:clamp(12px,2.4vw,24px);font-size:12.5px;letter-spacing:.06em;color:rgba(13,68,26,.82)}
 .tnav a:hover{color:var(--brown)}
-.tnav .store{border:1px solid rgba(13,68,26,.32);padding:8px 12px;font-size:11px;letter-spacing:.08em;color:var(--green)}
+.tnav .store{border:1px solid rgba(13,68,26,.32);padding:8px 12px;font-size:12.5px;letter-spacing:.08em;color:var(--green)}
 .tnav .store:hover{background:var(--green);color:var(--cream);border-color:var(--green)}
 @media(max-width:620px){.tnav .opt{display:none}}
 
 /* ---------- breadcrumb ---------- */
 .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
-  padding-top:22px;font-size:11px;letter-spacing:.04em;color:rgba(34,34,34,.5)}
-.crumb a{color:rgba(13,68,26,.75);border-bottom:1px solid rgba(13,68,26,.2)}
-.crumb .sep{color:rgba(34,34,34,.28)}
-.crumb [aria-current]{color:rgba(34,34,34,.75);word-break:keep-all}
+  padding-top:22px;font-size:12.5px;letter-spacing:.04em;color:#434940}
+.crumb a{color:#2A5136;border-bottom:1px solid rgba(13,68,26,.2)}
+.crumb .sep{color:#5E6459}
+.crumb [aria-current]{color:#373D35;word-break:keep-all}
 
 /* ---------- magazine article ---------- */
 .mag{max-width:780px;margin:0 auto;padding:clamp(26px,4.4vw,46px) 0 clamp(30px,5vw,50px)}
 .mag-head{text-align:center;padding-bottom:clamp(22px,3.4vw,34px);border-bottom:1px solid var(--line-soft)}
-.mag-head .cat{font-size:9.5px;letter-spacing:.26em;color:var(--brown);margin:0 0 14px}
+.mag-head .cat{font-size:12px;letter-spacing:.26em;color:var(--brown);margin:0 0 14px}
 .mag-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(24px,4.4vw,36px);line-height:1.45;
   margin:0 0 14px;word-break:keep-all;letter-spacing:-.005em}
-.mag-head .meta{font-size:11.5px;letter-spacing:.04em;color:rgba(34,34,34,.5);margin:0}
-.mag-head .meta .sep{margin:0 7px;color:rgba(34,34,34,.28)}
-.mag-head .meta b{font-weight:400;color:rgba(13,68,26,.78)}
+.mag-head .meta{font-size:12.5px;letter-spacing:.04em;color:#434940;margin:0}
+.mag-head .meta .sep{margin:0 7px;color:#5E6459}
+.mag-head .meta b{font-weight:400;color:#2A5136}
 
 .mag-body{padding:clamp(24px,3.6vw,38px) 0 0;text-align:center;font-size:clamp(14.5px,1.55vw,16px);line-height:1.95;
   letter-spacing:.005em;color:rgba(34,34,34,.9);word-break:keep-all;overflow-wrap:anywhere}
 .mag-body .ln{margin:0;white-space:pre-wrap;line-height:1.95}
 .mag-body .gap{height:.95em}
-.mag-body .rule{margin:.85em 0;font-size:.86em;line-height:1.15;letter-spacing:.06em;color:rgba(34,34,34,.55);white-space:nowrap;overflow:hidden}
+.mag-body .rule{margin:.85em 0;font-size:.86em;line-height:1.15;letter-spacing:.06em;color:#434940;white-space:nowrap;overflow:hidden}
 .mag-body .mag-h{font-family:var(--serif);font-weight:400;font-size:clamp(17px,2.1vw,21px);
   letter-spacing:.015em;color:var(--char);margin:.35em 0;line-height:1.7;word-break:keep-all}
 .mag-body .cta{font-family:var(--serif);font-size:clamp(15.5px,1.8vw,18px);color:var(--green);
@@ -115,27 +120,29 @@ a{color:inherit;text-decoration:none}
 /* ---------- more magazine posts ---------- */
 .more{max-width:780px;margin:0 auto;padding:clamp(28px,4.4vw,44px) 0;border-top:1px solid var(--line-soft)}
 .more h2{font-family:var(--serif);font-weight:400;font-size:clamp(17px,2.4vw,21px);line-height:1.5;margin:0 0 16px;word-break:keep-all}
-.more h2 em{font-style:normal;font-size:9px;letter-spacing:.24em;color:var(--brown);display:block;margin-bottom:8px}
+.more h2 em{font-style:normal;font-size:12px;letter-spacing:.24em;color:var(--brown);display:block;margin-bottom:8px}
 .more ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-soft)}
 .more li{border-bottom:1px solid var(--line-soft)}
 .more li a{display:flex;align-items:baseline;gap:12px;padding:13px 2px;transition:background .25s}
 .more li a:hover{background:var(--cream3)}
 .more .mt{font-family:var(--serif);font-size:14px;line-height:1.6;word-break:keep-all;color:rgba(34,34,34,.86)}
-.more .md{margin-left:auto;font-size:10.5px;letter-spacing:.02em;color:rgba(34,34,34,.4);white-space:nowrap}
+.more .md{margin-left:auto;font-size:12.5px;letter-spacing:.02em;color:#4F554C;white-space:nowrap}
 .more-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;margin:20px 0 0;font-size:12px;color:var(--green)}
 .more-links a{border-bottom:1px solid rgba(13,68,26,.25);padding-bottom:2px}
 .more-links a:hover{color:var(--brown);border-bottom-color:rgba(184,107,43,.5)}
 
 /* ---------- footer ---------- */
 .pf{background:var(--cream2);border-top:1px solid var(--line-soft);
-  padding:clamp(30px,5vw,44px) 0 calc(env(safe-area-inset-bottom) + 40px);font-size:11px;line-height:1.95;color:rgba(34,34,34,.55)}
+  padding:clamp(30px,5vw,44px) 0 calc(env(safe-area-inset-bottom) + 40px);font-size:12.5px;line-height:1.95;color:#434940}
 .pf .b{font-family:var(--serif);font-size:13px;letter-spacing:.1em;color:var(--green);margin:0 0 12px}
-.pf .b span{font-size:8.5px;letter-spacing:.22em;color:rgba(34,34,34,.45);margin-left:6px}
+.pf .b span{font-size:12px;letter-spacing:.22em;color:#4F554C;margin-left:6px}
 .pf p{margin:0}
-.pf .sep{color:rgba(34,34,34,.25);margin:0 6px}
-.pf .links{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11px;color:rgba(13,68,26,.8)}
+.pf .sep{color:#5E6459;margin:0 6px}
+.pf .links{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:rgba(13,68,26,.8)}
 .pf .links a{border-bottom:1px solid rgba(13,68,26,.22);padding-bottom:1px}
-.pf .copy{margin-top:14px;font-size:10px;letter-spacing:.04em;color:rgba(34,34,34,.4)}
+.pf .copy{margin-top:14px;font-size:12.5px;letter-spacing:.04em;color:#4F554C}
+
+.mag-head h1,.mag-body .mag-h,.brand b,.more h2,.more .mt,.pf .b{font-weight:500}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://early-inc.com/magazine/af536bd3a7b9/#article","headline":"ep.2 아라비카와 로부스타, 뭐가 다를까요?","description":"안녕하세요, 얼리커피로스터스에서 매일 원두를 볶고 있는 로스터예요. 지난 글에서는 산미가 어디서 오는지 이야기했었죠. 오늘은 한 걸음 더 거슬러 올라가서, 원두의 품종 이야기를 해볼게요. 원두 봉투를 보다가 \"100% 아라비카\"라는 문구를 보신 적…","image":["https://yfiwhpfagvxpzhqvduop.supabase.co/storage/v1/object/public/ecl-attachments/posts/20261226/7416d5yg8z-1.jpg","https://yfiwhpfagvxpzhqvduop.supabase.co/storage/v1/object/public/ecl-attachments/posts/20261226/1v3klqdzxx-2.jpg","https://yfiwhpfagvxpzhqvduop.supabase.co/storage/v1/object/public/ecl-attachments/posts/20261226/kfvbyn2hwt-3.jpg"],"datePublished":"2026-12-26T00:40:08+09:00","dateModified":"2026-12-26T00:40:08+09:00","author":{"@type":"Organization","name":"얼리 커피 랩","url":"https://early-inc.com/"},"publisher":{"@type":"Organization","name":"얼리 커피 랩","logo":{"@type":"ImageObject","url":"https://early-inc.com/assets/emblem.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://early-inc.com/magazine/af536bd3a7b9/"},"url":"https://early-inc.com/magazine/af536bd3a7b9/","inLanguage":"ko-KR","articleSection":"얼리매거진"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://early-inc.com/"},{"@type":"ListItem","position":2,"name":"얼리매거진","item":"https://early-inc.com/#community"},{"@type":"ListItem","position":3,"name":"ep.2 아라비카와 로부스타, 뭐가 다를까요?","item":"https://early-inc.com/magazine/af536bd3a7b9/"}]}]}</script>
 </head>

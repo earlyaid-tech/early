@@ -25,13 +25,18 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="sitemap" type="application/xml" href="https://early-inc.com/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap">
 <style>
 :root{
   --cream:#FAF7ED; --cream2:#F2EBD9; --cream3:#FCFAF3;
   --green:#0D441A; --deep:#082B11; --char:#222222; --brown:#B86B2B;
   --line:rgba(13,68,26,.18); --line-soft:rgba(13,68,26,.10);
   --serif:'Hahmlet','Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',Georgia,'Times New Roman',serif;
-  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+  --sans:'Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
   --latin:'Bodoni Moda','Hahmlet',Georgia,'Times New Roman',serif;
   color-scheme:light;
 }
@@ -55,30 +60,30 @@ a{color:inherit;text-decoration:none}
 .top .bar{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;flex-direction:column;line-height:1.1}
 .brand b{font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.16em;color:var(--green)}
-.brand span{font-size:9px;letter-spacing:.22em;color:rgba(34,34,34,.45);margin-top:4px}
-.tnav{display:flex;align-items:center;gap:clamp(12px,2.4vw,24px);font-size:11.5px;letter-spacing:.06em;color:rgba(13,68,26,.82)}
+.brand span{font-size:12px;letter-spacing:.22em;color:#4F554C;margin-top:4px}
+.tnav{display:flex;align-items:center;gap:clamp(12px,2.4vw,24px);font-size:12.5px;letter-spacing:.06em;color:rgba(13,68,26,.82)}
 .tnav a:hover{color:var(--brown)}
-.tnav .store{border:1px solid rgba(13,68,26,.32);padding:8px 12px;font-size:11px;letter-spacing:.08em;color:var(--green)}
+.tnav .store{border:1px solid rgba(13,68,26,.32);padding:8px 12px;font-size:12.5px;letter-spacing:.08em;color:var(--green)}
 .tnav .store:hover{background:var(--green);color:var(--cream);border-color:var(--green)}
 @media(max-width:620px){.tnav .opt{display:none}}
 
 /* ---------- breadcrumb ---------- */
 .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
-  padding-top:22px;font-size:11px;letter-spacing:.04em;color:rgba(34,34,34,.5)}
-.crumb a{color:rgba(13,68,26,.75);border-bottom:1px solid rgba(13,68,26,.2)}
-.crumb .sep{color:rgba(34,34,34,.28)}
-.crumb [aria-current]{color:rgba(34,34,34,.75)}
+  padding-top:22px;font-size:12.5px;letter-spacing:.04em;color:#434940}
+.crumb a{color:#2A5136;border-bottom:1px solid rgba(13,68,26,.2)}
+.crumb .sep{color:#5E6459}
+.crumb [aria-current]{color:#373D35}
 
 /* ---------- product ---------- */
 .product{display:grid;gap:clamp(26px,4vw,44px);padding-top:clamp(20px,3vw,32px);padding-bottom:clamp(34px,5vw,54px)}
 @media(min-width:820px){.product{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .pmedia{background:var(--cream2);border:1px solid var(--line-soft);overflow:hidden}
 .pmedia img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.pinfo .cat{font-size:9px;letter-spacing:.24em;color:var(--brown);margin:0 0 12px}
+.pinfo .cat{font-size:12px;letter-spacing:.24em;color:var(--brown);margin:0 0 12px}
 .pinfo h1{font-family:var(--serif);font-weight:400;font-size:clamp(24px,4.4vw,34px);line-height:1.4;margin:0 0 8px;word-break:keep-all}
-.pinfo .en{font-family:var(--latin);font-size:12.5px;letter-spacing:.06em;color:rgba(34,34,34,.5);margin:0 0 16px}
-.pinfo .notes{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(13,68,26,.72);margin:0 0 10px;word-break:keep-all}
-.pinfo .summary{display:inline-block;font-size:11.5px;letter-spacing:.04em;color:var(--brown);
+.pinfo .en{font-family:var(--latin);font-size:12.5px;letter-spacing:.06em;color:#434940;margin:0 0 16px}
+.pinfo .notes{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#2A5136;margin:0 0 10px;word-break:keep-all}
+.pinfo .summary{display:inline-block;font-size:12.5px;letter-spacing:.04em;color:var(--brown);
   border:1px solid rgba(184,107,43,.35);padding:5px 10px;margin:0 0 20px}
 .prices{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
 .prices li{border-bottom:1px solid var(--line-soft)}
@@ -86,51 +91,51 @@ a{color:inherit;text-decoration:none}
 .prices a:hover{background:var(--cream3)}
 .prices .sz{font-size:12.5px;letter-spacing:.04em;color:rgba(34,34,34,.8);min-width:96px}
 .prices .pr{font-family:var(--serif);font-size:15px;margin-left:auto}
-.prices .go{font-size:10.5px;letter-spacing:.1em;color:var(--brown);white-space:nowrap}
-.prices .soon{font-size:10.5px;letter-spacing:.1em;color:rgba(34,34,34,.4);white-space:nowrap}
+.prices .go{font-size:12.5px;letter-spacing:.1em;color:var(--brown);white-space:nowrap}
+.prices .soon{font-size:12.5px;letter-spacing:.1em;color:#4F554C;white-space:nowrap}
 .buy{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
   background:var(--green);color:var(--cream);padding:16px 18px;font-size:12.5px;letter-spacing:.1em;
   transition:background .3s}
 .buy:hover{background:var(--deep)}
-.fine{margin:14px 0 0;font-size:10.5px;line-height:1.9;color:rgba(34,34,34,.45);word-break:keep-all}
+.fine{margin:14px 0 0;font-size:12.5px;line-height:1.9;color:#4F554C;word-break:keep-all}
 
 /* ---------- sections ---------- */
 .sec{padding:clamp(30px,5vw,46px) 0;border-top:1px solid var(--line-soft);background:var(--cream3)}
 .sec.on-cream{background:var(--cream)}
 .sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(18px,2.6vw,22px);line-height:1.5;margin:0 0 18px;word-break:keep-all}
-.sec h2 em{font-style:normal;font-size:9px;letter-spacing:.24em;color:var(--brown);display:block;margin-bottom:8px}
+.sec h2 em{font-style:normal;font-size:12px;letter-spacing:.24em;color:var(--brown);display:block;margin-bottom:8px}
 .sec .lead{font-size:14px;line-height:2.05;color:rgba(34,34,34,.78);margin:0 0 18px;word-break:keep-all}
 .spec{width:100%;border-collapse:collapse;font-size:12.5px}
 .spec th,.spec td{text-align:left;padding:12px 2px;border-bottom:1px solid var(--line-soft);vertical-align:top}
-.spec th{width:34%;min-width:104px;font-weight:400;color:rgba(34,34,34,.5);letter-spacing:.04em}
+.spec th{width:34%;min-width:104px;font-weight:400;color:#434940;letter-spacing:.04em}
 .spec td{color:rgba(34,34,34,.85);word-break:keep-all}
 .brew{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 @media(min-width:720px){.brew{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
 .brew li{border-top:1px solid var(--line);padding-top:12px}
 .brew b{display:block;font-family:var(--serif);font-weight:400;font-size:13.5px;color:var(--green);margin-bottom:6px}
-.brew span{display:block;font-size:12px;line-height:1.85;color:rgba(34,34,34,.65);word-break:keep-all}
+.brew span{display:block;font-size:12px;line-height:1.85;color:#373D35;word-break:keep-all}
 
 /* ---------- smartstore reviews ---------- */
-.rv-head{font-size:12px;letter-spacing:.02em;color:rgba(34,34,34,.62);margin:0 0 18px;word-break:keep-all}
+.rv-head{font-size:12px;letter-spacing:.02em;color:#373D35;margin:0 0 18px;word-break:keep-all}
 .rv-head b{font-family:var(--serif);font-weight:400;font-size:14px;color:var(--green)}
-.rv-sep{color:rgba(34,34,34,.22);margin:0 8px}
+.rv-sep{color:#5E6459;margin:0 8px}
 .rv-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 @media(min-width:720px){.rv-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rv{background:var(--cream);border:1px solid var(--line-soft);padding:15px 17px 16px}
 .sec.on-cream .rv{background:var(--cream3)}
 .rv-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 6px}
-.rv-stars{color:var(--brown);font-size:11px;letter-spacing:.14em}
-.rv-author{font-size:11.5px;color:rgba(34,34,34,.72)}
-.rv-top time{font-size:10.5px;color:rgba(34,34,34,.42);margin-left:auto;letter-spacing:.02em}
-.rv-opt{font-size:10.5px;letter-spacing:.02em;color:rgba(13,68,26,.6);margin:0 0 8px;word-break:keep-all}
+.rv-stars{color:var(--brown);font-size:12.5px;letter-spacing:.14em}
+.rv-author{font-size:12.5px;color:#373D35}
+.rv-top time{font-size:12.5px;color:#4F554C;margin-left:auto;letter-spacing:.02em}
+.rv-opt{font-size:12.5px;letter-spacing:.02em;color:#356040;margin:0 0 8px;word-break:keep-all}
 .rv-body{font-size:12.5px;line-height:1.9;color:rgba(34,34,34,.78);margin:0;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
 .js .rv-list:not(.open) .rv-extra{display:none}
 .rv-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:16px 0 0}
 .rv-foot:empty{display:none}
-.rv-more{font:inherit;font-size:11.5px;letter-spacing:.06em;color:var(--green);background:none;
+.rv-more{font:inherit;font-size:12.5px;letter-spacing:.06em;color:var(--green);background:none;
   border:1px solid rgba(13,68,26,.32);padding:9px 15px;cursor:pointer;transition:background .3s,color .3s}
 .rv-more:hover{background:var(--green);color:var(--cream);border-color:var(--green)}
-.rv-src{font-size:11px;letter-spacing:.02em;color:rgba(13,68,26,.78);border-bottom:1px solid rgba(13,68,26,.25);padding-bottom:2px}
+.rv-src{font-size:12.5px;letter-spacing:.02em;color:#2A5136;border-bottom:1px solid rgba(13,68,26,.25);padding-bottom:2px}
 .rv-src:hover{color:var(--brown);border-bottom-color:rgba(184,107,43,.5)}
 
 /* ---------- other coffees ---------- */
@@ -140,23 +145,25 @@ a{color:inherit;text-decoration:none}
 .others a:hover{background:var(--cream3);border-color:var(--line)}
 .others img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--cream2)}
 .others .t{padding:10px 11px 12px;display:flex;flex-direction:column;gap:4px}
-.others .c{font-size:8px;letter-spacing:.2em;color:var(--brown)}
+.others .c{font-size:12px;letter-spacing:.2em;color:var(--brown)}
 .others .n{font-family:var(--serif);font-size:12px;line-height:1.45;word-break:keep-all}
-.others .p{margin-top:auto;padding-top:6px;font-size:11px;color:rgba(34,34,34,.6)}
+.others .p{margin-top:auto;padding-top:6px;font-size:12.5px;color:#434940}
 .more-links{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:24px;font-size:12px;color:var(--green)}
 .more-links a{border-bottom:1px solid rgba(13,68,26,.25);padding-bottom:2px}
 .more-links a:hover{color:var(--brown);border-bottom-color:rgba(184,107,43,.5)}
 
 /* ---------- footer ---------- */
 .pf{background:var(--cream2);border-top:1px solid var(--line-soft);
-  padding:clamp(30px,5vw,44px) 0 calc(env(safe-area-inset-bottom) + 40px);font-size:11px;line-height:1.95;color:rgba(34,34,34,.55)}
+  padding:clamp(30px,5vw,44px) 0 calc(env(safe-area-inset-bottom) + 40px);font-size:12.5px;line-height:1.95;color:#434940}
 .pf .b{font-family:var(--serif);font-size:13px;letter-spacing:.1em;color:var(--green);margin:0 0 12px}
-.pf .b span{font-size:8.5px;letter-spacing:.22em;color:rgba(34,34,34,.45);margin-left:6px}
+.pf .b span{font-size:12px;letter-spacing:.22em;color:#4F554C;margin-left:6px}
 .pf p{margin:0}
-.pf .sep{color:rgba(34,34,34,.25);margin:0 6px}
-.pf .links{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11px;color:rgba(13,68,26,.8)}
+.pf .sep{color:#5E6459;margin:0 6px}
+.pf .links{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:rgba(13,68,26,.8)}
 .pf .links a{border-bottom:1px solid rgba(13,68,26,.22);padding-bottom:1px}
-.pf .copy{margin-top:14px;font-size:10px;letter-spacing:.04em;color:rgba(34,34,34,.4)}
+.pf .copy{margin-top:14px;font-size:12.5px;letter-spacing:.04em;color:#4F554C}
+
+.pinfo h1,.sec h2,.brand b,.brew b,.rv-head b,.pf .b{font-weight:500}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","@id":"https://early-inc.com/coffee/dripbag/#product","name":"스페셜티 드립백 8종 10g","sku":"dripbag","image":["https://early-inc.com/assets/rep-dripbag.jpg"],"description":"스페셜티 드립백 8종 10g — 개별 질소 포장 · 8종 택1. 컵노트 Single Origin 5 · Blend 3. 10g 1봉 780원부터, 주문 후 당일 로스팅 발송. 얼리 커피랩(얼리 커피로스터스).","brand":{"@type":"Brand","name":"얼리 커피랩","alternateName":"얼리 커피로스터스"},"category":"식품 > 음료 > 커피 > 드립백","url":"https://early-inc.com/coffee/dripbag/","additionalProperty":[{"@type":"PropertyValue","name":"구성","value":"싱글오리진 5종 + 블렌딩 3종 (8종 중 선택)"},{"@type":"PropertyValue","name":"포장","value":"1봉 10g · 개별 질소 포장"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":4.61,"reviewCount":36,"bestRating":5,"worstRating":1},"review":[{"@type":"Review","author":{"@type":"Person","name":"pjy9***"},"datePublished":"2026-05-02","reviewRating":{"@type":"Rating","ratingValue":5,"bestRating":5},"reviewBody":"최고에요 \n자주구매하는곳인데 향도 맛도 너무좋아요"},{"@type":"Review","author":{"@type":"Person","name":"nukt****"},"datePublished":"2026-04-22","reviewRating":{"@type":"Rating","ratingValue":5,"bestRating":5},"reviewBody":"여러가지 섞어서 샀는데 돌아가면서 먹고있어요"},{"@type":"Review","author":{"@type":"Person","name":"bmel********"},"datePublished":"2026-03-27","reviewRating":{"@type":"Rating","ratingValue":5,"bestRating":5},"reviewBody":"가격도 좋고 커피맛도 너무 취향에 맞아요\n다먹으면 다시 주문할거같아요~"},{"@type":"Review","author":{"@type":"Person","name":"clai********"},"datePublished":"2025-12-14","reviewRating":{"@type":"Rating","ratingValue":5,"bestRating":5},"reviewBody":"가성비 좋고 맛도 만족합니다"},{"@type":"Review","author":{"@type":"Person","name":"jej4***"},"datePublished":"2025-11-01","reviewRating":{"@type":"Rating","ratingValue":5,"bestRating":5},"reviewBody":"항상 구매하고 있는 제품 입니다"}],"offers":{"@type":"AggregateOffer","priceCurrency":"KRW","lowPrice":780,"highPrice":780,"offerCount":1,"availability":"https://schema.org/InStock","url":"https://early-inc.com/coffee/dripbag/","shippingDetails":[{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":3000,"currency":"KRW"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"KR"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":3,"unitCode":"DAY"}}},{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":6000,"currency":"KRW"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"KR","addressRegion":"KR-49"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":3,"unitCode":"DAY"}}}],"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"KR","returnPolicyCountry":"KR","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnShippingFees","returnShippingFeesAmount":{"@type":"MonetaryAmount","value":3000,"currency":"KRW"}},"offers":[{"@type":"Offer","name":"10g 1봉","price":780,"priceCurrency":"KRW","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://smartstore.naver.com/early-/products/11663877272","shippingDetails":[{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":3000,"currency":"KRW"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"KR"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":3,"unitCode":"DAY"}}},{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":6000,"currency":"KRW"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"KR","addressRegion":"KR-49"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":3,"unitCode":"DAY"}}}],"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"KR","returnPolicyCountry":"KR","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnShippingFees","returnShippingFeesAmount":{"@type":"MonetaryAmount","value":3000,"currency":"KRW"}}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://early-inc.com/"},{"@type":"ListItem","position":2,"name":"원두","item":"https://early-inc.com/#coffee"},{"@type":"ListItem","position":3,"name":"스페셜티 드립백 8종 10g","item":"https://early-inc.com/coffee/dripbag/"}]}]}</script>
 </head>
