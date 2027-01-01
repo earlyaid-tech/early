@@ -8628,7 +8628,7 @@ body.paytest-on #m-cartbox{display:block}
 <script>
 /* ================= SHOP CART · CHECKOUT · PORTONE TEST PAYMENT =================
    ?paytest=1 미리보기 모드에서만 보인다. 일반 고객 화면은 기존 스마트스토어 ‘구매’ 버튼만 그대로 둔다.
-   아래 SHOP_PAY_CONFIG에는 2026-12-28 발급된 포트원 V2 테스트 채널(KG이니시스 INIpayTest · early-inc-test)의
+   아래 SHOP_PAY_CONFIG에는 2027-01-02 발급된 포트원 V2 테스트 채널(이지페이(KICC) 테스트 MID T0022470 · early-inc-kicc-test)의
    공개 storeId · channelKey가 들어 있다. testMode=true 동안에는 실제 승인·청구·DB 주문 저장 없이
    포트원 테스트 결제창만 연다. 실결제 전환 시 testMode=false + 실키 + ecl_orders SQL/verify-payment 배포가 필요하다. */
 (function(){
@@ -8640,8 +8640,8 @@ body.paytest-on #m-cartbox{display:block}
     enabled:true,
     testMode:true,
     storeId:"store-22fa7c06-808f-42d4-b846-ca3d7da18036",
-    channelKey:"channel-key-2f5e9e55-3510-4731-8a63-6d2aba2cfb49",
-    pg:"inicis_v2",
+    channelKey:"channel-key-77d7dfd7-2b83-49a6-9d70-d4145319b765",
+    pg:"kicc_v2",
     shippingFee:3000,
     freeShippingThreshold:28000
   };
@@ -8682,7 +8682,7 @@ body.paytest-on #m-cartbox{display:block}
     if(d.length===10) return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
     return d;
   }
-  /* KG이니시스 orderName 은 UTF-8 40바이트 제한 — 넘치면 잘라내고 … 붙임 */
+  /* PG orderName 은 UTF-8 40바이트 제한 — 넘치면 잘라내고 … 붙임 */
   function cutBytes(str,max){
     str=String(str||'');
     var out='',bytes=0,i;
@@ -9222,7 +9222,7 @@ body.paytest-on #m-cartbox{display:block}
     else if(warn) badge.textContent='PG 승인 확인 필요';
     else if(order.paymentMethod==='vbank') badge.textContent='가상계좌 · 입금 대기';
     else badge.textContent='결제 확인 중';
-    if(testCh){ title.textContent='테스트 결제창 응답을 받았습니다'; lead.textContent='포트원 테스트 채널(KG이니시스 INIpayTest) 결제창이 정상 동작했습니다. 실제 승인·청구·배송은 이루어지지 않습니다.'; }
+    if(testCh){ title.textContent='테스트 결제창 응답을 받았습니다'; lead.textContent='포트원 테스트 채널(이지페이(KICC) · early-inc-kicc-test) 결제창이 정상 동작했습니다. 실제 승인·청구·배송은 이루어지지 않습니다.'; }
     else if(sim){ title.textContent='테스트 주문이 접수되었습니다'; lead.textContent='실제 결제 없이 주문 완료 화면까지 정상 처리되었습니다. 아래 주문번호와 결제 상태를 확인해 주세요.'; }
     else if(paid){ title.textContent='주문이 완료되었습니다'; lead.textContent='결제가 확인되어 주문이 접수되었습니다. 주문번호를 보관해 주세요.'; }
     else { title.textContent='주문이 접수되었습니다'; lead.textContent='결제 상태를 확인하고 있습니다. 아래 주문번호를 보관해 주세요.'; }
@@ -9250,7 +9250,7 @@ body.paytest-on #m-cartbox{display:block}
     if(order.verifyWarning){
       note.textContent='결제 승인 확인 안내: '+order.verifyWarning+' 주문번호 '+order.id+'를 보관해 주세요.';
     }else if(testCh){
-      note.textContent='포트원 V2 테스트 채널(KG이니시스 INIpayTest)로 진행한 테스트 결제입니다. 실제 카드 승인·청구는 없으며 주문은 DB에 저장되지 않았습니다. 실결제 전환 전까지 ?paytest=1 미리보기에서만 동작합니다.';
+      note.textContent='포트원 V2 테스트 채널(이지페이(KICC) · early-inc-kicc-test)로 진행한 테스트 결제입니다. 실제 카드 승인·청구는 없으며 주문은 DB에 저장되지 않았습니다. 실결제 전환 전까지 ?paytest=1 미리보기에서만 동작합니다.';
     }else if(sim){
       note.textContent='테스트 시뮬레이션 모드로 진행된 주문입니다. 실제 결제·배송은 이루어지지 않습니다. SHOP_PAY_CONFIG의 storeId·channelKey를 입력하면 포트원 V2 결제창으로 전환됩니다.';
     }else if(order.paymentMethod==='vbank' && !paid){
